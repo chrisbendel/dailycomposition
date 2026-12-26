@@ -29,7 +29,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - The reveal is the lesson: one idea, two sentences, one thing to try. The photo stays
   untouched. Drawn shapes on top were tried and removed (#11).
 - The photo of the day ends without a button. Only past days have one: "Next".
-- No loading bar or countdown: after 3 seconds the choices just fade in.
+- No loading bar, countdown or delay. The choices appear together with the photo, in gray, so
+  the photo stays the center of attention.
 - Navigation stays hidden until the reveal.
 - No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
   picked something else, small gray text says what.

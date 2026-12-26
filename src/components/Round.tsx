@@ -9,15 +9,14 @@ import { Photo } from "./Photo.tsx";
 import { RevealPanel } from "./RevealPanel.tsx";
 import styles from "./Round.module.css";
 
-/** How long you only look, before the choices fade in. */
-const LOOK_MS = 3000;
 const MAX_RESPONSE_MS = 60 * 60 * 1000; // the API accepts up to an hour
 
 /**
  * One round is always these steps, in this order:
- *   loading -> look (3 seconds) -> choose -> reveal
+ *   loading -> choose -> reveal
+ * The choices wait for the photo, so the words are never there first.
  */
-type Step = "loading" | "look" | "choose" | "reveal";
+type Step = "loading" | "choose" | "reveal";
 
 type Props = {
   question: Question;
@@ -38,14 +37,11 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, nextLabel 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const chooseStartedAt = useRef(0);
 
-  useEffect(() => {
-    if (step !== "look") return;
-    const timer = setTimeout(() => {
-      chooseStartedAt.current = performance.now();
-      setStep("choose");
-    }, LOOK_MS);
-    return () => clearTimeout(timer);
-  }, [step]);
+  function handlePhotoLoad() {
+    if (step !== "loading") return;
+    chooseStartedAt.current = performance.now();
+    setStep("choose");
+  }
 
   // Move focus along with the steps, so screen readers read the new heading and
   // the Tab key continues from there.
@@ -73,7 +69,7 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, nextLabel 
     <>
       <Header hidden={step !== "reveal"} />
       <main className={styles.round}>
-        <Photo question={question} onLoad={() => setStep((now) => (now === "loading" ? "look" : now))} />
+        <Photo question={question} onLoad={handlePhotoLoad} />
 
         <div className={styles.panel}>
           {step === "choose" && (

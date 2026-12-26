@@ -6,7 +6,7 @@ const LINKS = [
   { path: "/past", label: "Past days" },
 ];
 
-/** `hidden` keeps the space but removes everything clickable, for the looking step. */
+/** `hidden` keeps the space but removes everything clickable, until the reveal. */
 export function Header({ hidden = false }: { hidden?: boolean }) {
   const path = usePath();
   const isPastDay = path.startsWith("/past/") || path === "/practice";

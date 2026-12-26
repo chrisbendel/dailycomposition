@@ -48,12 +48,10 @@
   --photo-filter: grayscale(1);
 
   --time-fast: 150ms;
-  --time-fade: 1500ms; /* choices appearing */
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --time-fast: 0ms;
-    --time-fade: 0ms;
   }
 }

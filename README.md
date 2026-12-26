@@ -113,8 +113,7 @@ the photo.
 
 1. `src/pages/DayPage.tsx` asks the API for today's photo. The reply has the
    photo and 4 choices, but not the answer.
-2. `src/components/Round.tsx` runs the steps: load, look for 3 seconds, choose,
-   reveal.
+2. `src/components/Round.tsx` runs the steps: load, choose, reveal.
 3. When you tap a word, `src/api.ts` sends the choice and the time it took to
    `POST /api/responses`.
 4. `worker/index.ts` receives it. `worker/responses.ts` checks every value, and
