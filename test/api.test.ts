@@ -1,19 +1,20 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
-import type { DailyResponse, PracticeResponse, Reveal } from "../shared/types.ts";
-import { getChoices, getApprovedPhoto } from "../worker/photos.ts";
-import { addPhoto, api, clearDatabase, cookieFrom } from "./helpers.ts";
+import type { DailyResponse, PastDaysResponse, PracticeResponse, Reveal } from "../shared/types.ts";
+import { getChoices, type PhotoRow } from "../worker/photos.ts";
+import { addPhoto, api, clearDatabase, cookieFrom, useOnDay } from "./helpers.ts";
 
 const answer = { photoId: "a", choice: "framing", responseMs: 1234 };
 
 async function wrongChoice() {
-  const photo = await getApprovedPhoto(env.DB, "a");
+  const photo = await env.DB.prepare("SELECT * FROM photos WHERE id = 'a'").first<PhotoRow>();
   return getChoices(photo!).find((choice) => choice !== "framing")!;
 }
 
 beforeEach(async () => {
   await clearDatabase();
   await addPhoto("a", { others: ["light"] });
+  await useOnDay("a", 0);
 });
 
 describe("GET /api/daily", () => {
@@ -53,17 +54,67 @@ describe("GET /api/daily", () => {
   });
 });
 
+describe("past days", () => {
+  const list = async (cookie?: string) => (await (await api("/api/days", { cookie })).json<PastDaysResponse>()).days;
+
+  it("lists earlier days newest first, without today, drafts or answers", async () => {
+    for (const id of ["b", "c", "d", "waiting"]) await addPhoto(id, { status: id === "d" ? "draft" : "approved" });
+    await useOnDay("b", 2);
+    await useOnDay("c", 1);
+    await useOnDay("d", 3);
+    expect((await list()).map((day) => day.file)).toEqual(["c", "b"]);
+    expect(await (await api("/api/days")).text()).not.toMatch(/Secret|primary|framing/i);
+  });
+
+  it("lists a repeated photo once, on its latest day", async () => {
+    await addPhoto("b");
+    await useOnDay("b", 5);
+    const latest = await useOnDay("b", 1);
+    expect((await list()).map((day) => day.date)).toEqual([latest]);
+  });
+
+  it("opens a past day, and keeps my first answer to it", async () => {
+    await addPhoto("b");
+    const date = await useOnDay("b", 3);
+    const fresh = await (await api(`/api/days/${date}`)).json<DailyResponse>();
+    expect(fresh).toMatchObject({ date, question: { photoId: "b" }, reveal: null });
+
+    const cookie = cookieFrom(await api("/api/responses", { body: { ...answer, photoId: "b" } }));
+    const answered = await (await api(`/api/days/${date}`, { cookie })).json<DailyResponse>();
+    expect(answered.reveal).toMatchObject({ choice: "framing" });
+    expect((await list(cookie))[0].answered).toBe(true);
+    expect((await list())[0].answered).toBe(false);
+  });
+
+  it("has nothing for the future, days without a photo, or junk", async () => {
+    await addPhoto("b");
+    const tomorrow = await useOnDay("b", -1);
+    for (const date of [tomorrow, "2020-01-01", "junk"]) expect((await api(`/api/days/${date}`)).status).toBe(404);
+  });
+});
+
 describe("GET /api/practice", () => {
+  beforeEach(() => env.DB.exec("UPDATE daily_photos SET date = '2020-01-01'"));
+
+  it("keeps today's photo and waiting photos out", async () => {
+    await addPhoto("today");
+    await useOnDay("today", 0);
+    await addPhoto("waiting");
+    for (let i = 0; i < 10; i++) expect(await next()).toBe("a");
+  });
+
   const next = async (cookie?: string) =>
     (await (await api("/api/practice", { cookie })).json<PracticeResponse>()).question?.photoId;
 
   it("never shows drafts", async () => {
     await addPhoto("b", { status: "draft" });
+    await useOnDay("b", 1);
     for (let i = 0; i < 10; i++) expect(await next()).toBe("a");
   });
 
   it("comes back to the photo I answered longest ago", async () => {
     await addPhoto("b");
+    await useOnDay("b", 1);
     const cookie = cookieFrom(await api("/api/responses", { body: { ...answer, photoId: "b" } }));
     await api("/api/responses", { body: answer, cookie });
     expect(await next(cookie)).toBe("b");
@@ -71,6 +122,7 @@ describe("GET /api/practice", () => {
 
   it("prefers photos I have not answered yet", async () => {
     await addPhoto("b");
+    await useOnDay("b", 1);
     const cookie = cookieFrom(await api("/api/responses", { body: answer }));
     for (let i = 0; i < 10; i++) expect(await next(cookie)).toBe("b");
   });
@@ -139,8 +191,10 @@ describe("POST /api/responses", () => {
     expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM responses").first("n")).toBe(0);
   });
 
-  it("rejects drafts, unknown photos, junk and oversized bodies", async () => {
+  it("rejects drafts, waiting photos, unknown photos, junk and oversized bodies", async () => {
     await addPhoto("draft", { status: "draft" });
+    await addPhoto("waiting");
+    expect((await api("/api/responses", { body: { ...answer, photoId: "waiting" } })).status).toBe(404);
     expect((await api("/api/responses", { body: { ...answer, photoId: "draft" } })).status).toBe(404);
     expect((await api("/api/responses", { body: { ...answer, photoId: "nope" } })).status).toBe(404);
     expect((await api("/api/responses", { body: null })).status).toBe(400);

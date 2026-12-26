@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
-  animation: appear var(--time-slow) ease-out;
+  animation: appear var(--time-fade) ease-in-out;
 }
 
 @media (min-width: 900px) {

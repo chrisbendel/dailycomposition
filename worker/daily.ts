@@ -8,7 +8,7 @@ export function utcDate(now: Date): string {
 /**
  * Returns the photo of the day, the same one for everybody.
  *
- * The first request on a new date picks a photo and saves it, so approving more
+ * The first call on a new date picks a photo and saves it, so approving more
  * photos later never changes today's photo. Returns null if nothing is approved.
  */
 export async function getDailyPhoto(db: D1Database, date: string): Promise<PhotoRow | null> {
@@ -22,7 +22,8 @@ export async function getDailyPhoto(db: D1Database, date: string): Promise<Photo
   return findSavedPhoto(db, date);
 }
 
-function findSavedPhoto(db: D1Database, date: string): Promise<PhotoRow | null> {
+/** The photo already saved for a date, or null. */
+export function findSavedPhoto(db: D1Database, date: string): Promise<PhotoRow | null> {
   return db
     .prepare(
       `SELECT photos.*

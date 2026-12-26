@@ -5,7 +5,6 @@ import { errorMessage, sendAnswer } from "../api.ts";
 import { Button } from "./Button.tsx";
 import { Choices } from "./Choices.tsx";
 import { Header } from "./Header.tsx";
-import { LookProgress } from "./LookProgress.tsx";
 import { Photo } from "./Photo.tsx";
 import { RevealPanel } from "./RevealPanel.tsx";
 import styles from "./Round.module.css";
@@ -13,7 +12,7 @@ import { Sketch } from "./Sketch.tsx";
 
 /** How long the reveal shows the sketch before the photo comes back. */
 const SKETCH_MS = 3500;
-/** How long you only look. Keep in sync with --time-look in tokens.css. */
+/** How long you only look, before the choices fade in. */
 const LOOK_MS = 3000;
 const MAX_RESPONSE_MS = 60 * 60 * 1000; // the API accepts up to an hour
 
@@ -27,10 +26,11 @@ type Props = {
   question: Question;
   /** Set when this photo was already answered today: skips straight to the reveal. */
   savedReveal: Reveal | null;
+  nextLabel?: string;
   onNext: () => void;
 };
 
-export function Round({ question, savedReveal, onNext }: Props) {
+export function Round({ question, savedReveal, nextLabel = "Next", onNext }: Props) {
   const [step, setStep] = useState<Step>(savedReveal ? "reveal" : "loading");
   const [reveal, setReveal] = useState<Reveal | null>(savedReveal);
   const [showSketch, setShowSketch] = useState(true);
@@ -93,8 +93,6 @@ export function Round({ question, savedReveal, onNext }: Props) {
         </Photo>
 
         <div className={styles.panel}>
-          {(step === "loading" || step === "look") && <LookProgress running={step === "look"} />}
-
           {step === "choose" && (
             <>
               {/* Not shown: four words under a photo explain themselves. Screen readers do read it. */}
@@ -121,7 +119,7 @@ export function Round({ question, savedReveal, onNext }: Props) {
               <RevealPanel reveal={reveal} />
               <div className={styles.actions}>
                 <Button onClick={toggleSketch}>{showSketch ? "See the photo" : "See the shapes"}</Button>
-                <Button onClick={onNext}>Next</Button>
+                <Button onClick={onNext}>{nextLabel}</Button>
               </div>
             </>
           )}

@@ -3,6 +3,7 @@ import styles from "./Header.module.css";
 
 const LINKS = [
   { path: "/", label: "Today" },
+  { path: "/past", label: "Past days" },
   { path: "/practice", label: "Practice" },
 ];
 

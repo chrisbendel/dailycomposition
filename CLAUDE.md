@@ -23,6 +23,7 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - Photo on top, choices as plain words below. No tapping on the photo.
 - The reveal is the lesson: the photo turns into a few flat shapes (`Sketch.tsx`), then
   comes back. One idea, two sentences, one thing to try. Nothing is drawn over the photo.
+- No loading bar or countdown: after 3 seconds the choices just fade in.
 - Navigation stays hidden until the reveal. Credit and votes sit behind "More".
 - Pick photos that still work without color.
 
@@ -39,10 +40,23 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - Each photo has a hand-made `sketch`: 2-4 big masses in dark, mid or light, plus lines
   only if they matter. If a photo can't be reduced like that, don't use it.
 - Elements that are also in the photo go in `otherElements`, so they're never distractors.
-- The daily photo changes at midnight UTC and is saved per date in `daily_photos`.
+- One daily photo is the heart of the site. Past days pile up in `/past`. Practice only
+  uses past days, and no photo can be seen through the API before its day.
+- The daily photo changes at midnight UTC (a cron trigger) and is saved per date in
+  `daily_photos`.
 - Public totals count first answers only. Progress will count every answer.
 - Styles use tokens from `src/styles/tokens.css`, never one-off values.
 - `/design` and `/review` exist only in development.
+
+## Where photos come from
+Mix eras and sources, so a week doesn't look like one collection. Counted Dec 2026:
+- Library of Congress, FSA/OWI: 171,512 negatives, 1935-44. Listed as "no known
+  restrictions", which our license check doesn't accept yet. Chris decides.
+- Art Institute of Chicago: 4,224 public domain photographs, but only 470 from 1900 on.
+- Cleveland Museum of Art: 1,012 CC0 photographs.
+- The Met: 39,625 objects in the photographs department, only some public domain.
+- Wikimedia Commons and Openverse for recent CC0 photos.
+- Chris's own photos.
 
 ## Rate limits when finding photos
 Openverse allows 10 anonymous searches a day. Wikimedia limits shared cloud

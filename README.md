@@ -1,7 +1,7 @@
 # Daily Composition
 
-Learn to see photos. One photo a day, plus endless practice, to train your eye
-for composition.
+Learn to see photos. One photo a day, and every past day to go back to, to
+train your eye for composition.
 
 ## Run it on your computer
 
@@ -37,7 +37,8 @@ doesn't make an exception for localhost, so there it would forget you.
 | `npm run catalog:local` | Loads the photos into the local database, **drafts included** |
 
 `setup` and `catalog:local` include drafts so you can try them. The live site
-will only ever get photos marked `"status": "approved"`.
+will only ever get photos marked `"status": "approved"`. They also fill in a few
+pretend past days, so that page isn't empty.
 
 ## What each folder does
 
@@ -53,9 +54,19 @@ will only ever get photos marked `"status": "approved"`.
 | `scripts/` | Small tools you run by hand |
 | `test/` | Tests |
 
+## How the days add up
+
+At midnight UTC, Cloudflare runs `scheduled` in `worker/index.ts`. It picks an
+approved photo that was never used and saves it in the `daily_photos` table, even
+if nobody visits. If all were used, the oldest one comes back. Once a day is over,
+its photo shows up under Past days and in Practice, never earlier.
+
+The schedule doesn't run on your computer. There, the first visit of the day picks
+the photo.
+
 ## From a tap to a saved answer
 
-1. `src/pages/DailyPage.tsx` asks the API for today's photo. The reply has the
+1. `src/pages/DayPage.tsx` asks the API for today's photo. The reply has the
    photo and 4 choices, but not the answer.
 2. `src/components/Round.tsx` runs the steps: load, look for 3 seconds, choose,
    reveal.

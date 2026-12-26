@@ -62,6 +62,14 @@ export function findChoiceOnDate(
     .first<Element>("choice");
 }
 
+/** The first thing this player ever picked for a photo, or null. */
+export function findFirstChoice(db: D1Database, photoId: string, playerId: string): Promise<Element | null> {
+  return db
+    .prepare("SELECT choice FROM responses WHERE photo_id = ? AND player_id = ? AND is_first = 1")
+    .bind(photoId, playerId)
+    .first<Element>("choice");
+}
+
 /** How everyone voted, counting only each player's first answer. */
 async function getVotes(db: D1Database, photo: PhotoRow): Promise<Votes | null> {
   const { results } = await db

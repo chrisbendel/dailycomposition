@@ -81,8 +81,20 @@ export type Reveal = {
 export type DailyResponse = {
   date: string;
   question: Question;
-  /** Set when this player already answered today. */
+  /** Set when this player already answered. */
   reveal: Reveal | null;
 };
+
+/** One photo on the "Past days" page. */
+export type PastDay = {
+  date: string;
+  file: string;
+  width: number;
+  height: number;
+  /** Whether this player already answered it. */
+  answered: boolean;
+};
+
+export type PastDaysResponse = { days: PastDay[] };
 
 export type PracticeResponse = { question: Question };

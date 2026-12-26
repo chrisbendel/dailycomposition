@@ -1,6 +1,8 @@
+import { createScheduledController } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { getDailyPhoto, utcDate } from "../worker/daily.ts";
+import worker from "../worker/index.ts";
 import { addPhoto, clearDatabase } from "./helpers.ts";
 
 const pick = async (date: string) => (await getDailyPhoto(env.DB, date))?.id;
@@ -40,6 +42,16 @@ describe("photo of the day", () => {
     await addPhoto("b");
     await env.DB.exec("UPDATE photos SET status = 'draft' WHERE id = 'a'");
     expect(await pick("2026-01-01")).toBe("b");
+  });
+
+  it("picks a photo on schedule, so days add up without visitors", async () => {
+    for (const id of ["a", "b"]) await addPhoto(id);
+    for (const day of ["01", "02"]) {
+      const controller = createScheduledController({ scheduledTime: new Date(`2026-01-${day}T00:00:00Z`) });
+      await worker.scheduled(controller, env);
+    }
+    const { results } = await env.DB.prepare("SELECT date FROM daily_photos ORDER BY date").all();
+    expect(results).toEqual([{ date: "2026-01-01" }, { date: "2026-01-02" }]);
   });
 
   it("changes at midnight UTC", () => {

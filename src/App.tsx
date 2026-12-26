@@ -1,7 +1,8 @@
 import { lazy, Suspense } from "react";
 import { Header } from "./components/Header.tsx";
 import { Message } from "./components/Message.tsx";
-import { DailyPage } from "./pages/DailyPage.tsx";
+import { DayPage } from "./pages/DayPage.tsx";
+import { PastPage } from "./pages/PastPage.tsx";
 import { PracticePage } from "./pages/PracticePage.tsx";
 import { usePath } from "./router.ts";
 
@@ -12,7 +13,11 @@ const DesignPage = import.meta.env.DEV ? lazy(() => import("./design/DesignPage.
 export function App() {
   const path = usePath();
 
-  if (path === "/") return <DailyPage />;
+  const pastDate = path.match(/^\/past\/(\d{4}-\d{2}-\d{2})$/)?.[1];
+
+  if (path === "/") return <DayPage />;
+  if (path === "/past") return <PastPage />;
+  if (pastDate) return <DayPage key={pastDate} date={pastDate} />;
   if (path === "/practice") return <PracticePage />;
   if (path === "/design" && DesignPage) {
     return (

@@ -4,7 +4,6 @@ import type { Reveal, Sketch as SketchData } from "../../shared/types.ts";
 import { Button } from "../components/Button.tsx";
 import { Choices } from "../components/Choices.tsx";
 import { Header } from "../components/Header.tsx";
-import { LookProgress } from "../components/LookProgress.tsx";
 import { Message } from "../components/Message.tsx";
 import { RevealPanel } from "../components/RevealPanel.tsx";
 import { Sketch } from "../components/Sketch.tsx";
@@ -133,11 +132,6 @@ export default function DesignPage() {
 
       <Section title="Choices">
         <Choices choices={ELEMENTS.slice(0, 4)} onChoose={() => {}} />
-      </Section>
-
-      <Section title="Look progress">
-        <LookProgress running={false} />
-        <LookProgress running />
       </Section>
 
       <Section title="Sketch">

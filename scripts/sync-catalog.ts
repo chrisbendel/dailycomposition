@@ -34,7 +34,7 @@ if (!checkOnly) {
   const target: Target = remote ? "remote" : "local";
   // Hide everything first, then switch on what's in the list. Rows are never
   // deleted, because people's saved answers point to them.
-  runSql(["UPDATE photos SET status = 'draft'", ...toLoad.map(buildInsert)], target);
+  runSql(["UPDATE photos SET status = 'draft'", ...toLoad.map(buildInsert), ...(previewDrafts ? buildSamplePastDays(toLoad) : [])], target);
   console.log(`Loaded ${toLoad.length} photos${previewDrafts ? ", drafts included (local preview)" : ""}.`);
 }
 
@@ -88,6 +88,15 @@ function buildInsert(photo: CatalogPhoto): string {
     `INSERT INTO photos (${columns.join(", ")}) VALUES (${Object.values(row).map(sqlValue).join(", ")}) ` +
     `ON CONFLICT (id) DO UPDATE SET ${updates.join(", ")}`
   );
+}
+
+/** Local preview only: pretends each photo but the last already had its day, so "Past days" isn't empty. */
+function buildSamplePastDays(all: CatalogPhoto[]): string[] {
+  const dayMs = 24 * 60 * 60 * 1000;
+  return all.slice(0, -1).map((photo, index) => {
+    const date = new Date(Date.now() - (index + 1) * dayMs).toISOString().slice(0, 10);
+    return `INSERT OR IGNORE INTO daily_photos (date, photo_id) VALUES ('${date}', '${photo.id}')`;
+  });
 }
 
 function sqlValue(value: string | number): string {

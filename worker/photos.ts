@@ -22,10 +22,15 @@ export type PhotoRow = {
   status: string;
 };
 
-export function getApprovedPhoto(db: D1Database, photoId: string): Promise<PhotoRow | null> {
+/** An approved photo whose day has come. Later ones stay secret until then. */
+export function getReleasedPhoto(db: D1Database, photoId: string, today: string): Promise<PhotoRow | null> {
   return db
-    .prepare("SELECT * FROM photos WHERE id = ? AND status = 'approved'")
-    .bind(photoId)
+    .prepare(
+      `SELECT * FROM photos
+        WHERE id = ? AND status = 'approved'
+          AND id IN (SELECT photo_id FROM daily_photos WHERE date <= ?)`,
+    )
+    .bind(photoId, today)
     .first<PhotoRow>();
 }
 

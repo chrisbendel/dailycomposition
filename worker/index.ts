@@ -1,11 +1,11 @@
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
-import type { DailyResponse, PracticeResponse, Reveal } from "../shared/types.ts";
-import { getDailyPhoto, utcDate } from "./daily.ts";
-import { getApprovedPhoto, getChoices, toQuestion } from "./photos.ts";
+import type { DailyResponse, PastDaysResponse, PracticeResponse, Reveal } from "../shared/types.ts";
+import { findSavedPhoto, getDailyPhoto, utcDate } from "./daily.ts";
+import { getPastDays, getPracticePhoto } from "./days.ts";
+import { getReleasedPhoto, getChoices, toQuestion } from "./photos.ts";
 import { ensurePlayer, readPlayerId } from "./player.ts";
-import { getPracticePhoto } from "./practice.ts";
-import { buildReveal, findChoiceOnDate, parseAnswer, saveAnswer } from "./responses.ts";
+import { buildReveal, findChoiceOnDate, findFirstChoice, parseAnswer, saveAnswer } from "./responses.ts";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -33,9 +33,27 @@ app.get("/api/daily", async (c) => {
   return c.json<DailyResponse>({ date, question: toQuestion(photo), reveal });
 });
 
+app.get("/api/days", async (c) => {
+  const days = await getPastDays(c.env.DB, readPlayerId(c), utcDate(new Date()));
+  return c.json<PastDaysResponse>({ days });
+});
+
+app.get("/api/days/:date", async (c) => {
+  const date = c.req.param("date");
+  // Only looks up what was saved. Asking for a day must never pick a photo for it.
+  const photo = date <= utcDate(new Date()) ? await findSavedPhoto(c.env.DB, date) : null;
+  if (!photo) return c.json({ error: "There's no photo for this day" }, 404);
+
+  const playerId = readPlayerId(c);
+  const choice = playerId ? await findFirstChoice(c.env.DB, photo.id, playerId) : null;
+  const reveal = choice ? await buildReveal(c.env.DB, photo, choice) : null;
+
+  return c.json<DailyResponse>({ date, question: toQuestion(photo), reveal });
+});
+
 app.get("/api/practice", async (c) => {
-  const photo = await getPracticePhoto(c.env.DB, readPlayerId(c));
-  if (!photo) return c.json({ error: "No more photos to practice with yet" }, 404);
+  const photo = await getPracticePhoto(c.env.DB, readPlayerId(c), utcDate(new Date()));
+  if (!photo) return c.json({ error: "Nothing to practice yet. Come back tomorrow." }, 404);
   return c.json<PracticeResponse>({ question: toQuestion(photo) });
 });
 
@@ -43,11 +61,11 @@ app.post("/api/responses", limitBody, async (c) => {
   const answer = parseAnswer(await c.req.json().catch(() => null));
   if (!answer) return c.json({ error: "Invalid answer" }, 400);
 
-  const photo = await getApprovedPhoto(c.env.DB, answer.photoId);
+  const now = new Date();
+  const photo = await getReleasedPhoto(c.env.DB, answer.photoId, utcDate(now));
   if (!photo) return c.json({ error: "Unknown photo" }, 404);
   if (!getChoices(photo).includes(answer.choice)) return c.json({ error: "Invalid answer" }, 400);
 
-  const now = new Date();
   const playerId = await ensurePlayer(c, c.env.DB, now);
   await saveAnswer(c.env.DB, photo, playerId, answer, now);
 
@@ -61,4 +79,11 @@ app.onError((error, c) => {
   return c.json({ error: "Something went wrong" }, 500);
 });
 
-export default app;
+export default {
+  fetch: app.fetch,
+
+  /** Runs just after midnight UTC (see cloudflare.config.ts), so days add up even without visitors. */
+  async scheduled(controller, env) {
+    await getDailyPhoto(env.DB, utcDate(new Date(controller.scheduledTime)));
+  },
+} satisfies ExportedHandler<Env>;

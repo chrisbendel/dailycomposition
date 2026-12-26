@@ -42,6 +42,7 @@
   --control-height: 3.5rem;
   --header-height: 3rem;
   --reading-width: 40rem;
+  --thumbnail-min: 9rem;
   --panel-min-height: 14rem; /* room for the words, so the photo never moves */
   --photo-max-height: min(66dvh, 100dvh - var(--header-height) - var(--panel-min-height));
 
@@ -50,12 +51,13 @@
 
   --time-fast: 150ms;
   --time-slow: 700ms;
-  --time-look: 3s; /* keep in sync with LOOK_MS in Round.tsx */
+  --time-fade: 1500ms; /* choices appearing */
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --time-fast: 0ms;
     --time-slow: 0ms;
+    --time-fade: 0ms;
   }
 }

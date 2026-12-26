@@ -1,5 +1,6 @@
 import { env, exports } from "cloudflare:workers";
 import type { Element } from "../shared/elements.ts";
+import { utcDate } from "../worker/daily.ts";
 
 /** Adds a photo to the test database. */
 export async function addPhoto(
@@ -14,6 +15,13 @@ export async function addPhoto(
   )
     .bind(id, id, primary, JSON.stringify(others), status)
     .run();
+}
+
+/** Makes a photo the photo of the day, `daysAgo` days before today (0 is today). */
+export async function useOnDay(id: string, daysAgo: number): Promise<string> {
+  const date = utcDate(new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000));
+  await env.DB.prepare("INSERT INTO daily_photos (date, photo_id) VALUES (?, ?)").bind(date, id).run();
+  return date;
 }
 
 export async function clearDatabase() {
