@@ -33,10 +33,13 @@ export function DayPage({ date }: { date?: string }) {
   }
   if (!day) return null;
 
+  // While developing, every reload asks again, so you can keep trying the whole round.
+  const savedReveal = import.meta.env.DEV ? null : day.reveal;
+
   return (
     <Round
       question={day.question}
-      savedReveal={day.reveal}
+      savedReveal={savedReveal}
       onNext={date ? () => navigate("/practice") : undefined}
     />
   );

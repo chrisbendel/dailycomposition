@@ -62,6 +62,9 @@ text, and approve or reject it. Both take you to the next waiting photo.
 Your decisions are saved in `catalog/photos/`. To play with your edits on the local site, run
 `npm run catalog:local`. Nothing goes live until the next deploy.
 
+Locally, every reload lets you answer a day again. On the live site you see your saved
+answer instead.
+
 Use Chrome or Firefox locally. Your player cookie is HTTPS-only, and Safari
 doesn't make an exception for localhost, so there it would forget you.
 
