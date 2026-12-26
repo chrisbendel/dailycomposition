@@ -29,12 +29,14 @@ describe("checking a photo file", () => {
     "https://creativecommons.org/publicdomain/mark/1.0/",
     "https://guides.loc.gov/p-and-p-rights-and-restrictions/rights",
     "https://rightsstatements.org/page/NKC/1.0/",
+    "https://creativecommons.org/licenses/by/4.0/",
   ])("accepts the license %s", (licenseUrl) => {
     expect(findPhotoProblems({ ...good, licenseUrl })).toEqual([]);
   });
 
   it.each<[string, object]>([
-    ["a license that isn't free to use", { licenseUrl: "https://creativecommons.org/licenses/by/4.0/" }],
+    ["a license that forbids changes", { licenseUrl: "https://creativecommons.org/licenses/by-nd/4.0/" }],
+    ["a license with conditions we can't meet", { licenseUrl: "https://creativecommons.org/licenses/by-nc-sa/4.0/" }],
     ["the answer listed as an other element", { otherElements: ["framing"] }],
     ["too few elements left for distractors", { otherElements: ["light", "pattern", "symmetry", "diagonals", "layering", "leading-lines", "fill-the-frame"] }],
   ])("rejects %s", (_name, change) => {

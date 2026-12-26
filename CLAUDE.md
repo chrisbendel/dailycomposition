@@ -38,11 +38,17 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - `catalog/photos/*.json` is the source of truth for photos. Scripts load it into D1.
 - Photos are downloaded once, resized to WebP, and served as static files. No live
   API calls or embeds. Move to R2 when there are several hundred.
-- CC0, public domain, or "no known restrictions" only. Verify on each photo's own source
-  page: a collection can hold exceptions. Store credit.
-- A new photo is `"status": "draft"`. Only Chris approves, on `/review`. Approving moves the
-  images from `catalog/drafts/` to `public/photos/`. Rejected files stay, so they aren't
-  suggested again. Put doubts for Chris in `reviewNote`.
+- CC0, public domain, "no known restrictions" or CC BY only. CC BY also needs a note that
+  we changed the photo, which the credit line adds. Nothing with ND, NC or SA. Verify on
+  each photo's own source page: a collection can hold exceptions. Store credit.
+- No photo twice. `catalog:check` blocks the same source page and near-identical pixels, and
+  lists pairs that look a bit alike, to compare by eye. A heavy crop can still slip through.
+- Chris uses the site to learn, so never tell Chris the answer to a photo: not in replies,
+  commits, issues or pull requests.
+- A new photo is `"status": "draft"`. Agents play it blind and approve it if they agree (the
+  `review-photos` skill). Chris only gets questions, like an unclear license, and can still
+  decide anything on `/review`. Approving moves the images from `catalog/drafts/` to `public/photos/`. Rejected files stay, so they aren't
+  suggested again. Put questions for Chris in `reviewNote`, without the answer.
 - Alt text, IDs and file names must not hint at the answer.
 - Pick photos you can reduce to 2-4 big masses of dark, mid and light in your head. If you
   can't, don't use it.
@@ -63,7 +69,10 @@ Mix eras and sources, so a week doesn't look like one collection. Counted Dec 20
 - Art Institute of Chicago: 4,224 public domain photographs, but only 470 from 1900 on.
 - Cleveland Museum of Art: 1,012 CC0 photographs.
 - The Met: 39,625 objects in the photographs department, only some public domain.
-- Wikimedia Commons and Openverse for recent CC0 photos.
+- Wikimedia Commons and Openverse for recent CC0 and CC BY photos. Unsplash photos on
+  Commons are only CC0 if they were on Unsplash before 5 June 2017.
+- Not used yet: Smithsonian Open Access (needs a free API key) and the National Gallery of
+  Art in Washington. Both offer CC0 images.
 
 ## Rate limits when finding photos
 Openverse allows 10 anonymous searches a day. Wikimedia limits shared cloud

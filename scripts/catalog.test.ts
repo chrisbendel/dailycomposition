@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import type { CatalogPhoto, ReviewChange } from "../shared/types.ts";
-import { formatPhoto, readCatalog, reviewPhoto } from "./catalog.ts";
+import { findRepeatedSources, formatPhoto, readCatalog, reviewPhoto } from "./catalog.ts";
 
 // Works on throwaway files, never on the real catalog.
 let root = "";
@@ -82,4 +82,10 @@ test("saving keeps the real photo files looking the same", () => {
     assert.deepEqual(JSON.parse(formatPhoto(entry)), JSON.parse(text));
     assert.equal(formatPhoto(entry), text);
   }
+});
+
+test("the same source page can't be used twice, however it's written", () => {
+  const again = { ...photo, id: "photo-002", sourceUrl: "https://EXAMPLE.com/photo/" };
+  assert.deepEqual(findRepeatedSources([photo, { ...again, sourceUrl: "https://example.com/other" }]), []);
+  assert.equal(findRepeatedSources([photo, again]).length, 1);
 });
