@@ -36,7 +36,6 @@
 
   --line-thin: 1px;
   --line-thick: 2px;
-  --line-sketch: 4px;
 
   --control-height: 3.5rem;
   --header-height: 3rem;
@@ -49,14 +48,12 @@
   --photo-filter: grayscale(1);
 
   --time-fast: 150ms;
-  --time-slow: 700ms;
   --time-fade: 1500ms; /* choices appearing */
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --time-fast: 0ms;
-    --time-slow: 0ms;
     --time-fade: 0ms;
   }
 }

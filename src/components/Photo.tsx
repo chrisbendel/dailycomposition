@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Question } from "../../shared/types.ts";
 import { Button } from "./Button.tsx";
 import styles from "./Photo.module.css";
@@ -6,16 +6,13 @@ import styles from "./Photo.module.css";
 type Props = {
   question: Pick<Question, "file" | "width" | "height" | "altText">;
   onLoad?: () => void;
-  /** Drawn exactly on top of the photo. */
-  children?: ReactNode;
 };
 
-export function Photo({ question, onLoad, children }: Props) {
+export function Photo({ question, onLoad }: Props) {
   const [failed, setFailed] = useState(false);
   const { file, width, height, altText } = question;
 
-  // The box gets the photo's shape right away, so nothing jumps when it loads,
-  // and percentages inside the box are percentages of the photo.
+  // The box gets the photo's shape right away, so nothing jumps when it loads.
   const shape = { "--width": width, "--height": height } as CSSProperties;
 
   // 800 and 1600 are the longest side, so a portrait photo is narrower than that.
@@ -42,7 +39,6 @@ export function Photo({ question, onLoad, children }: Props) {
             onError={() => setFailed(true)}
           />
         )}
-        {children}
       </div>
     </div>
   );

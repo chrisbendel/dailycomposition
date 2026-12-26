@@ -59,7 +59,7 @@ pretend past days, so that page isn't empty.
 | `worker/` | The API (Hono), which runs on Cloudflare |
 | `shared/` | Things both sides use: the list of elements, the shapes of the data |
 | `migrations/` | The database tables, as plain SQL |
-| `catalog/photos/` | One JSON file per photo: labels, explanation, sketch, credit |
+| `catalog/photos/` | One JSON file per photo: labels, explanation, credit |
 | `catalog/drafts/` | Images of drafts. Never deployed. |
 | `public/photos/` | Images of approved photos. Deployed. |
 | `scripts/` | Small tools you run by hand |
@@ -70,7 +70,8 @@ pretend past days, so that page isn't empty.
 At midnight UTC, Cloudflare runs `scheduled` in `worker/index.ts`. It picks an
 approved photo that was never used and saves it in the `daily_photos` table, even
 if nobody visits. If all were used, the oldest one comes back. Once a day is over,
-its photo shows up under Past days and in Practice, never earlier.
+its photo shows up under Past days, never earlier. "Next" on a past day brings
+another one, those you haven't answered first.
 
 The schedule doesn't run on your computer. There, the first visit of the day picks
 the photo.
@@ -87,6 +88,5 @@ the photo.
    `worker/player.ts` finds your player ID, or makes one and sets the cookie.
 5. `worker/responses.ts` saves one row in the `responses` table. It's marked
    `is_first` only if it's your first answer to this photo.
-6. The API replies with the answer, the sketch, the explanation and, from 10
-   votes, how others voted. `Round.tsx` moves to the reveal, and
-   `Sketch.tsx` draws the photo as simple shapes.
+6. The API replies with the answer, the explanation and, from 10 votes, how
+   others voted. `Round.tsx` moves to the reveal.

@@ -22,7 +22,7 @@ describe("GET /api/daily", () => {
     const response = await api("/api/daily");
     const text = await response.text();
     expect(response.status).toBe(200);
-    expect(text).not.toMatch(/Secret|primary|sketch/i);
+    expect(text).not.toMatch(/Secret|primary/i);
     const body = JSON.parse(text) as DailyResponse;
     expect(body.question.choices).toHaveLength(4);
     expect(body.reveal).toBeNull();
@@ -132,7 +132,7 @@ describe("POST /api/responses", () => {
   it("saves the answer and reveals the photo", async () => {
     const response = await api("/api/responses", { body: answer });
     const reveal = await response.json<Reveal>();
-    expect(reveal).toMatchObject({ correct: true, primaryElement: "framing", otherElements: ["light"], votes: null });
+    expect(reveal).toMatchObject({ correct: true, primaryElement: "framing", votes: null });
 
     const row = await env.DB.prepare("SELECT * FROM responses").first();
     expect(row).toMatchObject({ photo_id: "a", choice: "framing", correct: 1, response_ms: 1234, is_first: 1 });

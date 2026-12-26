@@ -42,12 +42,6 @@
   background: var(--accent);
 }
 
-.fakePhoto {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  background: linear-gradient(var(--neutral-4), var(--neutral-2));
-}
-
 .table {
   font-size: var(--text-s);
 }

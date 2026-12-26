@@ -37,8 +37,7 @@ export function DayPage({ date }: { date?: string }) {
     <Round
       question={day.question}
       savedReveal={day.reveal}
-      nextLabel="Past days"
-      onNext={() => navigate("/past")}
+      onNext={date ? () => navigate("/practice") : undefined}
     />
   );
 }

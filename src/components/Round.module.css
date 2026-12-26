@@ -41,18 +41,16 @@
   text-align: center;
 }
 
-/* The buttons stay reachable while the text scrolls. */
+/* The button stays reachable while the text scrolls. */
 .actions {
   position: sticky;
   bottom: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--neutral-0);
 }
 
-/* Text fades out above the buttons instead of being cut in half. */
+/* Text fades out above the button instead of being cut in half. */
 .actions::before {
   content: "";
   position: absolute;

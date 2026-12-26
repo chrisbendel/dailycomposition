@@ -22,7 +22,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - Photos are always shown in black and white (`--photo-filter`). No color toggle.
 - Photo on top, choices as plain words below. No tapping on the photo.
 - The reveal is the lesson: one idea, two sentences, one thing to try. The photo stays
-  untouched. Its shapes (`Sketch.tsx`) only appear when you ask for them.
+  untouched. Drawn shapes on top were tried and removed (#11).
+- The photo of the day ends without a button. Only past days have one: "Next".
 - No loading bar or countdown: after 3 seconds the choices just fade in.
 - Navigation stays hidden until the reveal.
 - No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
@@ -43,11 +44,12 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   images from `catalog/drafts/` to `public/photos/`. Rejected files stay, so they aren't
   suggested again. Put doubts for Chris in `reviewNote`.
 - Alt text, IDs and file names must not hint at the answer.
-- Each photo has a hand-made `sketch`: 2-4 big masses in dark, mid or light, plus lines
-  only if they matter. If a photo can't be reduced like that, don't use it.
+- Pick photos you can reduce to 2-4 big masses of dark, mid and light in your head. If you
+  can't, don't use it.
 - Elements that are also in the photo go in `otherElements`, so they're never distractors.
-- One daily photo is the heart of the site. Past days pile up in `/past`. Practice only
-  uses past days, and no photo can be seen through the API before its day.
+- One daily photo is the heart of the site. Past days pile up in `/past`. "Next" on a
+  past day opens `/practice`, which only uses past days. It isn't in the menu. No photo can
+  be seen through the API before its day.
 - The daily photo changes at midnight UTC (a cron trigger) and is saved per date in
   `daily_photos`.
 - Public totals count first answers only. Progress will count every answer.

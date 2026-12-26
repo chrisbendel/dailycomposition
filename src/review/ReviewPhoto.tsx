@@ -8,7 +8,6 @@ import { Button } from "../components/Button.tsx";
 import { Photo } from "../components/Photo.tsx";
 import { RevealPanel } from "../components/RevealPanel.tsx";
 import { Round } from "../components/Round.tsx";
-import { Sketch } from "../components/Sketch.tsx";
 import { followLink } from "../router.ts";
 import styles from "./Review.module.css";
 
@@ -27,7 +26,6 @@ export function ReviewPhoto({ photo, onSaved, onDecided }: Props) {
   const [edited, setEdited] = useState(photo);
   const [playing, setPlaying] = useState(photo.status === "draft");
   const [myChoice, setMyChoice] = useState<Element | null>(null);
-  const [showSketch, setShowSketch] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -93,9 +91,7 @@ export function ReviewPhoto({ photo, onSaved, onDecided }: Props) {
 
   return (
     <main className={styles.photoPage}>
-      <Photo question={edited}>
-        <Sketch sketch={edited.sketch} visible={showSketch} />
-      </Photo>
+      <Photo question={edited} />
 
       <div className={styles.panel}>
         <nav className={styles.top}>
@@ -114,7 +110,6 @@ export function ReviewPhoto({ photo, onSaved, onDecided }: Props) {
           {myChoice && ` You picked ${ELEMENT_LABELS[myChoice].toLowerCase()}.`}
         </p>
         <div className={styles.buttons}>
-          <Button onClick={() => setShowSketch(!showSketch)}>{showSketch ? "See the photo" : "See the shapes"}</Button>
           <Button onClick={() => setPlaying(true)}>Play it</Button>
         </div>
 
@@ -199,10 +194,8 @@ function toReveal(photo: CatalogPhoto, choice: Element): Reveal {
     choice,
     correct: choice === photo.primaryElement,
     primaryElement: photo.primaryElement,
-    otherElements: photo.otherElements,
     explanation: photo.explanation,
     fieldCue: photo.fieldCue,
-    sketch: photo.sketch,
     votes: null,
     credit: { title, creator, sourceUrl, license, licenseUrl },
   };
