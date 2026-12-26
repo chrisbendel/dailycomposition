@@ -70,10 +70,10 @@ function buildInsert(photo: CatalogPhoto): string {
   );
 }
 
-/** Local preview only: pretends each photo but the last already had its day, so "Past days" isn't empty. */
+/** Local preview only: pretends a few photos already had their day, so "Past days" isn't empty. */
 function buildSamplePastDays(all: CatalogPhoto[]): string[] {
   const dayMs = 24 * 60 * 60 * 1000;
-  return all.slice(0, -1).map((photo, index) => {
+  return all.slice(0, Math.min(4, all.length - 1)).map((photo, index) => {
     const date = new Date(Date.now() - (index + 1) * dayMs).toISOString().slice(0, 10);
     return `INSERT OR IGNORE INTO daily_photos (date, photo_id) VALUES ('${date}', '${photo.id}')`;
   });

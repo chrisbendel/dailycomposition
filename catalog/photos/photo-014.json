@@ -1,0 +1,21 @@
+{
+  "id": "photo-014",
+  "file": "photo-014",
+  "width": 1252,
+  "height": 1600,
+  "title": "Rue de la Montagne-Sainte-Geneviève",
+  "creator": "Eugène Atget",
+  "sourceUrl": "https://clevelandart.org/art/1985.115",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "An old Paris street with shop signs and a clock tower.",
+  "primaryElement": "framing",
+  "otherElements": [
+    "layering",
+    "light",
+    "leading-lines"
+  ],
+  "explanation": "The dark houses close in from both sides and leave one bright gap, with the tower standing in it. You feel hidden in the shadows, looking out.",
+  "fieldCue": "stand in a dark street or doorway, and let it surround something bright.",
+  "status": "approved"
+}

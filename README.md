@@ -30,10 +30,10 @@ review the drafts. Three of them play each photo blind, and it's approved if the
 the label. Questions only you can answer, like an unclear license, are at the top of
 http://localhost:5173/review.
 
-You can also decide yourself, but that shows you the answer. With `npm run dev` running, open http://localhost:5173/review and pick a waiting
-photo. You answer it first, like a visitor. If you pick something else than the
-label, maybe the photo isn't clear enough. Then you can fix the text, and approve or
-reject it. Both take you to the next waiting photo.
+You can also decide yourself, but that shows you the answer. With `npm run dev` running,
+open the review page and pick a waiting photo. You answer it first, like a visitor. If you
+pick something else than the label, maybe the photo isn't clear enough. Then you can fix the
+text, and approve or reject it. Both take you to the next waiting photo.
 
 Your decisions are saved in `catalog/photos/`, and an approved photo's images move to
 `public/photos/`. To play with your edits on the local site, run

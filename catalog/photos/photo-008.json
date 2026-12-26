@@ -1,0 +1,21 @@
+{
+  "id": "photo-008",
+  "file": "photo-008",
+  "width": 1150,
+  "height": 1600,
+  "title": "Composition",
+  "creator": "Jaromír Funke",
+  "sourceUrl": "https://clevelandart.org/art/1986.38",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "Sheets of glass and a pale disc on a dark surface.",
+  "primaryElement": "diagonals",
+  "otherElements": [
+    "layering",
+    "pattern",
+    "light"
+  ],
+  "explanation": "Almost every edge leans the same way, so the glass seems to slide down through the picture. The round disc sits still, which makes the slide feel even faster.",
+  "fieldCue": "tilt a simple object, or your camera, until nothing in the picture is level.",
+  "status": "approved"
+}

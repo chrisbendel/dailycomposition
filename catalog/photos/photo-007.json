@@ -1,0 +1,21 @@
+{
+  "id": "photo-007",
+  "file": "photo-007",
+  "width": 1600,
+  "height": 1265,
+  "title": "Darjeeling. Kinchinjunga and the Snows from Kutcherry Hill",
+  "creator": "Photoglob Co.",
+  "sourceUrl": "https://clevelandart.org/art/2018.216",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "Snowy mountains seen from a hill, with a small caption printed in the corner.",
+  "primaryElement": "layering",
+  "otherElements": [
+    "negative-space",
+    "light",
+    "pattern"
+  ],
+  "explanation": "Each ridge is a little paler than the one in front, so your eye steps back hill by hill until it reaches the snow. That slow fade makes the mountains feel huge and far away.",
+  "fieldCue": "on a hazy day, look for hills or rooftops behind each other, each one paler than the last.",
+  "status": "approved"
+}

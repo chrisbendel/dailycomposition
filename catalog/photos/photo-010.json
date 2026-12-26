@@ -1,0 +1,23 @@
+{
+  "id": "photo-010",
+  "file": "photo-010",
+  "width": 1600,
+  "height": 1067,
+  "title": "Pier viewed from water surface",
+  "creator": "Jeremy Bishop",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pier_viewed_from_water_surface_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170428164810/https://unsplash.com/photos/S63AA1OCqoQ",
+  "altText": "A pier with a small building on it, seen from low over the water.",
+  "primaryElement": "rule-of-thirds",
+  "otherElements": [
+    "layering",
+    "light",
+    "negative-space",
+    "pattern"
+  ],
+  "explanation": "The building stands about a third in from the right, and the pier crosses about a third down. Off center like that, it leaves room for the water, and the scene feels open and unhurried.",
+  "fieldCue": "put your subject a third of the way in, and give the empty side to what is around it.",
+  "status": "approved"
+}

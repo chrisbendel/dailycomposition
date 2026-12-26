@@ -1,0 +1,23 @@
+{
+  "id": "photo-013",
+  "file": "photo-013",
+  "width": 1139,
+  "height": 1600,
+  "title": "Minimal gray facade edge",
+  "creator": "Joel Filipe",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minimal_gray_facade_edge_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170429001718/https://unsplash.com/photos/TmSYx44Y0QY",
+  "altText": "The top of a pale modern building against a white sky.",
+  "primaryElement": "diagonals",
+  "otherElements": [
+    "pattern",
+    "negative-space",
+    "layering",
+    "leading-lines"
+  ],
+  "explanation": "The roof edges slant down from sharp corners, and the lines on the walls slant with them. Nothing is level, so a plain gray box feels like the front of a ship.",
+  "fieldCue": "stand at the corner of a building instead of in front of it, and look up.",
+  "status": "approved"
+}

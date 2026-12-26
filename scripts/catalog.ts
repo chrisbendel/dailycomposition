@@ -1,5 +1,5 @@
 /** Reads and changes the photo files: catalog/photos/*.json and their images. */
-import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { CatalogPhoto, PhotoStatus, ReviewChange } from "../shared/types.ts";
 import { findPhotoProblems } from "../shared/validate-photo.ts";
@@ -80,7 +80,9 @@ export function reviewPhoto(root: string, id: string, change: ReviewChange): str
   if (problems.length > 0) return problems;
 
   for (const size of SIZES) {
-    renameSync(path.join(root, imagePath(old, size)), path.join(root, imagePath(photo, size)));
+    const target = path.join(root, imagePath(photo, size));
+    mkdirSync(path.dirname(target), { recursive: true }); // git doesn't keep empty folders
+    renameSync(path.join(root, imagePath(old, size)), target);
   }
   writeFileSync(path.join(root, "catalog/photos", `${id}.json`), formatPhoto(photo));
   return [];

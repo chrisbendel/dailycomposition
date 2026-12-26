@@ -39,7 +39,7 @@ const change: ReviewChange = {
 
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), "catalog-"));
-  for (const folder of ["catalog/photos", "catalog/drafts", "public/photos"]) mkdirSync(path.join(root, folder), { recursive: true });
+  for (const folder of ["catalog/photos", "catalog/drafts"]) mkdirSync(path.join(root, folder), { recursive: true });
   writeFileSync(path.join(root, "catalog/photos/photo-001.json"), formatPhoto(photo));
   for (const size of [800, 1600]) writeFileSync(path.join(root, `catalog/drafts/photo-001-${size}.webp`), "image");
 });

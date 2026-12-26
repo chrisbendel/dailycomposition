@@ -1,0 +1,23 @@
+{
+  "id": "photo-018",
+  "file": "photo-018",
+  "width": 1600,
+  "height": 1247,
+  "title": "St. Cloud",
+  "creator": "Eugène Atget",
+  "sourceUrl": "https://clevelandart.org/art/2019.84",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "Trees and statues beside a still pond in a park.",
+  "primaryElement": "light",
+  "otherElements": [
+    "symmetry",
+    "layering",
+    "leading-lines",
+    "framing",
+    "negative-space"
+  ],
+  "explanation": "The trees and their reflections are almost black, against a pale sky and pale water. That hard contrast makes a quiet park feel mysterious.",
+  "fieldCue": "look for dark trees against a bright sky, and expose for the sky.",
+  "status": "approved"
+}

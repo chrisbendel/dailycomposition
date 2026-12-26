@@ -1,0 +1,22 @@
+{
+  "id": "photo-015",
+  "file": "photo-015",
+  "width": 1600,
+  "height": 1201,
+  "title": "Sadie Pfeifer, a Cotton Mill Spinner, Lancaster, South Carolina",
+  "creator": "Lewis Wickes Hine",
+  "sourceUrl": "https://www.artic.edu/artworks/11344",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "A girl working at a long machine in a cotton mill.",
+  "primaryElement": "leading-lines",
+  "otherElements": [
+    "layering",
+    "diagonals",
+    "light",
+    "pattern"
+  ],
+  "explanation": "The long rows of the machine rush from the front of the picture straight to the girl. They make the machine feel endless, and her very small.",
+  "fieldCue": "find a long row of something, stand close to one end, and put a person along it.",
+  "status": "approved"
+}
