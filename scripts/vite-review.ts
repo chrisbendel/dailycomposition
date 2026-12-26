@@ -1,15 +1,12 @@
-import { existsSync, readFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import path from "node:path";
 import type { Plugin } from "vite";
 import type { ReviewChange } from "../shared/types.ts";
 import { readCatalog, reviewPhoto } from "./catalog.ts";
 
 /**
  * What the /review page needs from the local dev server:
- *   GET  /dev/photos          every photo file, answers included
- *   POST /dev/photos/<id>     saves a review into the photo's file
- *   GET  /photos/<file>.webp  images, also of photos that aren't approved
+ *   GET  /dev/photos       every photo file, answers included
+ *   POST /dev/photos/<id>  saves a review into the photo's file
  *
  * "apply: serve" means development only. None of this exists on the live site.
  */
@@ -19,16 +16,6 @@ export function review(): Plugin {
     apply: "serve",
     configureServer(server) {
       const root = server.config.root;
-
-      server.middlewares.use((req, res, next) => {
-        const image = /^\/photos\/([a-z0-9-]+\.webp)(\?.*)?$/.exec(req.url ?? "");
-        const file = ["public/photos", "catalog/drafts"]
-          .map((folder) => path.join(root, folder, image?.[1] ?? ""))
-          .find((candidate) => image && existsSync(candidate));
-        if (!file) return next();
-        res.setHeader("Content-Type", "image/webp");
-        res.end(readFileSync(file));
-      });
 
       server.middlewares.use("/dev/photos", async (req, res) => {
         try {

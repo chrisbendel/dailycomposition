@@ -4,20 +4,18 @@ import type { Answer, Question, Reveal } from "../../shared/types.ts";
 import { errorMessage, sendAnswer } from "../api.ts";
 import { Button } from "./Button.tsx";
 import { Choices } from "./Choices.tsx";
-import { Header } from "./Header.tsx";
 import { Photo } from "./Photo.tsx";
 import { RevealPanel } from "./RevealPanel.tsx";
 import styles from "./Round.module.css";
 
-/** How long you only look, before the choices fade in. */
-const LOOK_MS = 3000;
 const MAX_RESPONSE_MS = 60 * 60 * 1000; // the API accepts up to an hour
 
 /**
  * One round is always these steps, in this order:
- *   loading -> look (3 seconds) -> choose -> reveal
+ *   loading -> choose -> reveal
+ * The choices wait for the photo, so the words are never there first.
  */
-type Step = "loading" | "look" | "choose" | "reveal";
+type Step = "loading" | "choose" | "reveal";
 
 type Props = {
   question: Question;
@@ -25,12 +23,11 @@ type Props = {
   savedReveal: Reveal | null;
   /** Where the answer goes. The review page uses its own, so nothing is saved. */
   onAnswer?: (answer: Answer) => Promise<Reveal>;
-  nextLabel?: string;
-  /** Without it there is no button: the photo of the day is where a visit ends. */
-  onNext?: () => void;
+  /** Adds a button to the reveal. Only the review page has one: on the site, the header is enough. */
+  next?: { label: string; onClick: () => void };
 };
 
-export function Round({ question, savedReveal, onAnswer = sendAnswer, nextLabel = "Next", onNext }: Props) {
+export function Round({ question, savedReveal, onAnswer = sendAnswer, next }: Props) {
   const [step, setStep] = useState<Step>(savedReveal ? "reveal" : "loading");
   const [reveal, setReveal] = useState<Reveal | null>(savedReveal);
   const [saving, setSaving] = useState(false);
@@ -38,14 +35,11 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, nextLabel 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const chooseStartedAt = useRef(0);
 
-  useEffect(() => {
-    if (step !== "look") return;
-    const timer = setTimeout(() => {
-      chooseStartedAt.current = performance.now();
-      setStep("choose");
-    }, LOOK_MS);
-    return () => clearTimeout(timer);
-  }, [step]);
+  function handlePhotoLoad() {
+    if (step !== "loading") return;
+    chooseStartedAt.current = performance.now();
+    setStep("choose");
+  }
 
   // Move focus along with the steps, so screen readers read the new heading and
   // the Tab key continues from there.
@@ -70,43 +64,40 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, nextLabel 
   }
 
   return (
-    <>
-      <Header hidden={step !== "reveal"} />
-      <main className={styles.round}>
-        <Photo question={question} onLoad={() => setStep((now) => (now === "loading" ? "look" : now))} />
+    <main className={styles.round}>
+      <Photo question={question} onLoad={handlePhotoLoad} />
 
-        <div className={styles.panel}>
-          {step === "choose" && (
-            <>
-              {/* Not shown: four words under a photo explain themselves. Screen readers do read it. */}
-              <h1 className={styles.hiddenHeading} ref={headingRef} tabIndex={-1}>
-                What's doing the most work here?
-              </h1>
-              <Choices choices={question.choices} disabled={saving} onChoose={handleChoice} />
-              <p role="alert" className={styles.error}>
-                {error}
-              </p>
-            </>
-          )}
+      <div className={styles.panel}>
+        {step === "choose" && (
+          <>
+            {/* Not shown: four words under a photo explain themselves. Screen readers do read it. */}
+            <h1 className="visually-hidden" ref={headingRef} tabIndex={-1}>
+              What's doing the most work here?
+            </h1>
+            <Choices choices={question.choices} disabled={saving} onChoose={handleChoice} />
+            <p role="alert" className={styles.error}>
+              {error}
+            </p>
+          </>
+        )}
 
-          {step === "reveal" && reveal && (
-            <>
-              <h1 className={styles.heading} ref={headingRef} tabIndex={-1}>
-                {ELEMENT_LABELS[reveal.primaryElement]}{" "}
-                {!reveal.correct && (
-                  <span className={styles.picked}>You picked {ELEMENT_LABELS[reveal.choice].toLowerCase()}</span>
-                )}
-              </h1>
-              <RevealPanel reveal={reveal} />
-              {onNext && (
-                <div className={styles.actions}>
-                  <Button onClick={onNext}>{nextLabel}</Button>
-                </div>
+        {step === "reveal" && reveal && (
+          <>
+            <h1 className={styles.heading} ref={headingRef} tabIndex={-1}>
+              {ELEMENT_LABELS[reveal.primaryElement]}{" "}
+              {!reveal.correct && (
+                <span className={styles.picked}>You picked {ELEMENT_LABELS[reveal.choice].toLowerCase()}</span>
               )}
-            </>
-          )}
-        </div>
-      </main>
-    </>
+            </h1>
+            <RevealPanel reveal={reveal} />
+            {next && (
+              <div className={styles.actions}>
+                <Button onClick={next.onClick}>{next.label}</Button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </main>
   );
 }

@@ -12,9 +12,12 @@
     "preview": "vite preview",
     "typecheck": "cf workers types && tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
     "test": "vitest run && node --test \"scripts/*.test.ts\"",
-    "setup": "npm run db:migrate && npm run catalog:local",
+    "setup": "npm run db:migrate && npm run catalog:images && npm run catalog:local",
     "db:migrate": "node scripts/migrate.ts --local",
     "catalog:check": "node scripts/sync-catalog.ts --check",
+    "catalog:images": "node scripts/get-images.ts",
+    "catalog:blind": "node scripts/blind.ts",
+    "catalog:decide": "node scripts/decide.ts",
     "catalog:local": "node scripts/sync-catalog.ts --local --preview-drafts"
   },
   "dependencies": {

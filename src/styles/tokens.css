@@ -41,6 +41,7 @@
   --header-height: 3rem;
   --reading-width: 40rem;
   --thumbnail-min: 9rem;
+  --gallery-row: 7rem; /* two wide photos next to each other on a phone */
   --panel-min-height: 14rem; /* room for the words, so the photo never moves */
   --photo-max-height: min(66dvh, 100dvh - var(--header-height) - var(--panel-min-height));
 
@@ -48,12 +49,16 @@
   --photo-filter: grayscale(1);
 
   --time-fast: 150ms;
-  --time-fade: 1500ms; /* choices appearing */
+}
+
+@media (min-width: 900px) {
+  :root {
+    --gallery-row: 11rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --time-fast: 0ms;
-    --time-fade: 0ms;
   }
 }

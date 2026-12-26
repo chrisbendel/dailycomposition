@@ -1,0 +1,25 @@
+{
+  "id": "photo-006",
+  "file": "photo-006",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Lone_ranger_%28Unsplash%29.jpg/1920px-Lone_ranger_%28Unsplash%29.jpg",
+  "width": 1600,
+  "height": 1067,
+  "title": "Lone ranger",
+  "creator": "Clem Onojeghuo",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lone_ranger_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170429042558/https://unsplash.com/photos/ZT7wtY1DiPU",
+  "altText": "A person in a long coat walking through a dark covered walkway.",
+  "primaryElement": "leading-lines",
+  "otherElements": [
+    "symmetry",
+    "light",
+    "framing",
+    "diagonals",
+    "layering"
+  ],
+  "explanation": "The rails, the ribs and the strip of light all run to the same far point, and pull you down the tunnel with the walker. It feels like there is only one way to go.",
+  "fieldCue": "find a corridor or bridge, stand in the middle, and see where all its edges meet.",
+  "status": "approved"
+}

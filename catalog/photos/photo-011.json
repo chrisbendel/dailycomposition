@@ -1,0 +1,28 @@
+{
+  "id": "photo-011",
+  "file": "photo-011",
+  "imageUrl": "https://www.artic.edu/iiif/2/7e30ee9a-e19c-2a0c-1ff5-7cc55a23bffd/full/1686,/0/default.jpg",
+  "crop": {
+    "left": 42,
+    "top": 42,
+    "width": 1600,
+    "height": 2018
+  },
+  "width": 1269,
+  "height": 1600,
+  "title": "Georgia O'Keeffe",
+  "creator": "Alfred Stieglitz",
+  "sourceUrl": "https://www.artic.edu/artworks/66424",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "A woman looking into the camera, with both hands near her face.",
+  "primaryElement": "fill-the-frame",
+  "otherElements": [
+    "light",
+    "diagonals",
+    "framing"
+  ],
+  "explanation": "Her face and hands reach almost to every edge, with nothing else to look at. Being this close feels intimate, and a little uncomfortable, as if she is studying you.",
+  "fieldCue": "take a portrait, then step closer until the top of the head is cut off.",
+  "status": "approved"
+}

@@ -23,28 +23,62 @@ npm run dev
 Then open http://localhost:5173. Every design token and component is at
 http://localhost:5173/design (that page is not in the real build).
 
+## How a photo gets on the site
+
+1. **Find:** you ask Claude for photos. It searches museums and Wikimedia Commons, and
+   writes a file for each photo in `catalog/photos/`, with a link to the original image.
+2. **Draft:** Claude writes the label, the text and the credit into that file.
+   `npm run catalog:images` downloads the image once and makes the two sizes we use.
+3. **Check:** `npm run catalog:check` looks for mistakes and repeats. No AI.
+4. **Review:** three Claude agents play the photo blind. If they agree, it's approved.
+5. **Merge:** you merge the pull request. It has the text, but no images.
+6. **Deploy:** approved photos go live. The images go into R2, Cloudflare's file storage.
+   The text goes into D1, the database, with only the name of the image.
+
+Images are never in Git. On your computer they're in `catalog/images/`, and
+`npm run setup` gets any that are missing. If you lose the folder, it makes them again
+from the original links.
+
+### Where AI is used, and what it costs
+
+Only in steps 1, 2 and 4, inside Claude Code on your computer, and only when you ask. It
+counts toward the limits of your Claude plan. The site itself never calls AI and has no API
+key, so visitors can't cause AI costs.
+
+The first review, 3 agents and 18 photos, used about 170,000 tokens (57,000 per agent).
+
 ## Review photos
 
-With `npm run dev` running, open http://localhost:5173/review and pick a waiting
-photo. You answer it first, like a visitor. If you pick something else than the
-label, maybe the photo isn't clear enough. Then you can fix the text, and approve or
-reject it. Both take you to the next waiting photo.
+Agents do this, so you can play every photo without knowing the answer: ask Claude to
+review the drafts. Three of them play each photo blind, and it's approved if they agree with
+the label. Questions only you can answer, like an unclear license, are at the top of
+http://localhost:5173/review.
 
-Your decisions are saved in `catalog/photos/`, and an approved photo's images move to
-`public/photos/`. To play with your edits on the local site, run
+You can also decide yourself, but that shows you the answer. With `npm run dev` running,
+open the review page and pick a waiting photo. You answer it first, like a visitor. If you
+pick something else than the label, maybe the photo isn't clear enough. Then you can fix the
+text, and approve or reject it. Both take you to the next waiting photo.
+
+Your decisions are saved in `catalog/photos/`. To play with your edits on the local site, run
 `npm run catalog:local`. Nothing goes live until the next deploy.
+
+Locally, every reload lets you answer a day again. On the live site you see your saved
+answer instead.
 
 Use Chrome or Firefox locally. Your player cookie is HTTPS-only, and Safari
 doesn't make an exception for localhost, so there it would forget you.
 
 | Command | What it does |
 |---|---|
-| `npm run setup` | Creates the local database and loads the photos. Run it again after pulling changes. |
+| `npm run setup` | Creates the local database, gets the images and loads the photos. Run it again after pulling changes. |
 | `npm run dev` | Starts the site and the API, and reloads when you edit something |
 | `npm test` | Tests the API, the daily photo, the choices and saving a review |
 | `npm run typecheck` | Finds type mistakes |
 | `npm run build` | Makes the version that would be deployed |
-| `npm run catalog:check` | Checks every photo file for mistakes |
+| `npm run catalog:check` | Checks every photo file for mistakes, and drafts for repeats |
+| `npm run catalog:images` | Downloads the images that are missing on your computer |
+| `npm run catalog:blind` | Prepares the blind test for the drafts |
+| `npm run catalog:decide` | Approves or rejects photos without opening the review page |
 | `npm run catalog:local` | Loads the photos into the local database, **drafts included** |
 
 `setup` and `catalog:local` include drafts so you can try them. The live site
@@ -60,8 +94,7 @@ pretend past days, so that page isn't empty.
 | `shared/` | Things both sides use: the list of elements, the shapes of the data |
 | `migrations/` | The database tables, as plain SQL |
 | `catalog/photos/` | One JSON file per photo: labels, explanation, credit |
-| `catalog/drafts/` | Images of drafts. Never deployed. |
-| `public/photos/` | Images of approved photos. Deployed. |
+| `catalog/images/` | The images. Not in Git, see above. |
 | `scripts/` | Small tools you run by hand |
 | `test/` | Tests |
 
@@ -70,8 +103,8 @@ pretend past days, so that page isn't empty.
 At midnight UTC, Cloudflare runs `scheduled` in `worker/index.ts`. It picks an
 approved photo that was never used and saves it in the `daily_photos` table, even
 if nobody visits. If all were used, the oldest one comes back. Once a day is over,
-its photo shows up under Past days, never earlier. "Next" on a past day brings
-another one, those you haven't answered first.
+its photo shows up under Past days, never earlier. There, the arrows
+in the header (or on your keyboard) take you to the day before or after.
 
 The schedule doesn't run on your computer. There, the first visit of the day picks
 the photo.
@@ -80,8 +113,7 @@ the photo.
 
 1. `src/pages/DayPage.tsx` asks the API for today's photo. The reply has the
    photo and 4 choices, but not the answer.
-2. `src/components/Round.tsx` runs the steps: load, look for 3 seconds, choose,
-   reveal.
+2. `src/components/Round.tsx` runs the steps: load, choose, reveal.
 3. When you tap a word, `src/api.ts` sends the choice and the time it took to
    `POST /api/responses`.
 4. `worker/index.ts` receives it. `worker/responses.ts` checks every value, and

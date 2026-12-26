@@ -2,12 +2,9 @@ import { useEffect, useState } from "react";
 import type { PastDay } from "../../shared/types.ts";
 import { errorMessage, getPastDays } from "../api.ts";
 import { ContactSheet } from "../components/ContactSheet.tsx";
-import { Header } from "../components/Header.tsx";
 import { Message } from "../components/Message.tsx";
+import { longDate } from "../dates.ts";
 import styles from "./PastPage.module.css";
-
-// Dates are UTC days, so they must be shown as UTC too, or some people see the day before.
-const dateFormat = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 /** Every earlier photo of the day. */
 export function PastPage() {
@@ -28,19 +25,19 @@ export function PastPage() {
 
   return (
     <>
-      <Header />
       {error && <Message text={error} onRetry={() => setAttempt(attempt + 1)} />}
       {!error && days?.length === 0 && <Message text="Nothing here yet. Today's photo moves here tomorrow." />}
       {!error && days && days.length > 0 && (
         <main className={styles.page}>
-          <h1 className={styles.title}>Past days</h1>
+          {/* The header already says it. */}
+          <h1 className="visually-hidden">Past days</h1>
           <ContactSheet
             items={days.map((day) => ({
               ...day,
               href: `/past/${day.date}`,
               label: (
                 <>
-                  {dateFormat.format(new Date(day.date))}
+                  {longDate(day.date)}
                   {day.answered && <span aria-label="answered"> ✓</span>}
                 </>
               ),

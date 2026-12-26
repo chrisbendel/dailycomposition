@@ -1,0 +1,24 @@
+{
+  "id": "photo-009",
+  "file": "photo-009",
+  "imageUrl": "https://openaccess-cdn.clevelandart.org/2009.12/2009.12_print.jpg",
+  "width": 1600,
+  "height": 1276,
+  "title": "Entrance to Torumal Paiks Palace",
+  "creator": "A. W. A. Plâté Studio",
+  "sourceUrl": "https://clevelandart.org/art/2009.12",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "A large, empty palace hall with carved columns and a door at the far end.",
+  "primaryElement": "symmetry",
+  "otherElements": [
+    "framing",
+    "light",
+    "pattern",
+    "leading-lines",
+    "layering"
+  ],
+  "explanation": "The left side answers the right, column for column, with the door in the middle. That balance makes the empty hall feel calm and grand.",
+  "fieldCue": "stand exactly in the middle of a room or street, and line up both sides before you shoot.",
+  "status": "approved"
+}

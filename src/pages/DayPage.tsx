@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import type { DailyResponse } from "../../shared/types.ts";
 import { errorMessage, getDay } from "../api.ts";
-import { Header } from "../components/Header.tsx";
 import { Message } from "../components/Message.tsx";
 import { Round } from "../components/Round.tsx";
-import { navigate } from "../router.ts";
 
 /** One day's photo, the same for everyone. Without a date it's today's: the home page. */
 export function DayPage({ date }: { date?: string }) {
@@ -23,21 +21,11 @@ export function DayPage({ date }: { date?: string }) {
     };
   }, [date, attempt]);
 
-  if (error) {
-    return (
-      <>
-        <Header />
-        <Message text={error} onRetry={() => setAttempt(attempt + 1)} />
-      </>
-    );
-  }
+  if (error) return <Message text={error} onRetry={() => setAttempt(attempt + 1)} />;
   if (!day) return null;
 
-  return (
-    <Round
-      question={day.question}
-      savedReveal={day.reveal}
-      onNext={date ? () => navigate("/practice") : undefined}
-    />
-  );
+  // While developing, every reload asks again, so you can keep trying the whole round.
+  const savedReveal = import.meta.env.DEV ? null : day.reveal;
+
+  return <Round question={day.question} savedReveal={savedReveal} />;
 }

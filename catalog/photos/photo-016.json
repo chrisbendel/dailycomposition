@@ -1,0 +1,23 @@
+{
+  "id": "photo-016",
+  "file": "photo-016",
+  "imageUrl": "https://openaccess-cdn.clevelandart.org/2008.49/2008.49_print.jpg",
+  "width": 1062,
+  "height": 1600,
+  "title": "Totems, Old Shipyard, Rye",
+  "creator": "Paul Nash",
+  "sourceUrl": "https://clevelandart.org/art/2008.49",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "Old wooden posts leaning against a wall.",
+  "primaryElement": "pattern",
+  "otherElements": [
+    "fill-the-frame",
+    "light",
+    "layering",
+    "diagonals"
+  ],
+  "explanation": "The same tall shape stands side by side across the whole picture, but no two tops are alike. They start to feel like a crowd of people waiting.",
+  "fieldCue": "find a row of similar things, and look for how each one differs.",
+  "status": "approved"
+}

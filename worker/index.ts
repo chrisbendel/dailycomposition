@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
-import type { DailyResponse, PastDaysResponse, PracticeResponse, Reveal } from "../shared/types.ts";
+import type { DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 import { findSavedPhoto, getDailyPhoto, utcDate } from "./daily.ts";
-import { getPastDays, getPracticePhoto } from "./days.ts";
+import { getPastDays } from "./days.ts";
 import { getReleasedPhoto, getChoices, toQuestion } from "./photos.ts";
 import { ensurePlayer, readPlayerId } from "./player.ts";
 import { buildReveal, findChoiceOnDate, findFirstChoice, parseAnswer, saveAnswer } from "./responses.ts";
@@ -51,12 +51,6 @@ app.get("/api/days/:date", async (c) => {
   return c.json<DailyResponse>({ date, question: toQuestion(photo), reveal });
 });
 
-app.get("/api/practice", async (c) => {
-  const photo = await getPracticePhoto(c.env.DB, readPlayerId(c), utcDate(new Date()));
-  if (!photo) return c.json({ error: "Nothing to practice yet. Come back tomorrow." }, 404);
-  return c.json<PracticeResponse>({ question: toQuestion(photo) });
-});
-
 app.post("/api/responses", limitBody, async (c) => {
   const answer = parseAnswer(await c.req.json().catch(() => null));
   if (!answer) return c.json({ error: "Invalid answer" }, 400);
@@ -70,6 +64,18 @@ app.post("/api/responses", limitBody, async (c) => {
   await saveAnswer(c.env.DB, photo, playerId, answer, now);
 
   return c.json<Reveal>(await buildReveal(c.env.DB, photo, answer.choice));
+});
+
+// The images, straight from R2. The database only knows their file names.
+app.get("/photos/:name", async (c) => {
+  const image = await c.env.IMAGES.get(c.req.param("name"));
+  if (!image) return c.json({ error: "There's no such image" }, 404);
+  return c.body(image.body, 200, {
+    "Content-Type": "image/webp",
+    ETag: image.httpEtag,
+    // Browsers may keep an image for a year. A published image never changes: a new version gets a new photo ID.
+    "Cache-Control": "public, max-age=31536000, immutable",
+  });
 });
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));

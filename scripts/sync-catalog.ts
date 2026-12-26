@@ -1,15 +1,17 @@
 /**
- * Loads catalog/photos/*.json into D1.
+ * Loads the photos into Cloudflare: catalog/photos/*.json into the database (D1), and
+ * their images into the file storage (R2).
  *
  *   node scripts/sync-catalog.ts --check                   only look for mistakes
- *   node scripts/sync-catalog.ts --local                   approved photos -> local database
+ *   node scripts/sync-catalog.ts --local                   approved photos -> the pretend Cloudflare on your computer
  *   node scripts/sync-catalog.ts --local --preview-drafts  drafts too, so you can try them locally
- *   node scripts/sync-catalog.ts --remote                  approved photos -> live database
+ *   node scripts/sync-catalog.ts --remote                  approved photos -> the live site
  */
 import path from "node:path";
 import type { CatalogPhoto } from "../shared/types.ts";
-import { findAllProblems, readCatalog } from "./catalog.ts";
-import { runSql, type Target } from "./database.ts";
+import { uploadImages } from "./bucket.ts";
+import { findAllProblems, findLookalikes, findRepeatedSources, imagePath, readCatalog, SIZES } from "./catalog.ts";
+import { runSql, type Target } from "./cloudflare.ts";
 
 const root = path.join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -20,19 +22,30 @@ const previewDrafts = args.includes("--preview-drafts");
 if ([checkOnly, remote, args.includes("--local")].filter(Boolean).length !== 1) {
   fail(["Choose exactly one of --check, --local or --remote."]);
 }
-if (previewDrafts && remote) fail(["Drafts can never go to the live database."]);
+if (previewDrafts && remote) fail(["Drafts can never go to the live site."]);
 
 const photos = readCatalog(root);
 fail(photos.flatMap((photo) => findAllProblems(root, photo).map((problem) => `${photo.id}: ${problem}`)));
+fail(findRepeatedSources(photos));
 
 const approved = photos.filter((photo) => photo.status === "approved");
 const drafts = photos.filter((photo) => photo.status === "draft");
 const rejected = photos.length - approved.length - drafts.length;
 console.log(`Catalog is fine: ${approved.length} approved, ${drafts.length} draft, ${rejected} rejected.`);
 
-if (!checkOnly) {
+if (checkOnly) {
+  const { same, lookCloser } = await findLookalikes(root, photos);
+  if (lookCloser.length > 0) console.log(`Look a bit alike, so compare them by eye:\n${lookCloser.map((pair) => `  ${pair}`).join("\n")}`);
+  fail(same);
+} else {
   const toLoad = previewDrafts ? [...approved, ...drafts] : approved;
   const target: Target = remote ? "remote" : "local";
+  // Images first, so no photo is ever listed without its image. The review page shows
+  // rejected photos too, so locally every image goes in.
+  const withImages = previewDrafts ? photos : approved;
+  const uploaded = uploadImages(withImages.flatMap((photo) => SIZES.map((size) => path.join(root, imagePath(photo, size)))), target);
+  console.log(`Uploaded ${uploaded} new images.`);
+
   // Hide everything first, then switch on what's in the list. Rows are never
   // deleted, because people's saved answers point to them.
   runSql(["UPDATE photos SET status = 'draft'", ...toLoad.map(buildInsert), ...(previewDrafts ? buildSamplePastDays(toLoad) : [])], target);
@@ -65,10 +78,10 @@ function buildInsert(photo: CatalogPhoto): string {
   );
 }
 
-/** Local preview only: pretends each photo but the last already had its day, so "Past days" isn't empty. */
+/** Local preview only: pretends a few photos already had their day, so "Past days" isn't empty. */
 function buildSamplePastDays(all: CatalogPhoto[]): string[] {
   const dayMs = 24 * 60 * 60 * 1000;
-  return all.slice(0, -1).map((photo, index) => {
+  return all.slice(0, Math.min(4, all.length - 1)).map((photo, index) => {
     const date = new Date(Date.now() - (index + 1) * dayMs).toISOString().slice(0, 10);
     return `INSERT OR IGNORE INTO daily_photos (date, photo_id) VALUES ('${date}', '${photo.id}')`;
   });

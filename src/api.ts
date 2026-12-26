@@ -1,4 +1,4 @@
-import type { Answer, DailyResponse, PastDaysResponse, PracticeResponse, Reveal } from "../shared/types.ts";
+import type { Answer, DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 
 /** An error the server explained, so its message is safe to show. */
 export class ApiError extends Error {}
@@ -16,8 +16,6 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const getDay = (date?: string) => request<DailyResponse>(date ? `/api/days/${date}` : "/api/daily");
 
 export const getPastDays = () => request<PastDaysResponse>("/api/days");
-
-export const getPractice = () => request<PracticeResponse>("/api/practice");
 
 export const sendAnswer = (answer: Answer) =>
   request<Reveal>("/api/responses", {

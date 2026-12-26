@@ -1,10 +1,24 @@
+/*
+ * Every photo starts at the same height and as wide as its shape needs. Then a row
+ * stretches to fill the width. Nothing is cropped: the edges are part of the composition.
+ */
 .sheet {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--thumbnail-min), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-4) var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.cell {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--gallery-row));
+}
+
+/* Takes the space left in the last row, so its photos don't become huge. */
+.sheet::after {
+  content: "";
+  flex-grow: 1000;
 }
 
 .item {
@@ -15,13 +29,10 @@
   text-decoration: none;
 }
 
-/* Never cropped: the edges are part of the composition. */
 .image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
   background: var(--neutral-1);
   filter: var(--photo-filter);
 }

@@ -1,6 +1,7 @@
 {
   "id": "photo-005",
   "file": "photo-005",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Pier_reaching_out_to_the_lake_%28Unsplash%29.jpg/1920px-Pier_reaching_out_to_the_lake_%28Unsplash%29.jpg",
   "width": 1600,
   "height": 999,
   "title": "Pier reaching out to the lake",
@@ -8,6 +9,7 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pier_reaching_out_to_the_lake_(Unsplash).jpg",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170504094326/https://unsplash.com/photos/mAXVJVL0fn8",
   "altText": "A wooden pier on a calm lake, with trees on the far shore.",
   "primaryElement": "leading-lines",
   "otherElements": [
@@ -18,6 +20,5 @@
   ],
   "explanation": "The two edges of the pier start at your feet and close in on each other. They walk your eye out over the water toward the far shore.",
   "fieldCue": "stand where a path or railing starts, get low, and let it run away from you.",
-  "reviewNote": "Wikimedia Commons still tags its license as \"review needed\". Open the source page and check.",
-  "status": "draft"
+  "status": "approved"
 }

@@ -1,0 +1,23 @@
+{
+  "id": "photo-017",
+  "file": "photo-017",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Lighthouse_overlooking_the_waves_%28Unsplash%29.jpg/1920px-Lighthouse_overlooking_the_waves_%28Unsplash%29.jpg",
+  "width": 1600,
+  "height": 1067,
+  "title": "Lighthouse overlooking the waves",
+  "creator": "Rob Bye",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lighthouse_overlooking_the_waves_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170505115829/https://unsplash.com/photos/7bt4ngmSu9Y",
+  "altText": "A lighthouse by the sea, with big waves and tiny surfers.",
+  "primaryElement": "layering",
+  "otherElements": [
+    "rule-of-thirds",
+    "diagonals",
+    "light"
+  ],
+  "explanation": "The lighthouse is close, the breaking wave is behind it, and the tiny surfers are farther still. Seeing all three at once shows how big the sea is, and it feels dangerous.",
+  "fieldCue": "put something of a known size in front, and something wild far behind it.",
+  "status": "approved"
+}

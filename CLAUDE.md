@@ -15,6 +15,11 @@ A small site that trains the owner to recognize photo composition. Read
 Cloudflare Workers Free plan only. Limits (check the docs again before relying on
 them): 100,000 Worker requests/day, 10 ms CPU, D1 5M rows read and 100k written/day.
 
+For now AI only runs in Claude Code, on Chris's Claude plan, when Chris asks. No API keys and
+no scheduled AI without asking first. Later the site can use Cloudflare Workers AI, but only
+within its free 10,000 neurons a day: on the free plan it fails after that instead of billing. After running agents, say how
+many ran, on which model, and how many tokens they used.
+
 ## Look and feel
 The photo is everything. Quiet page, as few controls and words as possible.
 Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
@@ -23,9 +28,11 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - Photo on top, choices as plain words below. No tapping on the photo.
 - The reveal is the lesson: one idea, two sentences, one thing to try. The photo stays
   untouched. Drawn shapes on top were tried and removed (#11).
-- The photo of the day ends without a button. Only past days have one: "Next".
-- No loading bar or countdown: after 3 seconds the choices just fade in.
-- Navigation stays hidden until the reveal.
+- A round ends without a button. The header is enough to go somewhere else.
+- No loading bar, countdown or delay. The choices appear together with the photo, in gray, so
+  the photo stays the center of attention.
+- The header is always there and always small: the logo (today's photo), "Past days", and on a
+  past day its date with arrows to the days next to it. No answer needed to skip a day.
 - No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
   picked something else, small gray text says what.
 - Votes are one line of text, no bars.
@@ -36,20 +43,28 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - Cloudflare setup lives in `cloudflare.config.ts`. The current Vite plugin ignores
   `wrangler.jsonc`, and the command line tool is `cf`, not `wrangler`.
 - `catalog/photos/*.json` is the source of truth for photos. Scripts load it into D1.
-- Photos are downloaded once, resized to WebP, and served as static files. No live
-  API calls or embeds. Move to R2 when there are several hundred.
-- CC0, public domain, or "no known restrictions" only. Verify on each photo's own source
-  page: a collection can hold exceptions. Store credit.
-- A new photo is `"status": "draft"`. Only Chris approves, on `/review`. Approving moves the
-  images from `catalog/drafts/` to `public/photos/`. Rejected files stay, so they aren't
-  suggested again. Put doubts for Chris in `reviewNote`.
+- Images live in R2 (Cloudflare's file storage), never in Git. Each photo file has the
+  `imageUrl` of the original, and `npm run catalog:images` makes our two WebP sizes from it.
+  The Worker serves them at `/photos/`. No live API calls or embeds.
+- An image never changes once its photo is live, because browsers keep it for a year. A new
+  version gets a new photo ID.
+- CC0, public domain, "no known restrictions" or CC BY only. CC BY also needs a note that
+  we changed the photo, which the credit line adds. Nothing with ND, NC or SA. Verify on
+  each photo's own source page: a collection can hold exceptions. Store credit.
+- No photo twice. `catalog:check` blocks the same source page and near-identical pixels, and
+  lists pairs that look a bit alike, to compare by eye. A heavy crop can still slip through.
+- Chris uses the site to learn, so never tell Chris the answer to a photo: not in replies,
+  commits, issues or pull requests.
+- A new photo is `"status": "draft"`. Agents play it blind and approve it if they agree (the
+  `review-photos` skill). Chris only gets questions, like an unclear license, and can still
+  decide anything on `/review`. Rejected files stay, so they aren't suggested again. Put
+  questions for Chris in `reviewNote`, without the answer.
 - Alt text, IDs and file names must not hint at the answer.
 - Pick photos you can reduce to 2-4 big masses of dark, mid and light in your head. If you
   can't, don't use it.
 - Elements that are also in the photo go in `otherElements`, so they're never distractors.
-- One daily photo is the heart of the site. Past days pile up in `/past`. "Next" on a
-  past day opens `/practice`, which only uses past days. It isn't in the menu. No photo can
-  be seen through the API before its day.
+- One daily photo is the heart of the site. Past days pile up in `/past`, a gallery
+  where every photo keeps its own shape. No photo can be seen through the API before its day.
 - The daily photo changes at midnight UTC (a cron trigger) and is saved per date in
   `daily_photos`.
 - Public totals count first answers only. Progress will count every answer.
@@ -63,7 +78,10 @@ Mix eras and sources, so a week doesn't look like one collection. Counted Dec 20
 - Art Institute of Chicago: 4,224 public domain photographs, but only 470 from 1900 on.
 - Cleveland Museum of Art: 1,012 CC0 photographs.
 - The Met: 39,625 objects in the photographs department, only some public domain.
-- Wikimedia Commons and Openverse for recent CC0 photos.
+- Wikimedia Commons and Openverse for recent CC0 and CC BY photos. Unsplash photos on
+  Commons are only CC0 if they were on Unsplash before 5 June 2017.
+- Not used yet: Smithsonian Open Access (needs a free API key) and the National Gallery of
+  Art in Washington. Both offer CC0 images.
 
 ## Rate limits when finding photos
 Openverse allows 10 anonymous searches a day. Wikimedia limits shared cloud

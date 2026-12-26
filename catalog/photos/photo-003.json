@@ -1,6 +1,7 @@
 {
   "id": "photo-003",
   "file": "photo-003",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Lone_man_on_a_wet_beach_%28Unsplash%29.jpg/1920px-Lone_man_on_a_wet_beach_%28Unsplash%29.jpg",
   "width": 1600,
   "height": 1067,
   "title": "Lone man on a wet beach",
@@ -8,6 +9,7 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lone_man_on_a_wet_beach_(Unsplash).jpg",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170425020734/https://unsplash.com/photos/-r_UgyF_yb0",
   "altText": "A person walking on a wet beach, with a large rock in the sea behind.",
   "primaryElement": "light",
   "otherElements": [
@@ -17,6 +19,5 @@
   ],
   "explanation": "The person is small, but they are the darkest thing in the brightest part of the photo. That jump from dark to light pulls your eye there first.",
   "fieldCue": "face the light and wait for someone to walk through the brightest patch.",
-  "reviewNote": "Wikimedia Commons still tags its license as \"review needed\". Open the source page and check.",
-  "status": "draft"
+  "status": "approved"
 }

@@ -1,0 +1,59 @@
+/**
+ * Gets the images that aren't on this computer yet. They aren't in Git: each photo
+ * file says where its image comes from (`imageUrl`), so this can always make them again.
+ *
+ *   npm run catalog:images
+ *
+ * For every missing one it downloads the original once, cuts off the paper margin of
+ * a scan if there is a `crop`, and makes the two sizes the site uses.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { setTimeout as wait } from "node:timers/promises";
+import sharp from "sharp";
+import { formatPhoto, imagePath, readCatalog, SIZES } from "./catalog.ts";
+
+const root = path.join(import.meta.dirname, "..");
+const originals = path.join(root, "catalog/originals");
+const PAUSE_MS = 3000; // sources ask for slow downloads
+
+mkdirSync(originals, { recursive: true });
+mkdirSync(path.join(root, "catalog/images"), { recursive: true });
+
+const missing = readCatalog(root).filter((photo) => SIZES.some((size) => !existsSync(path.join(root, imagePath(photo, size)))));
+
+for (const photo of missing) {
+  const original = path.join(originals, photo.id);
+  if (!existsSync(original)) {
+    await download(photo.imageUrl, original);
+    await wait(PAUSE_MS);
+  }
+
+  // Read first, so sharp never has the file open while something else changes it.
+  let image = sharp(readFileSync(original)).rotate(); // turns it the way the camera was held
+  if (photo.crop) image = image.extract(photo.crop);
+
+  for (const size of SIZES) {
+    const { width, height } = await image
+      .clone()
+      .resize(size, size, { fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toFile(path.join(root, imagePath(photo, size)));
+    if (Math.max(width, height) < size) throw new Error(`${photo.id}: the image is too small, its longest side should be ${size}`);
+    if (size === 1600 && (width !== photo.width || height !== photo.height)) {
+      writeFileSync(path.join(root, "catalog/photos", `${photo.id}.json`), formatPhoto({ ...photo, width, height }));
+      console.log(`${photo.id}: saved its size, ${width} x ${height}`);
+    }
+  }
+  console.log(`${photo.id}: ready`);
+}
+console.log(missing.length === 0 ? "All images are here." : `Got ${missing.length} images.`);
+
+async function download(url: string, target: string) {
+  const response = await fetch(url, { headers: { "User-Agent": "photo-import/1.0" } });
+  if (!response.ok) {
+    const retry = response.headers.get("Retry-After");
+    throw new Error(`${url} answered ${response.status}${retry ? `, try again after ${retry} seconds` : ""}`);
+  }
+  writeFileSync(target, Buffer.from(await response.arrayBuffer()));
+}

@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
-import type { DailyResponse, PastDaysResponse, PracticeResponse, Reveal } from "../shared/types.ts";
+import type { DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 import { getChoices, type PhotoRow } from "../worker/photos.ts";
 import { addPhoto, api, clearDatabase, cookieFrom, useOnDay } from "./helpers.ts";
 
@@ -93,41 +93,6 @@ describe("past days", () => {
   });
 });
 
-describe("GET /api/practice", () => {
-  beforeEach(() => env.DB.exec("UPDATE daily_photos SET date = '2020-01-01'"));
-
-  it("keeps today's photo and waiting photos out", async () => {
-    await addPhoto("today");
-    await useOnDay("today", 0);
-    await addPhoto("waiting");
-    for (let i = 0; i < 10; i++) expect(await next()).toBe("a");
-  });
-
-  const next = async (cookie?: string) =>
-    (await (await api("/api/practice", { cookie })).json<PracticeResponse>()).question?.photoId;
-
-  it("never shows drafts", async () => {
-    await addPhoto("b", { status: "draft" });
-    await useOnDay("b", 1);
-    for (let i = 0; i < 10; i++) expect(await next()).toBe("a");
-  });
-
-  it("comes back to the photo I answered longest ago", async () => {
-    await addPhoto("b");
-    await useOnDay("b", 1);
-    const cookie = cookieFrom(await api("/api/responses", { body: { ...answer, photoId: "b" } }));
-    await api("/api/responses", { body: answer, cookie });
-    expect(await next(cookie)).toBe("b");
-  });
-
-  it("prefers photos I have not answered yet", async () => {
-    await addPhoto("b");
-    await useOnDay("b", 1);
-    const cookie = cookieFrom(await api("/api/responses", { body: answer }));
-    for (let i = 0; i < 10; i++) expect(await next(cookie)).toBe("b");
-  });
-});
-
 describe("POST /api/responses", () => {
   it("saves the answer and reveals the photo", async () => {
     const response = await api("/api/responses", { body: answer });
@@ -206,4 +171,18 @@ it("answers unknown API paths with JSON, not the web page", async () => {
   const response = await api("/api/nope");
   expect(response.status).toBe(404);
   expect(await response.json()).toEqual({ error: "Not found" });
+});
+
+describe("GET /photos", () => {
+  it("serves an image from the bucket, and lets browsers keep it", async () => {
+    await env.IMAGES.put("a-800.webp", "pixels");
+    const response = await api("/photos/a-800.webp");
+    expect(await response.text()).toBe("pixels");
+    expect(response.headers.get("Content-Type")).toBe("image/webp");
+    expect(response.headers.get("Cache-Control")).toContain("immutable");
+  });
+
+  it("answers 404 for an image that isn't there", async () => {
+    expect((await api("/photos/nope-800.webp")).status).toBe(404);
+  });
 });

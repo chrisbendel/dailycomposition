@@ -1,6 +1,7 @@
 {
   "id": "photo-004",
   "file": "photo-004",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Minimal_hike_on_the_dunes_%28Unsplash%29.jpg/1920px-Minimal_hike_on_the_dunes_%28Unsplash%29.jpg",
   "width": 1600,
   "height": 1067,
   "title": "Minimal hike on the dunes",
@@ -8,6 +9,7 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minimal_hike_on_the_dunes_(Unsplash).jpg",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170425020342/https://unsplash.com/photos/SJSpo9hQf7s",
   "altText": "A person walking across white sand under an evening sky.",
   "primaryElement": "negative-space",
   "otherElements": [
@@ -17,6 +19,6 @@
   ],
   "explanation": "Most of the photo is empty sky. All that nothing makes the walker feel tiny and alone, and leaves you nowhere else to look.",
   "fieldCue": "make your subject much smaller than feels right, and leave the rest empty.",
-  "reviewNote": "Wikimedia Commons still tags its license as \"review needed\". Open the source page and check.",
-  "status": "draft"
+  "reviewNote": "Dropped: weak without color.",
+  "status": "rejected"
 }

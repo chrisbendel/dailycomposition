@@ -1,6 +1,7 @@
 {
   "id": "photo-002",
   "file": "photo-002",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Dots_on_a_modern_facade_%28Unsplash%29.jpg/1920px-Dots_on_a_modern_facade_%28Unsplash%29.jpg",
   "width": 1600,
   "height": 1067,
   "title": "Dots on a modern facade",
@@ -8,6 +9,7 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dots_on_a_modern_facade_(Unsplash).jpg",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170429102718/https://unsplash.com/photos/uyth4HSgChM",
   "altText": "Part of a pale modern building with round holes, against a plain sky.",
   "primaryElement": "pattern",
   "otherElements": [
@@ -17,5 +19,5 @@
   ],
   "explanation": "One simple shape repeats across the whole wall. Because the rhythm is so steady, you notice the small change: the dots grow, then shrink toward the edge.",
   "fieldCue": "when something repeats, get closer until the repetition is the subject.",
-  "status": "draft"
+  "status": "approved"
 }

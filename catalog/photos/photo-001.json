@@ -1,6 +1,7 @@
 {
   "id": "photo-001",
   "file": "photo-001",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Boat_under_a_rocky_arch_%28Unsplash%29.jpg/1920px-Boat_under_a_rocky_arch_%28Unsplash%29.jpg",
   "width": 1067,
   "height": 1600,
   "title": "Boat under a rocky arch",
@@ -8,6 +9,7 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boat_under_a_rocky_arch_(Unsplash).jpg",
   "license": "CC0 1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170502213602/https://unsplash.com/photos/u3aim8PGE7I",
   "altText": "A small boat far out on grey water, with pale cliffs close by.",
   "primaryElement": "framing",
   "otherElements": [
@@ -16,6 +18,5 @@
   ],
   "explanation": "The dark rock closes in on every side, so your eye has only one way out: the bright gap with the tiny boat in it. Without that edge, the boat would be lost.",
   "fieldCue": "find a doorway, window or gap, step back, and put your subject inside it.",
-  "reviewNote": "Wikimedia Commons still tags its license as \"review needed\". Open the source page and check.",
-  "status": "draft"
+  "status": "approved"
 }

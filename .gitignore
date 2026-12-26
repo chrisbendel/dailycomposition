@@ -6,6 +6,9 @@ dist/
 *.log
 .DS_Store
 
+# Images live in R2. Get them with "npm run catalog:images".
+catalog/images/
+
 # Full-size downloads and saved Openverse searches (can be fetched again)
 catalog/originals/
 catalog/cache/

@@ -7,6 +7,10 @@ export type PhotoStatus = "draft" | "approved" | "rejected";
 export type CatalogPhoto = {
   id: string;
   file: string;
+  /** The original image, so `npm run catalog:images` can make our sizes from it. */
+  imageUrl: string;
+  /** The part of the original to keep, in its pixels. Only to cut the paper margin off a scan. */
+  crop?: { left: number; top: number; width: number; height: number };
   width: number;
   height: number;
   title: string;
@@ -14,12 +18,14 @@ export type CatalogPhoto = {
   sourceUrl: string;
   license: string;
   licenseUrl: string;
+  /** Where the license was confirmed, if the source page alone doesn't settle it. */
+  licenseProof?: string;
   altText: string;
   primaryElement: Element;
   otherElements: Element[];
   explanation: string;
   fieldCue: string;
-  /** Something to check before approving. Only shown on the review page. */
+  /** A question only Chris can answer, like an unclear license. Must not give away the answer. */
   reviewNote?: string;
   status: PhotoStatus;
 };
@@ -88,5 +94,3 @@ export type PastDay = {
 };
 
 export type PastDaysResponse = { days: PastDay[] };
-
-export type PracticeResponse = { question: Question };

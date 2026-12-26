@@ -1,0 +1,28 @@
+{
+  "id": "photo-012",
+  "file": "photo-012",
+  "imageUrl": "https://openaccess-cdn.clevelandart.org/2025.16/2025.16_print.jpg",
+  "crop": {
+    "left": 180,
+    "top": 182,
+    "width": 3055,
+    "height": 2140
+  },
+  "width": 1600,
+  "height": 1121,
+  "title": "Marsh Weeds",
+  "creator": "Peter Henry Emerson",
+  "sourceUrl": "https://clevelandart.org/art/2025.16",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "Plants in a snowy field, with trees and a fence in the distance.",
+  "primaryElement": "negative-space",
+  "otherElements": [
+    "layering",
+    "rule-of-thirds",
+    "light"
+  ],
+  "explanation": "A wide stretch of blank snow lies between the weeds and the trees, and it takes up most of the picture. All that emptiness makes the place feel cold and silent.",
+  "fieldCue": "after snow or in fog, let the blank part take up most of the picture.",
+  "status": "approved"
+}
