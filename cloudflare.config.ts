@@ -10,7 +10,7 @@ export default defineConfig({
     name: "dailycomposition",
     entrypoint,
     compatibilityDate: "2026-12-15",
-    domains: ["dailycomposition.com"],
+    domains: ["dailycomposition.com", "www.dailycomposition.com"],
     // Keeps error logs, so we can see what went wrong on the live site.
     observability: { enabled: true },
     assets: {
