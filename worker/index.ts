@@ -72,6 +72,18 @@ app.post("/api/responses", limitBody, async (c) => {
   return c.json<Reveal>(await buildReveal(c.env.DB, photo, answer.choice));
 });
 
+// The images, straight from R2. The database only knows their file names.
+app.get("/photos/:name", async (c) => {
+  const image = await c.env.IMAGES.get(c.req.param("name"));
+  if (!image) return c.json({ error: "There's no such image" }, 404);
+  return c.body(image.body, 200, {
+    "Content-Type": "image/webp",
+    ETag: image.httpEtag,
+    // Browsers may keep an image for a year. A published image never changes: a new version gets a new photo ID.
+    "Cache-Control": "public, max-age=31536000, immutable",
+  });
+});
+
 app.notFound((c) => c.json({ error: "Not found" }, 404));
 
 app.onError((error, c) => {

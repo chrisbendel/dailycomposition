@@ -1,11 +1,12 @@
 /** Reads and changes the photo files: catalog/photos/*.json and their images. */
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import type { CatalogPhoto, PhotoStatus, ReviewChange } from "../shared/types.ts";
+import type { CatalogPhoto, ReviewChange } from "../shared/types.ts";
 import { findPhotoProblems } from "../shared/validate-photo.ts";
 import { fingerprint, likeness, LOOK_CLOSER, SAME_PHOTO } from "./alike.ts";
 
-const SIZES = [800, 1600];
+/** The longest side of the two versions we make of every image, in pixels. */
+export const SIZES = [800, 1600];
 
 export function readCatalog(root: string): CatalogPhoto[] {
   return readdirSync(path.join(root, "catalog/photos"))
@@ -21,7 +22,7 @@ export function readCatalog(root: string): CatalogPhoto[] {
 /** Everything wrong with a photo, including missing images. */
 export function findAllProblems(root: string, photo: CatalogPhoto): string[] {
   const missing = SIZES.map((size) => imagePath(photo, size)).filter((image) => !existsSync(path.join(root, image)));
-  return [...findPhotoProblems(photo), ...missing.map((image) => `missing image ${image}`)];
+  return [...findPhotoProblems(photo), ...missing.map((image) => `missing image ${image}, run "npm run catalog:images"`)];
 }
 
 /** Photos that link to the same source page. Rejected ones count too, so they don't come back. */
@@ -79,19 +80,13 @@ export function reviewPhoto(root: string, id: string, change: ReviewChange): str
   const problems = [...findPhotoProblems(photo), ...findAllProblems(root, old).filter((problem) => problem.startsWith("missing"))];
   if (problems.length > 0) return problems;
 
-  for (const size of SIZES) {
-    const target = path.join(root, imagePath(photo, size));
-    mkdirSync(path.dirname(target), { recursive: true }); // git doesn't keep empty folders
-    renameSync(path.join(root, imagePath(old, size)), target);
-  }
   writeFileSync(path.join(root, "catalog/photos", `${id}.json`), formatPhoto(photo));
   return [];
 }
 
-/** Images in public/ get deployed, so only approved ones may be there. */
-export function imagePath(photo: { file: string; status: PhotoStatus }, size: number): string {
-  const folder = photo.status === "approved" ? "public/photos" : "catalog/drafts";
-  return `${folder}/${photo.file}-${size}.webp`;
+/** Where an image is on your computer. This folder isn't in Git: the site gets its images from R2. */
+export function imagePath(photo: { file: string }, size: number): string {
+  return `catalog/images/${photo.file}-${size}.webp`;
 }
 
 export function formatPhoto(photo: CatalogPhoto): string {

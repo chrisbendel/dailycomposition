@@ -1,6 +1,13 @@
 {
   "id": "photo-012",
   "file": "photo-012",
+  "imageUrl": "https://openaccess-cdn.clevelandart.org/2025.16/2025.16_print.jpg",
+  "crop": {
+    "left": 180,
+    "top": 182,
+    "width": 3055,
+    "height": 2140
+  },
   "width": 1600,
   "height": 1121,
   "title": "Marsh Weeds",

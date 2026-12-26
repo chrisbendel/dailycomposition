@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
@@ -8,12 +8,12 @@ import { findRepeatedSources, formatPhoto, readCatalog, reviewPhoto } from "./ca
 
 // Works on throwaway files, never on the real catalog.
 let root = "";
-const has = (file: string) => existsSync(path.join(root, file));
 const load = () => readCatalog(root)[0];
 
 const photo: CatalogPhoto = {
   id: "photo-001",
   file: "photo-001",
+  imageUrl: "https://example.com/photo.jpg",
   width: 1600,
   height: 1067,
   title: "Title",
@@ -39,35 +39,31 @@ const change: ReviewChange = {
 
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), "catalog-"));
-  for (const folder of ["catalog/photos", "catalog/drafts"]) mkdirSync(path.join(root, folder), { recursive: true });
+  for (const folder of ["catalog/photos", "catalog/images"]) mkdirSync(path.join(root, folder), { recursive: true });
   writeFileSync(path.join(root, "catalog/photos/photo-001.json"), formatPhoto(photo));
-  for (const size of [800, 1600]) writeFileSync(path.join(root, `catalog/drafts/photo-001-${size}.webp`), "image");
+  for (const size of [800, 1600]) writeFileSync(path.join(root, `catalog/images/photo-001-${size}.webp`), "image");
 });
 afterEach(() => rmSync(root, { recursive: true }));
 
-test("approving saves the edits and moves the images, and can be undone", () => {
+test("approving saves the edits, and can be undone", () => {
   assert.deepEqual(reviewPhoto(root, "photo-001", change), []);
   assert.deepEqual(load(), { ...photo, ...change });
-  assert.ok(has("public/photos/photo-001-800.webp") && has("public/photos/photo-001-1600.webp"));
-  assert.ok(!has("catalog/drafts/photo-001-800.webp"));
 
   assert.deepEqual(reviewPhoto(root, "photo-001", { ...change, status: "draft" }), []);
-  assert.ok(has("catalog/drafts/photo-001-800.webp") && !has("public/photos/photo-001-800.webp"));
+  assert.equal(load().status, "draft");
 });
 
-test("rejecting never puts images in the public folder", () => {
+test("rejecting keeps the file, so the photo is not suggested again", () => {
   assert.deepEqual(reviewPhoto(root, "photo-001", { ...change, status: "rejected" }), []);
   assert.equal(load().status, "rejected");
-  assert.ok(has("catalog/drafts/photo-001-800.webp") && !has("public/photos/photo-001-800.webp"));
 });
 
 test("a mistake or a missing image changes nothing", () => {
   assert.equal(reviewPhoto(root, "photo-001", { ...change, explanation: " " }).length, 1);
-  rmSync(path.join(root, "catalog/drafts/photo-001-1600.webp"));
+  rmSync(path.join(root, "catalog/images/photo-001-1600.webp"));
   assert.equal(reviewPhoto(root, "photo-001", change).length, 1);
   assert.equal(reviewPhoto(root, "nope", change).length, 1);
   assert.deepEqual(load(), photo);
-  assert.ok(has("catalog/drafts/photo-001-800.webp"));
 });
 
 test("only the listed fields can be changed", () => {

@@ -15,8 +15,9 @@ A small site that trains the owner to recognize photo composition. Read
 Cloudflare Workers Free plan only. Limits (check the docs again before relying on
 them): 100,000 Worker requests/day, 10 ms CPU, D1 5M rows read and 100k written/day.
 
-AI only runs in Claude Code, on Chris's Claude plan, when Chris asks. No API keys, no AI
-calls from the site, no scheduled AI without asking first. After running agents, say how
+For now AI only runs in Claude Code, on Chris's Claude plan, when Chris asks. No API keys and
+no scheduled AI without asking first. Later the site can use Cloudflare Workers AI, but only
+within its free 10,000 neurons a day: on the free plan it fails after that instead of billing. After running agents, say how
 many ran, on which model, and how many tokens they used.
 
 ## Look and feel
@@ -40,8 +41,11 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - Cloudflare setup lives in `cloudflare.config.ts`. The current Vite plugin ignores
   `wrangler.jsonc`, and the command line tool is `cf`, not `wrangler`.
 - `catalog/photos/*.json` is the source of truth for photos. Scripts load it into D1.
-- Photos are downloaded once, resized to WebP, and served as static files. No live
-  API calls or embeds. Move to R2 when there are several hundred.
+- Images live in R2 (Cloudflare's file storage), never in Git. Each photo file has the
+  `imageUrl` of the original, and `npm run catalog:images` makes our two WebP sizes from it.
+  The Worker serves them at `/photos/`. No live API calls or embeds.
+- An image never changes once its photo is live, because browsers keep it for a year. A new
+  version gets a new photo ID.
 - CC0, public domain, "no known restrictions" or CC BY only. CC BY also needs a note that
   we changed the photo, which the credit line adds. Nothing with ND, NC or SA. Verify on
   each photo's own source page: a collection can hold exceptions. Store credit.
@@ -51,8 +55,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   commits, issues or pull requests.
 - A new photo is `"status": "draft"`. Agents play it blind and approve it if they agree (the
   `review-photos` skill). Chris only gets questions, like an unclear license, and can still
-  decide anything on `/review`. Approving moves the images from `catalog/drafts/` to `public/photos/`. Rejected files stay, so they aren't
-  suggested again. Put questions for Chris in `reviewNote`, without the answer.
+  decide anything on `/review`. Rejected files stay, so they aren't suggested again. Put
+  questions for Chris in `reviewNote`, without the answer.
 - Alt text, IDs and file names must not hint at the answer.
 - Pick photos you can reduce to 2-4 big masses of dark, mid and light in your head. If you
   can't, don't use it.

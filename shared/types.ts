@@ -7,6 +7,10 @@ export type PhotoStatus = "draft" | "approved" | "rejected";
 export type CatalogPhoto = {
   id: string;
   file: string;
+  /** The original image, so `npm run catalog:images` can make our sizes from it. */
+  imageUrl: string;
+  /** The part of the original to keep, in its pixels. Only to cut the paper margin off a scan. */
+  crop?: { left: number; top: number; width: number; height: number };
   width: number;
   height: number;
   title: string;

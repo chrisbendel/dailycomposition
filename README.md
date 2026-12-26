@@ -26,15 +26,18 @@ http://localhost:5173/design (that page is not in the real build).
 ## How a photo gets on the site
 
 1. **Find:** you ask Claude for photos. It searches museums and Wikimedia Commons, and
-   downloads each photo once, with a free script. Originals stay on your computer.
-2. **Draft:** Claude writes the label, the text and the credit into `catalog/photos/`.
-   `npm run catalog:add` makes the two WebP sizes in `catalog/drafts/`.
+   writes a file for each photo in `catalog/photos/`, with a link to the original image.
+2. **Draft:** Claude writes the label, the text and the credit into that file.
+   `npm run catalog:images` downloads the image once and makes the two sizes we use.
 3. **Check:** `npm run catalog:check` looks for mistakes and repeats. No AI.
-4. **Review:** three Claude agents play the photo blind. If they agree, its images move to
-   `public/photos/`.
-5. **Merge:** you merge the pull request. Images and text live in this repository.
-6. **Deploy:** Cloudflare serves the images as plain files. The database only gets the text
-   and the file name, never the image.
+4. **Review:** three Claude agents play the photo blind. If they agree, it's approved.
+5. **Merge:** you merge the pull request. It has the text, but no images.
+6. **Deploy:** approved photos go live. The images go into R2, Cloudflare's file storage.
+   The text goes into D1, the database, with only the name of the image.
+
+Images are never in Git. On your computer they're in `catalog/images/`, and
+`npm run setup` gets any that are missing. If you lose the folder, it makes them again
+from the original links.
 
 ### Where AI is used, and what it costs
 
@@ -56,8 +59,7 @@ open the review page and pick a waiting photo. You answer it first, like a visit
 pick something else than the label, maybe the photo isn't clear enough. Then you can fix the
 text, and approve or reject it. Both take you to the next waiting photo.
 
-Your decisions are saved in `catalog/photos/`, and an approved photo's images move to
-`public/photos/`. To play with your edits on the local site, run
+Your decisions are saved in `catalog/photos/`. To play with your edits on the local site, run
 `npm run catalog:local`. Nothing goes live until the next deploy.
 
 Use Chrome or Firefox locally. Your player cookie is HTTPS-only, and Safari
@@ -65,13 +67,13 @@ doesn't make an exception for localhost, so there it would forget you.
 
 | Command | What it does |
 |---|---|
-| `npm run setup` | Creates the local database and loads the photos. Run it again after pulling changes. |
+| `npm run setup` | Creates the local database, gets the images and loads the photos. Run it again after pulling changes. |
 | `npm run dev` | Starts the site and the API, and reloads when you edit something |
 | `npm test` | Tests the API, the daily photo, the choices and saving a review |
 | `npm run typecheck` | Finds type mistakes |
 | `npm run build` | Makes the version that would be deployed |
 | `npm run catalog:check` | Checks every photo file for mistakes, and drafts for repeats |
-| `npm run catalog:add` | Makes the two image sizes for a new photo |
+| `npm run catalog:images` | Downloads the images that are missing on your computer |
 | `npm run catalog:blind` | Prepares the blind test for the drafts |
 | `npm run catalog:decide` | Approves or rejects photos without opening the review page |
 | `npm run catalog:local` | Loads the photos into the local database, **drafts included** |
@@ -89,8 +91,7 @@ pretend past days, so that page isn't empty.
 | `shared/` | Things both sides use: the list of elements, the shapes of the data |
 | `migrations/` | The database tables, as plain SQL |
 | `catalog/photos/` | One JSON file per photo: labels, explanation, credit |
-| `catalog/drafts/` | Images of drafts. Never deployed. |
-| `public/photos/` | Images of approved photos. Deployed. |
+| `catalog/images/` | The images. Not in Git, see above. |
 | `scripts/` | Small tools you run by hand |
 | `test/` | Tests |
 

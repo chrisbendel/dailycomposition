@@ -5,6 +5,7 @@ import { findPhotoProblems } from "../shared/validate-photo.ts";
 const good: CatalogPhoto = {
   id: "photo-001",
   file: "photo-001",
+  imageUrl: "https://example.com/photo.jpg",
   width: 1600,
   height: 1067,
   title: "Title",

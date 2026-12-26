@@ -27,7 +27,9 @@ export function findPhotoProblems(photo: CatalogPhoto): string[] {
   for (const field of texts) {
     if (typeof photo[field] !== "string" || photo[field].trim() === "") problems.push(`${field} is empty`);
   }
-  if (!/^https:\/\//.test(photo.sourceUrl ?? "")) problems.push("sourceUrl must start with https://");
+  for (const field of ["sourceUrl", "imageUrl"] as const) {
+    if (!/^https:\/\//.test(photo[field] ?? "")) problems.push(`${field} must start with https://`);
+  }
   if (!ALLOWED_LICENSE_URLS.some((allowed) => allowed.test(photo.licenseUrl ?? ""))) {
     problems.push("licenseUrl must be a CC0, public domain, no-known-restrictions or CC BY page");
   }

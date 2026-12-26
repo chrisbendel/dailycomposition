@@ -207,3 +207,17 @@ it("answers unknown API paths with JSON, not the web page", async () => {
   expect(response.status).toBe(404);
   expect(await response.json()).toEqual({ error: "Not found" });
 });
+
+describe("GET /photos", () => {
+  it("serves an image from the bucket, and lets browsers keep it", async () => {
+    await env.IMAGES.put("a-800.webp", "pixels");
+    const response = await api("/photos/a-800.webp");
+    expect(await response.text()).toBe("pixels");
+    expect(response.headers.get("Content-Type")).toBe("image/webp");
+    expect(response.headers.get("Cache-Control")).toContain("immutable");
+  });
+
+  it("answers 404 for an image that isn't there", async () => {
+    expect((await api("/photos/nope-800.webp")).status).toBe(404);
+  });
+});
