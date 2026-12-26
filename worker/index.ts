@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
-import type { DailyResponse, PastDaysResponse, PracticeResponse, Reveal } from "../shared/types.ts";
+import type { DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 import { findSavedPhoto, getDailyPhoto, utcDate } from "./daily.ts";
-import { getPastDays, getPracticePhoto } from "./days.ts";
+import { getPastDays } from "./days.ts";
 import { getReleasedPhoto, getChoices, toQuestion } from "./photos.ts";
 import { ensurePlayer, readPlayerId } from "./player.ts";
 import { buildReveal, findChoiceOnDate, findFirstChoice, parseAnswer, saveAnswer } from "./responses.ts";
@@ -49,12 +49,6 @@ app.get("/api/days/:date", async (c) => {
   const reveal = choice ? await buildReveal(c.env.DB, photo, choice) : null;
 
   return c.json<DailyResponse>({ date, question: toQuestion(photo), reveal });
-});
-
-app.get("/api/practice", async (c) => {
-  const photo = await getPracticePhoto(c.env.DB, readPlayerId(c), utcDate(new Date()));
-  if (!photo) return c.json({ error: "Nothing to practice yet. Come back tomorrow." }, 404);
-  return c.json<PracticeResponse>({ question: toQuestion(photo) });
 });
 
 app.post("/api/responses", limitBody, async (c) => {

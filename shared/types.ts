@@ -94,5 +94,3 @@ export type PastDay = {
 };
 
 export type PastDaysResponse = { days: PastDay[] };
-
-export type PracticeResponse = { question: Question };

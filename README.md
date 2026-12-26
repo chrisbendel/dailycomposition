@@ -103,8 +103,8 @@ pretend past days, so that page isn't empty.
 At midnight UTC, Cloudflare runs `scheduled` in `worker/index.ts`. It picks an
 approved photo that was never used and saves it in the `daily_photos` table, even
 if nobody visits. If all were used, the oldest one comes back. Once a day is over,
-its photo shows up under Past days, never earlier. "Next" on a past day brings
-another one, those you haven't answered first.
+its photo shows up under Past days, never earlier. There, the arrows
+in the header (or on your keyboard) take you to the day before or after.
 
 The schedule doesn't run on your computer. There, the first visit of the day picks
 the photo.

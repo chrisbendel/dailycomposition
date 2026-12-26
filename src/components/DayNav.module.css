@@ -1,0 +1,27 @@
+.nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.date {
+  min-width: var(--space-5); /* so the arrows stay put when the date changes */
+  text-align: center;
+  white-space: nowrap;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--header-height);
+  height: 100%;
+  color: var(--neutral-4);
+  font-size: var(--text-m);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    color: var(--neutral-5);
+  }
+}

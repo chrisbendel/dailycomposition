@@ -1,32 +1,26 @@
 import { followLink, usePath } from "../router.ts";
+import { DayNav } from "./DayNav.tsx";
 import styles from "./Header.module.css";
 
-const LINKS = [
-  { path: "/", label: "Today" },
-  { path: "/past", label: "Past days" },
-];
-
-/** `hidden` keeps the space but removes everything clickable, until the reveal. */
-export function Header({ hidden = false }: { hidden?: boolean }) {
+/** Always there: the logo leads to today's photo, and on a past day you can step to its neighbors. */
+export function Header() {
   const path = usePath();
-  const isPastDay = path.startsWith("/past/") || path === "/practice";
+  const pastDate = path.match(/^\/past\/(.+)$/)?.[1];
 
   return (
-    <header className={`${styles.header} ${hidden ? styles.hidden : ""}`}>
-      <span className={styles.name}>Daily Composition</span>
-      <nav className={styles.links}>
-        {LINKS.map((link) => (
-          <a
-            key={link.path}
-            href={link.path}
-            onClick={followLink}
-            className={styles.link}
-            aria-current={link.path === path ? "page" : isPastDay && link.path === "/past" ? "true" : undefined}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
+    <header className={styles.header}>
+      <a className={styles.link} href="/" onClick={followLink} aria-current={path === "/" ? "page" : undefined}>
+        <img src="/icon.svg" className={styles.logo} alt="Daily Composition: today's photo" />
+      </a>
+      {pastDate && <DayNav date={pastDate} />}
+      <a
+        className={`${styles.link} ${styles.past}`}
+        href="/past"
+        onClick={followLink}
+        aria-current={path === "/past" ? "page" : undefined}
+      >
+        Past days
+      </a>
     </header>
   );
 }

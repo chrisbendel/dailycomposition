@@ -28,10 +28,11 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - Photo on top, choices as plain words below. No tapping on the photo.
 - The reveal is the lesson: one idea, two sentences, one thing to try. The photo stays
   untouched. Drawn shapes on top were tried and removed (#11).
-- The photo of the day ends without a button. Only past days have one: "Next".
+- A round ends without a button. The header is enough to go somewhere else.
 - No loading bar, countdown or delay. The choices appear together with the photo, in gray, so
   the photo stays the center of attention.
-- Navigation stays hidden until the reveal.
+- The header is always there and always small: the logo (today's photo), "Past days", and on a
+  past day its date with arrows to the days next to it. No answer needed to skip a day.
 - No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
   picked something else, small gray text says what.
 - Votes are one line of text, no bars.
@@ -62,9 +63,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - Pick photos you can reduce to 2-4 big masses of dark, mid and light in your head. If you
   can't, don't use it.
 - Elements that are also in the photo go in `otherElements`, so they're never distractors.
-- One daily photo is the heart of the site. Past days pile up in `/past`. "Next" on a
-  past day opens `/practice`, which only uses past days. It isn't in the menu. No photo can
-  be seen through the API before its day.
+- One daily photo is the heart of the site. Past days pile up in `/past`, a gallery
+  where every photo keeps its own shape. No photo can be seen through the API before its day.
 - The daily photo changes at midnight UTC (a cron trigger) and is saved per date in
   `daily_photos`.
 - Public totals count first answers only. Progress will count every answer.

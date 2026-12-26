@@ -42,10 +42,12 @@ export function ReviewPhoto({ photo, onSaved, onDecided }: Props) {
           setMyChoice(choice);
           return toReveal(edited, choice);
         }}
-        nextLabel="Review"
-        onNext={() => {
-          setPlaying(false);
-          window.scrollTo(0, 0);
+        next={{
+          label: "Review",
+          onClick: () => {
+            setPlaying(false);
+            window.scrollTo(0, 0);
+          },
         }}
       />
     );

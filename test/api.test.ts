@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
-import type { DailyResponse, PastDaysResponse, PracticeResponse, Reveal } from "../shared/types.ts";
+import type { DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 import { getChoices, type PhotoRow } from "../worker/photos.ts";
 import { addPhoto, api, clearDatabase, cookieFrom, useOnDay } from "./helpers.ts";
 
@@ -90,41 +90,6 @@ describe("past days", () => {
     await addPhoto("b");
     const tomorrow = await useOnDay("b", -1);
     for (const date of [tomorrow, "2020-01-01", "junk"]) expect((await api(`/api/days/${date}`)).status).toBe(404);
-  });
-});
-
-describe("GET /api/practice", () => {
-  beforeEach(() => env.DB.exec("UPDATE daily_photos SET date = '2020-01-01'"));
-
-  it("keeps today's photo and waiting photos out", async () => {
-    await addPhoto("today");
-    await useOnDay("today", 0);
-    await addPhoto("waiting");
-    for (let i = 0; i < 10; i++) expect(await next()).toBe("a");
-  });
-
-  const next = async (cookie?: string) =>
-    (await (await api("/api/practice", { cookie })).json<PracticeResponse>()).question?.photoId;
-
-  it("never shows drafts", async () => {
-    await addPhoto("b", { status: "draft" });
-    await useOnDay("b", 1);
-    for (let i = 0; i < 10; i++) expect(await next()).toBe("a");
-  });
-
-  it("comes back to the photo I answered longest ago", async () => {
-    await addPhoto("b");
-    await useOnDay("b", 1);
-    const cookie = cookieFrom(await api("/api/responses", { body: { ...answer, photoId: "b" } }));
-    await api("/api/responses", { body: answer, cookie });
-    expect(await next(cookie)).toBe("b");
-  });
-
-  it("prefers photos I have not answered yet", async () => {
-    await addPhoto("b");
-    await useOnDay("b", 1);
-    const cookie = cookieFrom(await api("/api/responses", { body: answer }));
-    for (let i = 0; i < 10; i++) expect(await next(cookie)).toBe("b");
   });
 });
 
