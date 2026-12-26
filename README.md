@@ -47,7 +47,7 @@ will only ever get photos marked `"status": "approved"`.
 | `worker/` | The API (Hono), which runs on Cloudflare |
 | `shared/` | Things both sides use: the list of elements, the shapes of the data |
 | `migrations/` | The database tables, as plain SQL |
-| `catalog/photos/` | One JSON file per photo: labels, explanation, overlay, credit |
+| `catalog/photos/` | One JSON file per photo: labels, explanation, sketch, credit |
 | `catalog/drafts/` | Images of drafts. Never deployed. |
 | `public/photos/` | Images of approved photos. Deployed. |
 | `scripts/` | Small tools you run by hand |
@@ -65,6 +65,6 @@ will only ever get photos marked `"status": "approved"`.
    `worker/player.ts` finds your player ID, or makes one and sets the cookie.
 5. `worker/responses.ts` saves one row in the `responses` table. It's marked
    `is_first` only if it's your first answer to this photo.
-6. The API replies with the answer, the overlay, the explanation and, from 10
+6. The API replies with the answer, the sketch, the explanation and, from 10
    votes, how others voted. `Round.tsx` moves to the reveal, and
-   `Overlay.tsx` draws the lines.
+   `Sketch.tsx` draws the photo as simple shapes.

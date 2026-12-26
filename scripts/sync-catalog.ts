@@ -79,7 +79,7 @@ function buildInsert(photo: CatalogPhoto): string {
     other_elements: JSON.stringify(photo.otherElements),
     explanation: photo.explanation,
     field_cue: photo.fieldCue,
-    overlay: JSON.stringify(photo.overlay),
+    sketch: JSON.stringify(photo.sketch),
     status: "approved", // in a local preview, drafts are treated as approved
   };
   const columns = Object.keys(row);

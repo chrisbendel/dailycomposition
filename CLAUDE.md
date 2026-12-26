@@ -21,6 +21,8 @@ Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
 shapes of light and dark before you see the subject. Never copy its art or text.
 - Photos are always shown in black and white (`--photo-filter`). No color toggle.
 - Photo on top, choices as plain words below. No tapping on the photo.
+- The reveal is the lesson: the photo turns into a few flat shapes (`Sketch.tsx`), then
+  comes back. One idea, two sentences, one thing to try. Nothing is drawn over the photo.
 - Navigation stays hidden until the reveal. Credit and votes sit behind "More".
 - Pick photos that still work without color.
 
@@ -34,6 +36,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - A new photo is `"status": "draft"`. Only Chris approves. Approving also moves the
   images from `catalog/drafts/` to `public/photos/`.
 - Alt text, IDs and file names must not hint at the answer.
+- Each photo has a hand-made `sketch`: 2-4 big masses in dark, mid or light, plus lines
+  only if they matter. If a photo can't be reduced like that, don't use it.
 - Elements that are also in the photo go in `otherElements`, so they're never distractors.
 - The daily photo changes at midnight UTC and is saved per date in `daily_photos`.
 - Public totals count first answers only. Progress will count every answer.

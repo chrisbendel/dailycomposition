@@ -3,15 +3,18 @@ import type { Element } from "./elements.ts";
 /** A spot on the photo as [x, y]. Both are percentages, 0 to 100, from the top left. */
 export type Point = [x: number, y: number];
 
-/** The shapes an overlay can be made of. */
-export type Shape =
-  | { type: "thirds" }
-  | { type: "line"; points: Point[] }
-  | { type: "area"; points: Point[] }
-  | { type: "ellipse"; center: Point; radius: Point }
-  | { type: "point"; at: Point };
+export type Tone = "dark" | "mid" | "light";
 
-export type Overlay = Shape[];
+/** One flat shape in a sketch: an outline of points, or an ellipse. */
+export type Mass = { tone: Tone; points: Point[] } | { tone: Tone; center: Point; radius: Point };
+
+/**
+ * The photo reduced to what holds it together. This is the solution people see.
+ * - base: the tone of everything that isn't a shape
+ * - masses: a few big flat shapes, drawn in order, later ones on top
+ * - lines: the main lines your eye follows
+ */
+export type Sketch = { base: Tone; masses: Mass[]; lines: Point[][] };
 
 /** One file in catalog/photos/. */
 export type CatalogPhoto = {
@@ -29,7 +32,7 @@ export type CatalogPhoto = {
   otherElements: Element[];
   explanation: string;
   fieldCue: string;
-  overlay: Overlay;
+  sketch: Sketch;
   status: "draft" | "approved";
 };
 
@@ -63,7 +66,7 @@ export type Reveal = {
   otherElements: Element[];
   explanation: string;
   fieldCue: string;
-  overlay: Overlay;
+  sketch: Sketch;
   /** null until enough people have answered. */
   votes: Votes | null;
   credit: {

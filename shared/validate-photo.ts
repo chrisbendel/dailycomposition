@@ -27,7 +27,7 @@ export function findPhotoProblems(photo: CatalogPhoto): string[] {
   if (photo.status !== "draft" && photo.status !== "approved") problems.push("status must be draft or approved");
 
   problems.push(...findElementProblems(photo));
-  problems.push(...findOverlayProblems(photo.overlay));
+  problems.push(...findSketchProblems(photo.sketch));
   return problems;
 }
 
@@ -45,26 +45,31 @@ function findElementProblems(photo: CatalogPhoto): string[] {
   return problems;
 }
 
-function findOverlayProblems(overlay: unknown): string[] {
-  if (!Array.isArray(overlay) || overlay.length === 0) return ["overlay needs at least one shape"];
-  return overlay.flatMap((shape, index) => (isValidShape(shape) ? [] : [`overlay shape ${index + 1} is not valid`]));
+function findSketchProblems(sketch: any): string[] {
+  if (!isTone(sketch?.base) || !Array.isArray(sketch.masses) || !Array.isArray(sketch.lines)) {
+    return ["sketch needs a base tone, a list of masses and a list of lines"];
+  }
+  const problems: string[] = [];
+  if (sketch.masses.length + sketch.lines.length === 0) problems.push("sketch is empty");
+  sketch.masses.forEach((mass: unknown, index: number) => {
+    if (!isMass(mass)) problems.push(`sketch mass ${index + 1} is not valid`);
+  });
+  sketch.lines.forEach((line: unknown, index: number) => {
+    if (!isPath(line, 2)) problems.push(`sketch line ${index + 1} is not valid`);
+  });
+  return problems;
 }
 
-function isValidShape(shape: any): boolean {
-  switch (shape?.type) {
-    case "thirds":
-      return true;
-    case "line":
-      return Array.isArray(shape.points) && shape.points.length >= 2 && shape.points.every(isPoint);
-    case "area":
-      return Array.isArray(shape.points) && shape.points.length >= 3 && shape.points.every(isPoint);
-    case "ellipse":
-      return isPoint(shape.center) && isPoint(shape.radius);
-    case "point":
-      return isPoint(shape.at);
-    default:
-      return false;
-  }
+function isTone(value: unknown): boolean {
+  return value === "dark" || value === "mid" || value === "light";
+}
+
+function isMass(mass: any): boolean {
+  return isTone(mass?.tone) && (isPath(mass.points, 3) || (isPoint(mass.center) && isPoint(mass.radius)));
+}
+
+function isPath(value: unknown, minimum: number): boolean {
+  return Array.isArray(value) && value.length >= minimum && value.every(isPoint);
 }
 
 function isPoint(value: unknown): boolean {

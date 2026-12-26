@@ -18,21 +18,16 @@
   ],
   "explanation": "The two edges of the pier start at your feet and close in on each other. They walk your eye out over the water toward the far shore.",
   "fieldCue": "stand where a path or railing starts, get low, and let it run away from you.",
-  "overlay": [
-    {
-      "type": "line",
-      "points": [
-        [27, 99],
-        [43, 58]
-      ]
-    },
-    {
-      "type": "line",
-      "points": [
-        [69, 99],
-        [55, 58]
-      ]
-    }
-  ],
+  "sketch": {
+    "base": "light",
+    "masses": [
+      {"tone": "mid", "points": [[0, 38], [12, 36.5], [25, 34.5], [40, 34], [55, 33], [70, 33.5], [85, 35], [100, 34], [100, 41], [0, 41]]},
+      {"tone": "dark", "points": [[27, 100], [43, 58], [55, 58], [69, 100]]}
+    ],
+    "lines": [
+      [[27, 100], [43, 58]],
+      [[69, 100], [55, 58]]
+    ]
+  },
   "status": "draft"
 }

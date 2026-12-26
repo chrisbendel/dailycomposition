@@ -1,19 +1,19 @@
 .button {
   min-height: var(--control-height);
   padding: var(--space-2);
-  border: 0;
+  border: var(--line-thin) solid var(--neutral-2);
   border-radius: var(--radius-s);
   background: none;
-  color: var(--neutral-4);
+  color: var(--neutral-5);
   line-height: var(--line-tight);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: color var(--time-fast);
+  transition: background-color var(--time-fast);
 }
 
 .button:active {
-  color: var(--neutral-5);
+  background: var(--neutral-2);
 }
 
 .button[data-disabled] {
@@ -23,6 +23,6 @@
 
 @media (hover: hover) {
   .button:hover:not([data-disabled]) {
-    color: var(--neutral-5);
+    background: var(--neutral-1);
   }
 }

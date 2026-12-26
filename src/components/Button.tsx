@@ -8,7 +8,7 @@ type Props = {
   disabled?: boolean;
 };
 
-/** Just a word you can press: no box, so nothing competes with the photo. */
+/** A big, quiet target: a word in a thin outline, easy to hit with a thumb or a mouse. */
 export function Button({ children, onClick, disabled }: Props) {
   return (
     <BaseButton

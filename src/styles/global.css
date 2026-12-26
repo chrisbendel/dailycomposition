@@ -6,6 +6,8 @@
 }
 
 html {
+  /* Keeps focused links clear of the buttons stuck to the bottom. */
+  scroll-padding-bottom: calc(2 * var(--control-height));
   background: var(--neutral-0);
   color: var(--neutral-5);
   color-scheme: dark;

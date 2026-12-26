@@ -8,9 +8,9 @@ export async function addPhoto(
 ) {
   await env.DB.prepare(
     `INSERT INTO photos (id, file, width, height, title, creator, source_url, license, license_url,
-       alt_text, primary_element, other_elements, explanation, field_cue, overlay, status)
+       alt_text, primary_element, other_elements, explanation, field_cue, sketch, status)
      VALUES (?, ?, 1600, 1067, 'Secret title', 'Someone', 'https://example.com', 'CC0', 'https://example.com',
-       'A photo', ?, ?, 'Secret explanation', 'Secret cue', '[{"type":"thirds"}]', ?)`,
+       'A photo', ?, ?, 'Secret explanation', 'Secret cue', '{"base":"light","masses":[],"lines":[]}', ?)`,
   )
     .bind(id, id, primary, JSON.stringify(others), status)
     .run();

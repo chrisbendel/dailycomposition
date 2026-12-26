@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { ELEMENTS } from "../../shared/elements.ts";
-import type { Reveal, Shape } from "../../shared/types.ts";
+import type { Reveal, Sketch as SketchData } from "../../shared/types.ts";
 import { Button } from "../components/Button.tsx";
 import { Choices } from "../components/Choices.tsx";
 import { Header } from "../components/Header.tsx";
 import { LookProgress } from "../components/LookProgress.tsx";
 import { Message } from "../components/Message.tsx";
-import { Overlay } from "../components/Overlay.tsx";
 import { RevealPanel } from "../components/RevealPanel.tsx";
+import { Sketch } from "../components/Sketch.tsx";
 import tokensCss from "../styles/tokens.css?raw";
 import styles from "./DesignPage.module.css";
 
@@ -16,17 +16,20 @@ const tokens = [...new Set([...tokensCss.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map(
 const named = (...prefixes: string[]) =>
   tokens.filter((token) => prefixes.some((prefix) => token.startsWith(prefix)));
 
-const colors = named("--neutral", "--accent", "--correct", "--incorrect", "--overlay-shadow");
+const colors = named("--neutral", "--accent", "--correct", "--incorrect");
 const texts = named("--text");
 const spaces = named("--space");
 const radii = named("--radius");
 const rest = tokens.filter((token) => ![...colors, ...texts, ...spaces, ...radii].includes(token));
 
-const shapes: Record<string, Shape[]> = {
-  thirds: [{ type: "thirds" }, { type: "point", at: [66.67, 33.33] }],
-  line: [{ type: "line", points: [[5, 95], [35, 60], [60, 45], [90, 40]] }],
-  area: [{ type: "area", points: [[25, 20], [75, 20], [75, 85], [25, 85]] }],
-  ellipse: [{ type: "ellipse", center: [50, 50], radius: [30, 35] }],
+const sampleSketch: SketchData = {
+  base: "light",
+  masses: [
+    { tone: "mid", points: [[0, 0], [100, 0], [100, 40], [0, 40]] },
+    { tone: "dark", points: [[20, 100], [45, 40], [55, 40], [80, 100]] },
+    { tone: "light", center: [75, 20], radius: [6, 9] },
+  ],
+  lines: [[[20, 100], [45, 40]], [[80, 100], [55, 40]]],
 };
 
 const sampleReveal: Reveal = {
@@ -36,7 +39,7 @@ const sampleReveal: Reveal = {
   otherElements: ["diagonals", "layering"],
   explanation: "The explanation says in one or two sentences why the photo works.",
   fieldCue: "one line to try the next time you're out.",
-  overlay: [],
+  sketch: { base: "light", masses: [], lines: [] },
   votes: {
     total: 40,
     counts: [
@@ -137,16 +140,9 @@ export default function DesignPage() {
         <LookProgress running />
       </Section>
 
-      <Section title="Overlay shapes">
-        <div className={styles.grid}>
-          {Object.entries(shapes).map(([name, example]) => (
-            <div key={name}>
-              <div className={styles.fakePhoto}>
-                <Overlay shapes={example} />
-              </div>
-              <code>{name}</code>
-            </div>
-          ))}
+      <Section title="Sketch">
+        <div className={styles.fakePhoto}>
+          <Sketch sketch={sampleSketch} visible />
         </div>
       </Section>
 

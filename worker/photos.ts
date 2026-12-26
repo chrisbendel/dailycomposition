@@ -1,5 +1,5 @@
 import type { Element } from "../shared/elements.ts";
-import type { Overlay, Question } from "../shared/types.ts";
+import type { Question, Sketch } from "../shared/types.ts";
 import { pickChoices } from "./choices.ts";
 
 /** A row in the photos table, exactly as D1 returns it. */
@@ -18,7 +18,7 @@ export type PhotoRow = {
   other_elements: string;
   explanation: string;
   field_cue: string;
-  overlay: string;
+  sketch: string;
   status: string;
 };
 
@@ -33,8 +33,8 @@ export function getOtherElements(photo: PhotoRow): Element[] {
   return JSON.parse(photo.other_elements);
 }
 
-export function getOverlay(photo: PhotoRow): Overlay {
-  return JSON.parse(photo.overlay);
+export function getSketch(photo: PhotoRow): Sketch {
+  return JSON.parse(photo.sketch);
 }
 
 export function getChoices(photo: PhotoRow): Element[] {

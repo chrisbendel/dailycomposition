@@ -21,7 +21,7 @@ describe("GET /api/daily", () => {
     const response = await api("/api/daily");
     const text = await response.text();
     expect(response.status).toBe(200);
-    expect(text).not.toMatch(/Secret|primary|overlay/i);
+    expect(text).not.toMatch(/Secret|primary|sketch/i);
     const body = JSON.parse(text) as DailyResponse;
     expect(body.question.choices).toHaveLength(4);
     expect(body.reveal).toBeNull();

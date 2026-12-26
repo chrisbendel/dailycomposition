@@ -48,11 +48,25 @@
   text-align: center;
 }
 
-/* Next stays reachable while the text scrolls. */
-.next {
+/* The buttons stay reachable while the text scrolls. */
+.actions {
   position: sticky;
   bottom: 0;
   display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--neutral-0);
+}
+
+/* Text fades out above the buttons instead of being cut in half. */
+.actions::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--space-3);
+  background: linear-gradient(transparent, var(--neutral-0));
+  pointer-events: none;
 }
