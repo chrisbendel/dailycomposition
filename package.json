@@ -1,0 +1,39 @@
+{
+  "name": "dailycomposition",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "cf workers types && tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "test": "vitest run && node --test \"scripts/*.test.ts\"",
+    "setup": "npm run db:migrate && npm run catalog:local",
+    "db:migrate": "node scripts/migrate.ts --local",
+    "catalog:check": "node scripts/sync-catalog.ts --check",
+    "catalog:local": "node scripts/sync-catalog.ts --local --preview-drafts"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "hono": "^5.0.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "cf": "^1.4.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

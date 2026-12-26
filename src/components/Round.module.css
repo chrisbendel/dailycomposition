@@ -1,0 +1,65 @@
+.round {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--reading-width);
+  min-height: var(--panel-min-height);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+.heading {
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-tight);
+}
+
+.hiddenHeading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.picked {
+  margin-left: var(--space-2);
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+  font-weight: var(--weight-normal);
+}
+
+.error {
+  color: var(--error);
+  font-size: var(--text-s);
+  text-align: center;
+}
+
+/* The buttons stay reachable while the text scrolls. */
+.actions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--neutral-0);
+}
+
+/* Text fades out above the buttons instead of being cut in half. */
+.actions::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--space-3);
+  background: linear-gradient(transparent, var(--neutral-0));
+  pointer-events: none;
+}

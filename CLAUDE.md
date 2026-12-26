@@ -1,0 +1,73 @@
+# Daily Composition
+
+A small site that trains the owner to recognize photo composition. Read
+`README.md` first: it explains the folders and how an answer gets saved.
+
+## Rules
+- Claude handles git: branches, commits, pushes and opening pull requests. Chris
+  tests locally and decides what gets merged.
+- Never deploy without asking.
+- Chris is learning: clear, boring code over clever code. Explain new dependencies.
+- After each piece of work, say in a few sentences what was built and which 1-2 files to read.
+- Out of scope for v1: accounts, submissions, comments, AI grading. Don't block them either.
+
+## Must cost nothing
+Cloudflare Workers Free plan only. Limits (check the docs again before relying on
+them): 100,000 Worker requests/day, 10 ms CPU, D1 5M rows read and 100k written/day.
+
+## Look and feel
+The photo is everything. Quiet page, as few controls and words as possible.
+Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
+shapes of light and dark before you see the subject. Never copy its art or text.
+- Photos are always shown in black and white (`--photo-filter`). No color toggle.
+- Photo on top, choices as plain words below. No tapping on the photo.
+- The reveal is the lesson: one idea, two sentences, one thing to try. The photo stays
+  untouched. Its shapes (`Sketch.tsx`) only appear when you ask for them.
+- No loading bar or countdown: after 3 seconds the choices just fade in.
+- Navigation stays hidden until the reveal.
+- No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
+  picked something else, small gray text says what.
+- Votes are one line of text, no bars.
+- Credit is always visible after answering, never before: titles can give the answer away.
+- Pick photos that still work without color.
+
+## Decisions
+- Cloudflare setup lives in `cloudflare.config.ts`. The current Vite plugin ignores
+  `wrangler.jsonc`, and the command line tool is `cf`, not `wrangler`.
+- `catalog/photos/*.json` is the source of truth for photos. Scripts load it into D1.
+- Photos are downloaded once, resized to WebP, and served as static files. No live
+  API calls or embeds. Move to R2 when there are several hundred.
+- CC0, public domain, or "no known restrictions" only. Verify on each photo's own source
+  page: a collection can hold exceptions. Store credit.
+- A new photo is `"status": "draft"`. Only Chris approves, on `/review`. Approving moves the
+  images from `catalog/drafts/` to `public/photos/`. Rejected files stay, so they aren't
+  suggested again. Put doubts for Chris in `reviewNote`.
+- Alt text, IDs and file names must not hint at the answer.
+- Each photo has a hand-made `sketch`: 2-4 big masses in dark, mid or light, plus lines
+  only if they matter. If a photo can't be reduced like that, don't use it.
+- Elements that are also in the photo go in `otherElements`, so they're never distractors.
+- One daily photo is the heart of the site. Past days pile up in `/past`. Practice only
+  uses past days, and no photo can be seen through the API before its day.
+- The daily photo changes at midnight UTC (a cron trigger) and is saved per date in
+  `daily_photos`.
+- Public totals count first answers only. Progress will count every answer.
+- Styles use tokens from `src/styles/tokens.css`, never one-off values.
+- `/design` and `/review` exist only in development.
+
+## Where photos come from
+Mix eras and sources, so a week doesn't look like one collection. Counted Dec 2026:
+- Library of Congress, FSA/OWI: 171,512 negatives, 1935-44. Listed as "no known
+  restrictions", which is allowed.
+- Art Institute of Chicago: 4,224 public domain photographs, but only 470 from 1900 on.
+- Cleveland Museum of Art: 1,012 CC0 photographs.
+- The Met: 39,625 objects in the photographs department, only some public domain.
+- Wikimedia Commons and Openverse for recent CC0 photos.
+
+## Rate limits when finding photos
+Openverse allows 10 anonymous searches a day. Wikimedia limits shared cloud
+addresses heavily. Obey `Retry-After`, save results, never repeat a search.
+
+## Plans and ideas
+They live in GitHub issues, not here. Use the `new-issue` skill to add one.
+
+Check work with `npm run typecheck`, `npm test` and `npm run catalog:check`.

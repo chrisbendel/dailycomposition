@@ -1,0 +1,35 @@
+.sketch {
+  position: absolute;
+  /* A hair larger than the photo, so no sliver of it shows at the edges. */
+  inset: calc(-1 * var(--line-thin));
+  width: calc(100% + 2 * var(--line-thin));
+  height: calc(100% + 2 * var(--line-thin));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--time-slow) ease-in-out;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.dark {
+  fill: var(--neutral-1);
+}
+
+.mid {
+  fill: var(--neutral-4);
+}
+
+.light {
+  fill: var(--neutral-5);
+}
+
+.line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--line-sketch);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; /* same thickness although the drawing is stretched */
+}

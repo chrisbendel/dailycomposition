@@ -1,0 +1,18 @@
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  animation: appear var(--time-fade) ease-in-out;
+}
+
+@media (min-width: 900px) {
+  .choices {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

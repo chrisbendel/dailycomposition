@@ -1,0 +1,15 @@
+.page {
+  padding: var(--space-3);
+}
+
+.title {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding: var(--space-3) var(--space-4);
+  }
+}

@@ -1,0 +1,62 @@
+/*
+ * Every color, size, space and radius in the app. Components use these and
+ * never one-off values. See them all at /design while running `npm run dev`.
+ *
+ * CSS variables don't work inside @media rules, so the one breakpoint
+ * (900px, when the choices fit on one row) is written out where used.
+ */
+:root {
+  /* Neutrals, darkest to lightest */
+  --neutral-0: #0c0c0c; /* page background */
+  --neutral-1: #191919; /* buttons and photo placeholder */
+  --neutral-2: #2b2b2b; /* borders, hover */
+  --neutral-3: #6b6b6b; /* control borders */
+  --neutral-4: #a6a6a6; /* secondary text */
+  --neutral-5: #f0f0f0; /* main text */
+
+  --accent: #e0a84e;
+  --error: #ee8a7a;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-s: 0.8125rem;
+  --text-m: 1rem;
+  --text-xl: 1.75rem;
+  --weight-normal: 400;
+  --weight-strong: 600;
+  --line-tight: 1.25;
+  --line-normal: 1.5;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+
+  --radius-s: 0.375rem;
+
+  --line-thin: 1px;
+  --line-thick: 2px;
+  --line-sketch: 4px;
+
+  --control-height: 3.5rem;
+  --header-height: 3rem;
+  --reading-width: 40rem;
+  --thumbnail-min: 9rem;
+  --panel-min-height: 14rem; /* room for the words, so the photo never moves */
+  --photo-max-height: min(66dvh, 100dvh - var(--header-height) - var(--panel-min-height));
+
+  /* Black and white, so shapes and light do the talking. Set to "none" for color. */
+  --photo-filter: grayscale(1);
+
+  --time-fast: 150ms;
+  --time-slow: 700ms;
+  --time-fade: 1500ms; /* choices appearing */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --time-fast: 0ms;
+    --time-slow: 0ms;
+    --time-fade: 0ms;
+  }
+}

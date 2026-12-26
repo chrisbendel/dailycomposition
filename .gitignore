@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cloudflare/
+.dev.vars*
+.env*
+*.log
+.DS_Store
+
+# Full-size downloads and saved Openverse searches (can be fetched again)
+catalog/originals/
+catalog/cache/
