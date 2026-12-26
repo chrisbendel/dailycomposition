@@ -26,7 +26,6 @@ const photo: CatalogPhoto = {
   otherElements: ["light"],
   explanation: "Why it works.",
   fieldCue: "try this.",
-  sketch: { base: "light", masses: [{ tone: "dark", points: [[0, 0], [50, 0], [50, 50]] }], lines: [] },
   status: "draft",
 };
 const change: ReviewChange = {

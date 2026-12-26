@@ -4,12 +4,12 @@ import styles from "./Header.module.css";
 const LINKS = [
   { path: "/", label: "Today" },
   { path: "/past", label: "Past days" },
-  { path: "/practice", label: "Practice" },
 ];
 
 /** `hidden` keeps the space but removes everything clickable, for the looking step. */
 export function Header({ hidden = false }: { hidden?: boolean }) {
   const path = usePath();
+  const isPastDay = path.startsWith("/past/") || path === "/practice";
 
   return (
     <header className={`${styles.header} ${hidden ? styles.hidden : ""}`}>
@@ -21,7 +21,7 @@ export function Header({ hidden = false }: { hidden?: boolean }) {
             href={link.path}
             onClick={followLink}
             className={styles.link}
-            aria-current={link.path === path ? "page" : undefined}
+            aria-current={link.path === path ? "page" : isPastDay && link.path === "/past" ? "true" : undefined}
           >
             {link.label}
           </a>

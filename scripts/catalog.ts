@@ -57,12 +57,6 @@ function imagePath(photo: { file: string; status: PhotoStatus }, size: number): 
   return `${folder}/${photo.file}-${size}.webp`;
 }
 
-/** Normal JSON, except that every shape in the sketch stays on one line. */
 export function formatPhoto(photo: CatalogPhoto): string {
-  const { base, masses, lines } = photo.sketch;
-  const list = (items: unknown[]) =>
-    items.length === 0 ? "[]" : `[\n${items.map((item) => `      ${JSON.stringify(item)}`).join(",\n")}\n    ]`;
-  const sketch = `{\n    "base": "${base}",\n    "masses": ${list(masses)},\n    "lines": ${list(lines)}\n  }`;
-  // A function as the second argument, because "$" has a special meaning in a plain replacement text.
-  return `${JSON.stringify({ ...photo, sketch: "SKETCH" }, null, 2).replace('"sketch": "SKETCH"', () => `"sketch": ${sketch}`)}\n`;
+  return `${JSON.stringify(photo, null, 2)}\n`;
 }

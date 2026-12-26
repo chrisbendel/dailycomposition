@@ -8,7 +8,6 @@ import { Header } from "./Header.tsx";
 import { Photo } from "./Photo.tsx";
 import { RevealPanel } from "./RevealPanel.tsx";
 import styles from "./Round.module.css";
-import { Sketch } from "./Sketch.tsx";
 
 /** How long you only look, before the choices fade in. */
 const LOOK_MS = 3000;
@@ -27,13 +26,13 @@ type Props = {
   /** Where the answer goes. The review page uses its own, so nothing is saved. */
   onAnswer?: (answer: Answer) => Promise<Reveal>;
   nextLabel?: string;
-  onNext: () => void;
+  /** Without it there is no button: the photo of the day is where a visit ends. */
+  onNext?: () => void;
 };
 
 export function Round({ question, savedReveal, onAnswer = sendAnswer, nextLabel = "Next", onNext }: Props) {
   const [step, setStep] = useState<Step>(savedReveal ? "reveal" : "loading");
   const [reveal, setReveal] = useState<Reveal | null>(savedReveal);
-  const [showSketch, setShowSketch] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -74,9 +73,7 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, nextLabel 
     <>
       <Header hidden={step !== "reveal"} />
       <main className={styles.round}>
-        <Photo question={question} onLoad={() => setStep((now) => (now === "loading" ? "look" : now))}>
-          {reveal && <Sketch sketch={reveal.sketch} visible={step === "reveal" && showSketch} />}
-        </Photo>
+        <Photo question={question} onLoad={() => setStep((now) => (now === "loading" ? "look" : now))} />
 
         <div className={styles.panel}>
           {step === "choose" && (
@@ -101,10 +98,11 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, nextLabel 
                 )}
               </h1>
               <RevealPanel reveal={reveal} />
-              <div className={styles.actions}>
-                <Button onClick={() => setShowSketch(!showSketch)}>{showSketch ? "See the photo" : "See the shapes"}</Button>
-                <Button onClick={onNext}>{nextLabel}</Button>
-              </div>
+              {onNext && (
+                <div className={styles.actions}>
+                  <Button onClick={onNext}>{nextLabel}</Button>
+                </div>
+              )}
             </>
           )}
         </div>

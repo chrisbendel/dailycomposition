@@ -1,6 +1,6 @@
 import { isElement, type Element } from "../shared/elements.ts";
 import type { Answer, Reveal, Votes } from "../shared/types.ts";
-import { getChoices, getOtherElements, getSketch, type PhotoRow } from "./photos.ts";
+import { getChoices, type PhotoRow } from "./photos.ts";
 
 /** Public totals stay hidden until this many people have answered. */
 export const MIN_VOTES = 10;
@@ -90,10 +90,8 @@ export async function buildReveal(db: D1Database, photo: PhotoRow, choice: Eleme
     choice,
     correct: choice === photo.primary_element,
     primaryElement: photo.primary_element,
-    otherElements: getOtherElements(photo),
     explanation: photo.explanation,
     fieldCue: photo.field_cue,
-    sketch: getSketch(photo),
     votes: await getVotes(db, photo),
     credit: {
       title: photo.title,

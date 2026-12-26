@@ -17,7 +17,6 @@ const good: CatalogPhoto = {
   otherElements: ["light"],
   explanation: "Why it works.",
   fieldCue: "try this.",
-  sketch: { base: "light", masses: [{ tone: "dark", points: [[0, 0], [50, 0], [50, 50]] }], lines: [[[0, 0], [100, 100]]] },
   status: "draft",
 };
 
@@ -38,10 +37,6 @@ describe("checking a photo file", () => {
     ["a license that isn't free to use", { licenseUrl: "https://creativecommons.org/licenses/by/4.0/" }],
     ["the answer listed as an other element", { otherElements: ["framing"] }],
     ["too few elements left for distractors", { otherElements: ["light", "pattern", "symmetry", "diagonals", "layering", "leading-lines", "fill-the-frame"] }],
-    ["an empty sketch", { sketch: { base: "light", masses: [], lines: [] } }],
-    ["a sketch point outside the photo", { sketch: { base: "light", masses: [], lines: [[[0, 0], [101, 5]]] } }],
-    ["an unknown tone", { sketch: { ...good.sketch, base: "pink" } }],
-    ["a missing sketch", { sketch: undefined }],
   ])("rejects %s", (_name, change) => {
     expect(findPhotoProblems({ ...good, ...change } as CatalogPhoto)).toHaveLength(1);
   });

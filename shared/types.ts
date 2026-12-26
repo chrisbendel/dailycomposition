@@ -1,21 +1,5 @@
 import type { Element } from "./elements.ts";
 
-/** A spot on the photo as [x, y]. Both are percentages, 0 to 100, from the top left. */
-export type Point = [x: number, y: number];
-
-export type Tone = "dark" | "mid" | "light";
-
-/** One flat shape in a sketch: an outline of points, or an ellipse. */
-export type Mass = { tone: Tone; points: Point[] } | { tone: Tone; center: Point; radius: Point };
-
-/**
- * The photo reduced to what holds it together. This is the solution people see.
- * - base: the tone of everything that isn't a shape
- * - masses: a few big flat shapes, drawn in order, later ones on top
- * - lines: the main lines your eye follows
- */
-export type Sketch = { base: Tone; masses: Mass[]; lines: Point[][] };
-
 /** Rejected photos keep their file, so nobody suggests them again. */
 export type PhotoStatus = "draft" | "approved" | "rejected";
 
@@ -35,7 +19,6 @@ export type CatalogPhoto = {
   otherElements: Element[];
   explanation: string;
   fieldCue: string;
-  sketch: Sketch;
   /** Something to check before approving. Only shown on the review page. */
   reviewNote?: string;
   status: PhotoStatus;
@@ -74,10 +57,8 @@ export type Reveal = {
   choice: Element;
   correct: boolean;
   primaryElement: Element;
-  otherElements: Element[];
   explanation: string;
   fieldCue: string;
-  sketch: Sketch;
   /** null until enough people have answered. */
   votes: Votes | null;
   credit: {

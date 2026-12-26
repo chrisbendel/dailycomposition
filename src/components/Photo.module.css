@@ -1,12 +1,10 @@
 .stage {
   display: grid;
   place-items: center;
-  overflow-x: clip; /* the sketch is a hair wider than the photo */
 }
 
 /* As wide as possible, unless that would make the photo too tall. */
 .frame {
-  position: relative;
   width: min(100%, var(--photo-max-height) * var(--width) / var(--height));
   aspect-ratio: var(--width) / var(--height);
   background: var(--neutral-1);

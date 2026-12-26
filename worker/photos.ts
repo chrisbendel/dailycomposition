@@ -1,5 +1,5 @@
 import type { Element } from "../shared/elements.ts";
-import type { Question, Sketch } from "../shared/types.ts";
+import type { Question } from "../shared/types.ts";
 import { pickChoices } from "../shared/choices.ts";
 
 /** A row in the photos table, exactly as D1 returns it. */
@@ -18,7 +18,6 @@ export type PhotoRow = {
   other_elements: string;
   explanation: string;
   field_cue: string;
-  sketch: string;
   status: string;
 };
 
@@ -36,10 +35,6 @@ export function getReleasedPhoto(db: D1Database, photoId: string, today: string)
 
 export function getOtherElements(photo: PhotoRow): Element[] {
   return JSON.parse(photo.other_elements);
-}
-
-export function getSketch(photo: PhotoRow): Sketch {
-  return JSON.parse(photo.sketch);
 }
 
 export function getChoices(photo: PhotoRow): Element[] {

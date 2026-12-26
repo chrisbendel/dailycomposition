@@ -5,7 +5,7 @@ import { Header } from "../components/Header.tsx";
 import { Message } from "../components/Message.tsx";
 import { Round } from "../components/Round.tsx";
 
-/** Endless practice: every Next loads another photo. */
+/** Where Next on a past day leads: one past photo after another, unanswered ones first. */
 export function PracticePage() {
   const [round, setRound] = useState(0);
   const [question, setQuestion] = useState<Question | null>(null);

@@ -31,7 +31,6 @@ export function findPhotoProblems(photo: CatalogPhoto): string[] {
   if (!["draft", "approved", "rejected"].includes(photo.status)) problems.push("status must be draft, approved or rejected");
 
   problems.push(...findElementProblems(photo));
-  problems.push(...findSketchProblems(photo.sketch));
   return problems;
 }
 
@@ -47,39 +46,4 @@ function findElementProblems(photo: CatalogPhoto): string[] {
   // We need 3 wrong choices that are not in the photo.
   if (ELEMENTS.length - 1 - others.length < 3) problems.push("too many otherElements to leave 3 distractors");
   return problems;
-}
-
-function findSketchProblems(sketch: any): string[] {
-  if (!isTone(sketch?.base) || !Array.isArray(sketch.masses) || !Array.isArray(sketch.lines)) {
-    return ["sketch needs a base tone, a list of masses and a list of lines"];
-  }
-  const problems: string[] = [];
-  if (sketch.masses.length + sketch.lines.length === 0) problems.push("sketch is empty");
-  sketch.masses.forEach((mass: unknown, index: number) => {
-    if (!isMass(mass)) problems.push(`sketch mass ${index + 1} is not valid`);
-  });
-  sketch.lines.forEach((line: unknown, index: number) => {
-    if (!isPath(line, 2)) problems.push(`sketch line ${index + 1} is not valid`);
-  });
-  return problems;
-}
-
-function isTone(value: unknown): boolean {
-  return value === "dark" || value === "mid" || value === "light";
-}
-
-function isMass(mass: any): boolean {
-  return isTone(mass?.tone) && (isPath(mass.points, 3) || (isPoint(mass.center) && isPoint(mass.radius)));
-}
-
-function isPath(value: unknown, minimum: number): boolean {
-  return Array.isArray(value) && value.length >= minimum && value.every(isPoint);
-}
-
-function isPoint(value: unknown): boolean {
-  return (
-    Array.isArray(value) &&
-    value.length === 2 &&
-    value.every((number) => typeof number === "number" && number >= 0 && number <= 100)
-  );
 }

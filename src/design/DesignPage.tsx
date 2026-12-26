@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import { ELEMENTS } from "../../shared/elements.ts";
-import type { Reveal, Sketch as SketchData } from "../../shared/types.ts";
+import type { Reveal } from "../../shared/types.ts";
 import { Button } from "../components/Button.tsx";
 import { Choices } from "../components/Choices.tsx";
 import { Header } from "../components/Header.tsx";
 import { Message } from "../components/Message.tsx";
 import { RevealPanel } from "../components/RevealPanel.tsx";
-import { Sketch } from "../components/Sketch.tsx";
 import tokensCss from "../styles/tokens.css?raw";
 import styles from "./DesignPage.module.css";
 
@@ -21,24 +20,12 @@ const spaces = named("--space");
 const radii = named("--radius");
 const rest = tokens.filter((token) => ![...colors, ...texts, ...spaces, ...radii].includes(token));
 
-const sampleSketch: SketchData = {
-  base: "light",
-  masses: [
-    { tone: "mid", points: [[0, 0], [100, 0], [100, 40], [0, 40]] },
-    { tone: "dark", points: [[20, 100], [45, 40], [55, 40], [80, 100]] },
-    { tone: "light", center: [75, 20], radius: [6, 9] },
-  ],
-  lines: [[[20, 100], [45, 40]], [[80, 100], [55, 40]]],
-};
-
 const sampleReveal: Reveal = {
   choice: "framing",
   correct: false,
   primaryElement: "light",
-  otherElements: ["diagonals", "layering"],
   explanation: "The explanation says in one or two sentences why the photo works.",
   fieldCue: "one line to try the next time you're out.",
-  sketch: { base: "light", masses: [], lines: [] },
   votes: {
     total: 40,
     counts: [
@@ -132,12 +119,6 @@ export default function DesignPage() {
 
       <Section title="Choices">
         <Choices choices={ELEMENTS.slice(0, 4)} onChoose={() => {}} />
-      </Section>
-
-      <Section title="Sketch">
-        <div className={styles.fakePhoto}>
-          <Sketch sketch={sampleSketch} visible />
-        </div>
       </Section>
 
       <Section title="Reveal">

@@ -16,17 +16,6 @@
   ],
   "explanation": "The dark rock closes in on every side, so your eye has only one way out: the bright gap with the tiny boat in it. Without that edge, the boat would be lost.",
   "fieldCue": "find a doorway, window or gap, step back, and put your subject inside it.",
-  "sketch": {
-    "base": "dark",
-    "masses": [
-      {"tone":"light","points":[[48,30],[60,28],[74,31],[81,43],[77,55],[74,70],[70,85],[62,100],[43,100],[46,80],[49,60]]},
-      {"tone":"dark","points":[[61,38],[67,38],[66,39.6],[62,39.6]]},
-      {"tone":"dark","points":[[63.6,34.5],[64.4,34.5],[64.4,38],[63.6,38]]}
-    ],
-    "lines": [
-      [[43,99],[46,80],[49,60],[48,30],[60,28],[74,31],[81,43],[77,55],[74,70],[70,85],[62,99]]
-    ]
-  },
   "reviewNote": "Wikimedia Commons still tags its license as \"review needed\". Open the source page and check.",
   "status": "draft"
 }
