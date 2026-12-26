@@ -16,6 +16,9 @@ export type Mass = { tone: Tone; points: Point[] } | { tone: Tone; center: Point
  */
 export type Sketch = { base: Tone; masses: Mass[]; lines: Point[][] };
 
+/** Rejected photos keep their file, so nobody suggests them again. */
+export type PhotoStatus = "draft" | "approved" | "rejected";
+
 /** One file in catalog/photos/. */
 export type CatalogPhoto = {
   id: string;
@@ -33,8 +36,16 @@ export type CatalogPhoto = {
   explanation: string;
   fieldCue: string;
   sketch: Sketch;
-  status: "draft" | "approved";
+  /** Something to check before approving. Only shown on the review page. */
+  reviewNote?: string;
+  status: PhotoStatus;
 };
+
+/** What the review page can change about a photo. */
+export type ReviewChange = Pick<
+  CatalogPhoto,
+  "altText" | "primaryElement" | "otherElements" | "explanation" | "fieldCue" | "status"
+>;
 
 /** What the browser gets before answering. It must not contain the answer. */
 export type Question = {

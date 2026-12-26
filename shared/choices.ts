@@ -1,4 +1,4 @@
-import { ELEMENTS, type Element } from "../shared/elements.ts";
+import { ELEMENTS, type Element } from "./elements.ts";
 
 const DISTRACTOR_COUNT = 3;
 

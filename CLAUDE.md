@@ -39,8 +39,9 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   API calls or embeds. Move to R2 when there are several hundred.
 - CC0, public domain, or "no known restrictions" only. Verify on each photo's own source
   page: a collection can hold exceptions. Store credit.
-- A new photo is `"status": "draft"`. Only Chris approves. Approving also moves the
-  images from `catalog/drafts/` to `public/photos/`.
+- A new photo is `"status": "draft"`. Only Chris approves, on `/review`. Approving moves the
+  images from `catalog/drafts/` to `public/photos/`. Rejected files stay, so they aren't
+  suggested again. Put doubts for Chris in `reviewNote`.
 - Alt text, IDs and file names must not hint at the answer.
 - Each photo has a hand-made `sketch`: 2-4 big masses in dark, mid or light, plus lines
   only if they matter. If a photo can't be reduced like that, don't use it.

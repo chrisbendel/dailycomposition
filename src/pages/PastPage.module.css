@@ -8,40 +8,6 @@
   font-weight: var(--weight-strong);
 }
 
-.sheet {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--thumbnail-min), 1fr));
-  gap: var(--space-4) var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.day {
-  display: grid;
-  gap: var(--space-2);
-  color: var(--neutral-4);
-  font-size: var(--text-s);
-  text-decoration: none;
-}
-
-/* Never cropped: the edges are part of the composition. */
-.image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  background: var(--neutral-1);
-  filter: var(--photo-filter);
-}
-
-@media (hover: hover) {
-  .day:hover {
-    color: var(--neutral-5);
-  }
-}
-
 @media (min-width: 900px) {
   .page {
     padding: var(--space-3) var(--space-4);

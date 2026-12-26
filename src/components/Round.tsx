@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ELEMENT_LABELS, type Element } from "../../shared/elements.ts";
-import type { Question, Reveal } from "../../shared/types.ts";
+import type { Answer, Question, Reveal } from "../../shared/types.ts";
 import { errorMessage, sendAnswer } from "../api.ts";
 import { Button } from "./Button.tsx";
 import { Choices } from "./Choices.tsx";
@@ -24,11 +24,13 @@ type Props = {
   question: Question;
   /** Set when this photo was already answered today: skips straight to the reveal. */
   savedReveal: Reveal | null;
+  /** Where the answer goes. The review page uses its own, so nothing is saved. */
+  onAnswer?: (answer: Answer) => Promise<Reveal>;
   nextLabel?: string;
   onNext: () => void;
 };
 
-export function Round({ question, savedReveal, nextLabel = "Next", onNext }: Props) {
+export function Round({ question, savedReveal, onAnswer = sendAnswer, nextLabel = "Next", onNext }: Props) {
   const [step, setStep] = useState<Step>(savedReveal ? "reveal" : "loading");
   const [reveal, setReveal] = useState<Reveal | null>(savedReveal);
   const [showSketch, setShowSketch] = useState(false);
@@ -59,7 +61,7 @@ export function Round({ question, savedReveal, nextLabel = "Next", onNext }: Pro
     setError(null);
     try {
       const responseMs = Math.min(elapsed, MAX_RESPONSE_MS);
-      setReveal(await sendAnswer({ photoId: question.photoId, choice, responseMs }));
+      setReveal(await onAnswer({ photoId: question.photoId, choice, responseMs }));
       setStep("reveal");
     } catch (reason) {
       setError(`Your answer wasn't saved. ${errorMessage(reason)} Pick again to retry.`);

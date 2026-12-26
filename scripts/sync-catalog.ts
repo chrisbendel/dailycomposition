@@ -6,10 +6,9 @@
  *   node scripts/sync-catalog.ts --local --preview-drafts  drafts too, so you can try them locally
  *   node scripts/sync-catalog.ts --remote                  approved photos -> live database
  */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { CatalogPhoto } from "../shared/types.ts";
-import { findPhotoProblems } from "../shared/validate-photo.ts";
+import { findAllProblems, readCatalog } from "./catalog.ts";
 import { runSql, type Target } from "./database.ts";
 
 const root = path.join(import.meta.dirname, "..");
@@ -23,44 +22,21 @@ if ([checkOnly, remote, args.includes("--local")].filter(Boolean).length !== 1) 
 }
 if (previewDrafts && remote) fail(["Drafts can never go to the live database."]);
 
-const photos = readCatalog();
-fail(findProblems(photos));
+const photos = readCatalog(root);
+fail(photos.flatMap((photo) => findAllProblems(root, photo).map((problem) => `${photo.id}: ${problem}`)));
 
 const approved = photos.filter((photo) => photo.status === "approved");
-console.log(`Catalog is fine: ${approved.length} approved, ${photos.length - approved.length} draft.`);
+const drafts = photos.filter((photo) => photo.status === "draft");
+const rejected = photos.length - approved.length - drafts.length;
+console.log(`Catalog is fine: ${approved.length} approved, ${drafts.length} draft, ${rejected} rejected.`);
 
 if (!checkOnly) {
-  const toLoad = previewDrafts ? photos : approved;
+  const toLoad = previewDrafts ? [...approved, ...drafts] : approved;
   const target: Target = remote ? "remote" : "local";
   // Hide everything first, then switch on what's in the list. Rows are never
   // deleted, because people's saved answers point to them.
   runSql(["UPDATE photos SET status = 'draft'", ...toLoad.map(buildInsert), ...(previewDrafts ? buildSamplePastDays(toLoad) : [])], target);
   console.log(`Loaded ${toLoad.length} photos${previewDrafts ? ", drafts included (local preview)" : ""}.`);
-}
-
-function readCatalog(): CatalogPhoto[] {
-  const folder = path.join(root, "catalog/photos");
-  return readdirSync(folder)
-    .filter((name) => name.endsWith(".json"))
-    .sort()
-    .map((name) => {
-      const photo = JSON.parse(readFileSync(path.join(folder, name), "utf8")) as CatalogPhoto;
-      if (`${photo.id}.json` !== name) fail([`${name}: the id inside must match the file name`]);
-      return photo;
-    });
-}
-
-function findProblems(all: CatalogPhoto[]): string[] {
-  return all.flatMap((photo) => {
-    const problems = findPhotoProblems(photo);
-    // Approved images must be in public/ (deployed); drafts must not be.
-    const folder = photo.status === "approved" ? "public/photos" : "catalog/drafts";
-    for (const size of [800, 1600]) {
-      const image = `${folder}/${photo.file}-${size}.webp`;
-      if (!existsSync(path.join(root, image))) problems.push(`missing image ${image}`);
-    }
-    return problems.map((problem) => `${photo.id}: ${problem}`);
-  });
 }
 
 function buildInsert(photo: CatalogPhoto): string {

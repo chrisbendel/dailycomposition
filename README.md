@@ -23,6 +23,17 @@ npm run dev
 Then open http://localhost:5173. Every design token and component is at
 http://localhost:5173/design (that page is not in the real build).
 
+## Review photos
+
+With `npm run dev` running, open http://localhost:5173/review and pick a waiting
+photo. You answer it first, like a visitor. If you pick something else than the
+label, maybe the photo isn't clear enough. Then you can fix the text, and approve or
+reject it. Both take you to the next waiting photo.
+
+Your decisions are saved in `catalog/photos/`, and an approved photo's images move to
+`public/photos/`. To play with your edits on the local site, run
+`npm run catalog:local`. Nothing goes live until the next deploy.
+
 Use Chrome or Firefox locally. Your player cookie is HTTPS-only, and Safari
 doesn't make an exception for localhost, so there it would forget you.
 
@@ -30,7 +41,7 @@ doesn't make an exception for localhost, so there it would forget you.
 |---|---|
 | `npm run setup` | Creates the local database and loads the photos. Run it again after pulling changes. |
 | `npm run dev` | Starts the site and the API, and reloads when you edit something |
-| `npm test` | Tests the API, the daily photo and the distractor rule |
+| `npm test` | Tests the API, the daily photo, the choices and saving a review |
 | `npm run typecheck` | Finds type mistakes |
 | `npm run build` | Makes the version that would be deployed |
 | `npm run catalog:check` | Checks every photo file for mistakes |

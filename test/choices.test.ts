@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ELEMENTS } from "../shared/elements.ts";
-import { pickChoices } from "../worker/choices.ts";
+import { pickChoices } from "../shared/choices.ts";
 
 const photoIds = Array.from({ length: 200 }, (_, index) => `photo-${index}`);
 

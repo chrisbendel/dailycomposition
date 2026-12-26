@@ -1,6 +1,6 @@
 import type { Element } from "../shared/elements.ts";
 import type { Question, Sketch } from "../shared/types.ts";
-import { pickChoices } from "./choices.ts";
+import { pickChoices } from "../shared/choices.ts";
 
 /** A row in the photos table, exactly as D1 returns it. */
 export type PhotoRow = {

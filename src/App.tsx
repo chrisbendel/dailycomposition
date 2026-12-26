@@ -6,8 +6,9 @@ import { PastPage } from "./pages/PastPage.tsx";
 import { PracticePage } from "./pages/PracticePage.tsx";
 import { usePath } from "./router.ts";
 
-// Only exists while running `npm run dev`. Vite replaces import.meta.env.DEV with
-// false in the real build, which removes the page from it completely.
+// These only exist while running `npm run dev`. Vite replaces import.meta.env.DEV with
+// false in the real build, which removes the pages from it completely.
+const ReviewPage = import.meta.env.DEV ? lazy(() => import("./review/ReviewPage.tsx")) : null;
 const DesignPage = import.meta.env.DEV ? lazy(() => import("./design/DesignPage.tsx")) : null;
 
 export function App() {
@@ -23,6 +24,13 @@ export function App() {
     return (
       <Suspense>
         <DesignPage />
+      </Suspense>
+    );
+  }
+  if (/^\/review(\/|$)/.test(path) && ReviewPage) {
+    return (
+      <Suspense>
+        <ReviewPage />
       </Suspense>
     );
   }

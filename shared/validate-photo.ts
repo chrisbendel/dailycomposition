@@ -28,7 +28,7 @@ export function findPhotoProblems(photo: CatalogPhoto): string[] {
     problems.push("licenseUrl must be a CC0, public domain or no-known-restrictions page");
   }
   if (!(photo.width > 0 && photo.height > 0)) problems.push("width and height must be positive");
-  if (photo.status !== "draft" && photo.status !== "approved") problems.push("status must be draft or approved");
+  if (!["draft", "approved", "rejected"].includes(photo.status)) problems.push("status must be draft, approved or rejected");
 
   problems.push(...findElementProblems(photo));
   problems.push(...findSketchProblems(photo.sketch));

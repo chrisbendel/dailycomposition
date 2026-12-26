@@ -3,7 +3,7 @@ import type { Answer, DailyResponse, PastDaysResponse, PracticeResponse, Reveal 
 /** An error the server explained, so its message is safe to show. */
 export class ApiError extends Error {}
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, init);
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as { error?: string } | null;
