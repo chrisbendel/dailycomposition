@@ -1,37 +1,37 @@
-import { Collapsible } from "@base-ui/react/collapsible";
 import { ELEMENT_LABELS } from "../../shared/elements.ts";
 import type { Reveal } from "../../shared/types.ts";
 import styles from "./RevealPanel.module.css";
-import { VoteBars } from "./VoteBars.tsx";
 
-/** The reveal: why it works and what to try. Everything else waits behind "More". */
+/** The reveal: why it works, what to try, what else is there, and who made the photo. */
 export function RevealPanel({ reveal }: { reveal: Reveal }) {
   const { credit, otherElements, votes } = reveal;
+  const agreed = votes?.counts.find((count) => count.element === reveal.primaryElement)?.votes ?? 0;
 
   return (
     <>
       <p>{reveal.explanation}</p>
-      <p className={styles.quiet}>Try this outside: {reveal.fieldCue}</p>
-
-      <Collapsible.Root className={styles.quiet}>
-        <Collapsible.Trigger className={styles.more}>More</Collapsible.Trigger>
-        <Collapsible.Panel className={styles.details}>
-          {otherElements.length > 0 && (
-            <p>Also here: {otherElements.map((element) => ELEMENT_LABELS[element].toLowerCase()).join(", ")}.</p>
-          )}
-          {votes && <VoteBars votes={votes} answer={reveal.primaryElement} />}
+      <div className={styles.quiet}>
+        <p>Try this outside: {reveal.fieldCue}</p>
+        {otherElements.length > 0 && (
+          <p>Also here: {otherElements.map((element) => ELEMENT_LABELS[element].toLowerCase()).join(", ")}.</p>
+        )}
+        {votes && (
           <p>
-            <a href={credit.sourceUrl} target="_blank" rel="noreferrer">
-              {credit.title}
-            </a>{" "}
-            by {credit.creator} (
-            <a href={credit.licenseUrl} target="_blank" rel="noreferrer">
-              {credit.license}
-            </a>
-            ), shown in black and white.
+            {agreed} of {votes.total} people picked {ELEMENT_LABELS[reveal.primaryElement].toLowerCase()}.
           </p>
-        </Collapsible.Panel>
-      </Collapsible.Root>
+        )}
+        <p>
+          Photo:{" "}
+          <a href={credit.sourceUrl} target="_blank" rel="noreferrer">
+            {credit.title}
+          </a>{" "}
+          by {credit.creator} (
+          <a href={credit.licenseUrl} target="_blank" rel="noreferrer">
+            {credit.license}
+          </a>
+          )
+        </p>
+      </div>
     </>
   );
 }

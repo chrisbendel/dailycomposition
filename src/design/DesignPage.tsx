@@ -15,7 +15,7 @@ const tokens = [...new Set([...tokensCss.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map(
 const named = (...prefixes: string[]) =>
   tokens.filter((token) => prefixes.some((prefix) => token.startsWith(prefix)));
 
-const colors = named("--neutral", "--accent", "--correct", "--incorrect");
+const colors = named("--neutral", "--accent", "--error");
 const texts = named("--text");
 const spaces = named("--space");
 const radii = named("--radius");

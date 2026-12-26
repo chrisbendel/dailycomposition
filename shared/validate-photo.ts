@@ -1,10 +1,14 @@
 import { ELEMENTS, isElement } from "./elements.ts";
 import type { CatalogPhoto } from "./types.ts";
 
-/** Licenses we accept: CC0 and public domain only. */
+/** What we accept: CC0, public domain, or no known restrictions. */
 export const ALLOWED_LICENSE_URLS = [
   /^https:\/\/creativecommons\.org\/publicdomain\/zero\/1\.0\/$/,
   /^https:\/\/creativecommons\.org\/publicdomain\/mark\/1\.0\/$/,
+  // Library of Congress: "No known restrictions on publication"
+  /^https:\/\/guides\.loc\.gov\/p-and-p-rights-and-restrictions\//,
+  // "No Known Copyright", used by other museums and archives
+  /^https:\/\/rightsstatements\.org\/page\/NKC\/1\.0\/$/,
 ];
 
 /** Returns a list of problems in plain words. An empty list means the photo is fine. */
@@ -21,7 +25,7 @@ export function findPhotoProblems(photo: CatalogPhoto): string[] {
   }
   if (!/^https:\/\//.test(photo.sourceUrl ?? "")) problems.push("sourceUrl must start with https://");
   if (!ALLOWED_LICENSE_URLS.some((allowed) => allowed.test(photo.licenseUrl ?? ""))) {
-    problems.push("licenseUrl must be the CC0 or Public Domain Mark page");
+    problems.push("licenseUrl must be a CC0, public domain or no-known-restrictions page");
   }
   if (!(photo.width > 0 && photo.height > 0)) problems.push("width and height must be positive");
   if (photo.status !== "draft" && photo.status !== "approved") problems.push("status must be draft or approved");

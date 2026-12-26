@@ -10,8 +10,6 @@ import { RevealPanel } from "./RevealPanel.tsx";
 import styles from "./Round.module.css";
 import { Sketch } from "./Sketch.tsx";
 
-/** How long the reveal shows the sketch before the photo comes back. */
-const SKETCH_MS = 3500;
 /** How long you only look, before the choices fade in. */
 const LOOK_MS = 3000;
 const MAX_RESPONSE_MS = 60 * 60 * 1000; // the API accepts up to an hour
@@ -33,7 +31,7 @@ type Props = {
 export function Round({ question, savedReveal, nextLabel = "Next", onNext }: Props) {
   const [step, setStep] = useState<Step>(savedReveal ? "reveal" : "loading");
   const [reveal, setReveal] = useState<Reveal | null>(savedReveal);
-  const [showSketch, setShowSketch] = useState(true);
+  const [showSketch, setShowSketch] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -47,20 +45,6 @@ export function Round({ question, savedReveal, nextLabel = "Next", onNext }: Pro
     }, LOOK_MS);
     return () => clearTimeout(timer);
   }, [step]);
-
-  // The reveal opens on the sketch, then the photo returns by itself. From then
-  // on the button switches between them. Pressing it early cancels the timer.
-  const sketchTimer = useRef(0);
-  useEffect(() => {
-    if (step !== "reveal") return;
-    sketchTimer.current = window.setTimeout(() => setShowSketch(false), SKETCH_MS);
-    return () => clearTimeout(sketchTimer.current);
-  }, [step]);
-
-  function toggleSketch() {
-    clearTimeout(sketchTimer.current);
-    setShowSketch(!showSketch);
-  }
 
   // Move focus along with the steps, so screen readers read the new heading and
   // the Tab key continues from there.
@@ -110,15 +94,13 @@ export function Round({ question, savedReveal, nextLabel = "Next", onNext }: Pro
             <>
               <h1 className={styles.heading} ref={headingRef} tabIndex={-1}>
                 {ELEMENT_LABELS[reveal.primaryElement]}{" "}
-                {reveal.correct ? (
-                  <span className={styles.correct}>✓ yes</span>
-                ) : (
-                  <span className={styles.incorrect}>✗ not {ELEMENT_LABELS[reveal.choice].toLowerCase()}</span>
+                {!reveal.correct && (
+                  <span className={styles.picked}>You picked {ELEMENT_LABELS[reveal.choice].toLowerCase()}</span>
                 )}
               </h1>
               <RevealPanel reveal={reveal} />
               <div className={styles.actions}>
-                <Button onClick={toggleSketch}>{showSketch ? "See the photo" : "See the shapes"}</Button>
+                <Button onClick={() => setShowSketch(!showSketch)}>{showSketch ? "See the photo" : "See the shapes"}</Button>
                 <Button onClick={onNext}>{nextLabel}</Button>
               </div>
             </>

@@ -8,7 +8,7 @@ A small site that trains the owner to recognize photo composition. Read
   tests locally and decides what gets merged.
 - Never deploy without asking.
 - Chris is learning: clear, boring code over clever code. Explain new dependencies.
-- After each milestone, say in a few sentences what was built and which 1-2 files to read.
+- After each piece of work, say in a few sentences what was built and which 1-2 files to read.
 - Out of scope for v1: accounts, submissions, comments, AI grading. Don't block them either.
 
 ## Must cost nothing
@@ -21,10 +21,14 @@ Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
 shapes of light and dark before you see the subject. Never copy its art or text.
 - Photos are always shown in black and white (`--photo-filter`). No color toggle.
 - Photo on top, choices as plain words below. No tapping on the photo.
-- The reveal is the lesson: the photo turns into a few flat shapes (`Sketch.tsx`), then
-  comes back. One idea, two sentences, one thing to try. Nothing is drawn over the photo.
+- The reveal is the lesson: one idea, two sentences, one thing to try. The photo stays
+  untouched. Its shapes (`Sketch.tsx`) only appear when you ask for them.
 - No loading bar or countdown: after 3 seconds the choices just fade in.
-- Navigation stays hidden until the reveal. Credit and votes sit behind "More".
+- Navigation stays hidden until the reveal.
+- No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
+  picked something else, small gray text says what.
+- Votes are one line of text, no bars.
+- Credit is always visible after answering, never before: titles can give the answer away.
 - Pick photos that still work without color.
 
 ## Decisions
@@ -33,7 +37,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - `catalog/photos/*.json` is the source of truth for photos. Scripts load it into D1.
 - Photos are downloaded once, resized to WebP, and served as static files. No live
   API calls or embeds. Move to R2 when there are several hundred.
-- CC0 or public domain only. Verify on each photo's source page. Store credit.
+- CC0, public domain, or "no known restrictions" only. Verify on each photo's own source
+  page: a collection can hold exceptions. Store credit.
 - A new photo is `"status": "draft"`. Only Chris approves. Approving also moves the
   images from `catalog/drafts/` to `public/photos/`.
 - Alt text, IDs and file names must not hint at the answer.
@@ -51,7 +56,7 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 ## Where photos come from
 Mix eras and sources, so a week doesn't look like one collection. Counted Dec 2026:
 - Library of Congress, FSA/OWI: 171,512 negatives, 1935-44. Listed as "no known
-  restrictions", which our license check doesn't accept yet. Chris decides.
+  restrictions", which is allowed.
 - Art Institute of Chicago: 4,224 public domain photographs, but only 470 from 1900 on.
 - Cleveland Museum of Art: 1,012 CC0 photographs.
 - The Met: 39,625 objects in the photographs department, only some public domain.
@@ -62,11 +67,7 @@ Mix eras and sources, so a week doesn't look like one collection. Counted Dec 20
 Openverse allows 10 anonymous searches a day. Wikimedia limits shared cloud
 addresses heavily. Obey `Retry-After`, save results, never repeat a search.
 
-## Milestones
-1. Done: full loop, `/design`, API, tests, 5 draft photos.
-2. Practice weighted toward missed elements, Progress page, rate limiting,
-   accessibility check.
-3. Openverse import script, local `/review` page, 30 photos (about 3 per element).
-4. Finish the README (adding photos, deploying), then a deploy checklist.
+## Plans and ideas
+They live in GitHub issues, not here. Use the `new-issue` skill to add one.
 
 Check work with `npm run typecheck`, `npm test` and `npm run catalog:check`.
