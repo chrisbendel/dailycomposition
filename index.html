@@ -8,6 +8,12 @@
     <meta name="description" content="Learn to see photos. One photo a day to train your eye for composition." />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>Daily Composition</title>
+    <script>
+      // Everyone uses the address without www, because saved answers belong to one address.
+      if (location.hostname === "www.dailycomposition.com") {
+        location.replace("https://dailycomposition.com" + location.pathname);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

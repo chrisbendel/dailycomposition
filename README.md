@@ -98,8 +98,10 @@ Merging to `main` puts the site live. GitHub runs `.github/workflows/deploy.yml`
 If a step fails, the ones after it don't run. A pull request only runs step 1, so it can't
 change the live site.
 
-The settings are in `cloudflare.config.ts`. The only thing outside the repository is the key
-GitHub uses to reach Cloudflare: a repository secret called `CLOUDFLARE_API_TOKEN`.
+The settings are in `cloudflare.config.ts`. Only two things are outside the repository:
+
+- The key GitHub uses to reach Cloudflare: a repository secret called `CLOUDFLARE_API_TOKEN`.
+- "Always Use HTTPS", a setting of the domain in Cloudflare. It sends `http://` to `https://`.
 
 ## What each folder does
 
