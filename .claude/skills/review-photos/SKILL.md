@@ -63,3 +63,4 @@ Agents agreeing doesn't prove a label is right. Once a photo has votes, those co
 ## 4. Report
 
 How many were approved, rejected and held, and any questions for Chris. No answers.
+Also say how many agents ran, on which model, and how many tokens they used.

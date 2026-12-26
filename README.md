@@ -23,6 +23,27 @@ npm run dev
 Then open http://localhost:5173. Every design token and component is at
 http://localhost:5173/design (that page is not in the real build).
 
+## How a photo gets on the site
+
+1. **Find:** you ask Claude for photos. It searches museums and Wikimedia Commons, and
+   downloads each photo once, with a free script. Originals stay on your computer.
+2. **Draft:** Claude writes the label, the text and the credit into `catalog/photos/`.
+   `npm run catalog:add` makes the two WebP sizes in `catalog/drafts/`.
+3. **Check:** `npm run catalog:check` looks for mistakes and repeats. No AI.
+4. **Review:** three Claude agents play the photo blind. If they agree, its images move to
+   `public/photos/`.
+5. **Merge:** you merge the pull request. Images and text live in this repository.
+6. **Deploy:** Cloudflare serves the images as plain files. The database only gets the text
+   and the file name, never the image.
+
+### Where AI is used, and what it costs
+
+Only in steps 1, 2 and 4, inside Claude Code on your computer, and only when you ask. It
+counts toward the limits of your Claude plan. The site itself never calls AI and has no API
+key, so visitors can't cause AI costs.
+
+The first review, 3 agents and 18 photos, used about 170,000 tokens (57,000 per agent).
+
 ## Review photos
 
 Agents do this, so you can play every photo without knowing the answer: ask Claude to

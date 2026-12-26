@@ -15,6 +15,10 @@ A small site that trains the owner to recognize photo composition. Read
 Cloudflare Workers Free plan only. Limits (check the docs again before relying on
 them): 100,000 Worker requests/day, 10 ms CPU, D1 5M rows read and 100k written/day.
 
+AI only runs in Claude Code, on Chris's Claude plan, when Chris asks. No API keys, no AI
+calls from the site, no scheduled AI without asking first. After running agents, say how
+many ran, on which model, and how many tokens they used.
+
 ## Look and feel
 The photo is everything. Quiet page, as few controls and words as possible.
 Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
