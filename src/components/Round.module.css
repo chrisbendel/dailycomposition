@@ -1,4 +1,3 @@
-/* Phone: photo on top, text below. */
 .round {
   display: grid;
   gap: var(--space-3);
@@ -8,13 +7,31 @@
   display: grid;
   align-content: start;
   gap: var(--space-3);
-  padding: 0 var(--space-3) var(--space-3);
+  width: 100%;
+  max-width: var(--reading-width);
+  min-height: var(--panel-min-height);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
 }
 
 .heading {
-  font-size: var(--text-l);
+  font-size: var(--text-m);
   font-weight: var(--weight-strong);
   line-height: var(--line-tight);
+}
+
+.hiddenHeading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.correct,
+.incorrect {
+  font-size: var(--text-s);
+  font-weight: var(--weight-normal);
 }
 
 .correct {
@@ -27,40 +44,15 @@
 
 .error {
   color: var(--incorrect);
-}
-
-.keyboardHint {
-  display: none;
-  color: var(--neutral-4);
   font-size: var(--text-s);
+  text-align: center;
 }
 
-/* Next stays reachable while the explanation scrolls. */
+/* Next stays reachable while the text scrolls. */
 .next {
   position: sticky;
   bottom: 0;
   display: grid;
-  padding: var(--space-2) 0 max(var(--space-2), env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
   background: var(--neutral-0);
-}
-
-/* Devices with a mouse usually have a keyboard too. */
-@media (hover: hover) {
-  .keyboardHint {
-    display: block;
-  }
-}
-
-/* Wide screen: text beside the photo. */
-@media (min-width: 900px) {
-  .round {
-    grid-template-columns: minmax(0, 1fr) var(--panel-width);
-    gap: var(--space-4);
-    padding: 0 var(--space-4) var(--space-4);
-  }
-
-  .panel {
-    align-content: center;
-    padding: 0;
-  }
 }

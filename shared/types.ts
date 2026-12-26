@@ -46,8 +46,6 @@ export type Question = {
 /** What the browser sends when the player picks an element. */
 export type Answer = {
   photoId: string;
-  tapX: number;
-  tapY: number;
   choice: Element;
   responseMs: number;
 };
@@ -59,8 +57,6 @@ export type Votes = {
 
 /** What the browser gets back after answering. */
 export type Reveal = {
-  tapX: number;
-  tapY: number;
   choice: Element;
   correct: boolean;
   primaryElement: Element;

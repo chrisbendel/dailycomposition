@@ -1,25 +1,13 @@
 import type { Point, Shape } from "../../shared/types.ts";
 import styles from "./Overlay.module.css";
 
-type Props = {
-  shapes: Shape[];
-  /** Where the player tapped. */
-  tap: Point | null;
-};
-
 /** Draws the composition on top of the photo. All positions are percentages. */
-export function Overlay({ shapes, tap }: Props) {
+export function Overlay({ shapes }: { shapes: Shape[] }) {
   return (
     <svg className={styles.overlay} aria-hidden="true">
       {/* Everything is drawn twice: a dark halo first, then the bright line on it. */}
       <g className={styles.halo}>{shapes.map(drawShape)}</g>
       <g className={styles.lines}>{shapes.map(drawShape)}</g>
-      {tap && (
-        <g className={styles.tap}>
-          <circle cx={`${tap[0]}%`} cy={`${tap[1]}%`} r="12" />
-          <circle cx={`${tap[0]}%`} cy={`${tap[1]}%`} r="2" />
-        </g>
-      )}
     </svg>
   );
 }

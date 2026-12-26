@@ -4,7 +4,7 @@ import type { DailyResponse, PracticeResponse, Reveal } from "../shared/types.ts
 import { getChoices, getApprovedPhoto } from "../worker/photos.ts";
 import { addPhoto, api, clearDatabase, cookieFrom } from "./helpers.ts";
 
-const answer = { photoId: "a", tapX: 40, tapY: 60.5, choice: "framing", responseMs: 1234 };
+const answer = { photoId: "a", choice: "framing", responseMs: 1234 };
 
 async function wrongChoice() {
   const photo = await getApprovedPhoto(env.DB, "a");
@@ -36,7 +36,7 @@ describe("GET /api/daily", () => {
     const cookie = cookieFrom(await api("/api/responses", { body: answer }));
     const mine = await (await api("/api/daily", { cookie })).json<DailyResponse>();
     const theirs = await (await api("/api/daily")).json<DailyResponse>();
-    expect(mine.reveal).toMatchObject({ tapX: 40, tapY: 60.5, choice: "framing", correct: true });
+    expect(mine.reveal).toMatchObject({ choice: "framing", correct: true });
     expect(theirs.reveal).toBeNull();
   });
 
@@ -83,7 +83,7 @@ describe("POST /api/responses", () => {
     expect(reveal).toMatchObject({ correct: true, primaryElement: "framing", otherElements: ["light"], votes: null });
 
     const row = await env.DB.prepare("SELECT * FROM responses").first();
-    expect(row).toMatchObject({ photo_id: "a", tap_x: 40, tap_y: 60.5, choice: "framing", correct: 1, response_ms: 1234, is_first: 1 });
+    expect(row).toMatchObject({ photo_id: "a", choice: "framing", correct: 1, response_ms: 1234, is_first: 1 });
   });
 
   it("marks a wrong answer as wrong", async () => {
@@ -128,9 +128,6 @@ describe("POST /api/responses", () => {
   });
 
   it.each([
-    ["a tap outside the photo", { tapX: 101 }],
-    ["a negative tap", { tapY: -1 }],
-    ["a tap that is text", { tapX: "40" }],
     ["an unknown element", { choice: "vibes" }],
     ["an element that was not offered", { choice: "light" }],
     ["a missing time", { responseMs: undefined }],

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ELEMENT_LABELS, type Element } from "../../shared/elements.ts";
-import type { Point, Question, Reveal } from "../../shared/types.ts";
+import type { Question, Reveal } from "../../shared/types.ts";
 import { errorMessage, sendAnswer } from "../api.ts";
 import { Button } from "./Button.tsx";
 import { Choices } from "./Choices.tsx";
@@ -10,16 +10,16 @@ import { Overlay } from "./Overlay.tsx";
 import { Photo } from "./Photo.tsx";
 import { RevealPanel } from "./RevealPanel.tsx";
 import styles from "./Round.module.css";
-import { TapTarget } from "./TapTarget.tsx";
 
 /** How long you only look. Keep in sync with --time-look in tokens.css. */
 const LOOK_MS = 3000;
+const MAX_RESPONSE_MS = 60 * 60 * 1000; // the API accepts up to an hour
 
 /**
  * One round is always these steps, in this order:
- *   loading -> look (3 seconds) -> tap -> choose -> reveal
+ *   loading -> look (3 seconds) -> choose -> reveal
  */
-type Step = "loading" | "look" | "tap" | "choose" | "reveal";
+type Step = "loading" | "look" | "choose" | "reveal";
 
 type Props = {
   question: Question;
@@ -30,7 +30,6 @@ type Props = {
 
 export function Round({ question, savedReveal, onNext }: Props) {
   const [step, setStep] = useState<Step>(savedReveal ? "reveal" : "loading");
-  const [tap, setTap] = useState<Point | null>(null);
   const [reveal, setReveal] = useState<Reveal | null>(savedReveal);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,36 +38,27 @@ export function Round({ question, savedReveal, onNext }: Props) {
 
   useEffect(() => {
     if (step !== "look") return;
-    const timer = setTimeout(() => setStep("tap"), LOOK_MS);
+    const timer = setTimeout(() => {
+      chooseStartedAt.current = performance.now();
+      setStep("choose");
+    }, LOOK_MS);
     return () => clearTimeout(timer);
   }, [step]);
 
-  // Move focus along with the steps, so keyboard and screen reader users
-  // aren't left on a button that no longer exists. TapTarget focuses itself.
+  // Move focus along with the steps, so screen readers read the new heading and
+  // the Tab key continues from there.
   useEffect(() => {
     if (step === "choose" || step === "reveal") headingRef.current?.focus({ preventScroll: true });
   }, [step]);
 
-  function handleTap(point: Point) {
-    setTap(point);
-    chooseStartedAt.current = performance.now();
-    setStep("choose");
-  }
-
   async function handleChoice(choice: Element) {
-    if (!tap || saving) return;
-    const elapsed = performance.now() - chooseStartedAt.current;
+    if (saving) return;
+    const elapsed = Math.round(performance.now() - chooseStartedAt.current);
     setSaving(true);
     setError(null);
     try {
-      const result = await sendAnswer({
-        photoId: question.photoId,
-        tapX: tap[0],
-        tapY: tap[1],
-        choice,
-        responseMs: Math.min(Math.round(elapsed), 60 * 60 * 1000), // the API accepts up to an hour
-      });
-      setReveal(result);
+      const responseMs = Math.min(elapsed, MAX_RESPONSE_MS);
+      setReveal(await sendAnswer({ photoId: question.photoId, choice, responseMs }));
       setStep("reveal");
     } catch (reason) {
       setError(`Your answer wasn't saved. ${errorMessage(reason)} Pick again to retry.`);
@@ -77,31 +67,21 @@ export function Round({ question, savedReveal, onNext }: Props) {
     }
   }
 
-  const onlyLooking = step === "loading" || step === "look";
-  const marker: Point | null = reveal ? [reveal.tapX, reveal.tapY] : tap;
-
   return (
     <>
-      <Header hidden={onlyLooking} />
+      <Header hidden={step !== "reveal"} />
       <main className={styles.round}>
         <Photo question={question} onLoad={() => setStep((now) => (now === "loading" ? "look" : now))}>
-          {step === "tap" && <TapTarget onTap={handleTap} />}
-          <Overlay shapes={step === "reveal" && reveal ? reveal.overlay : []} tap={marker} />
+          <Overlay shapes={step === "reveal" && reveal ? reveal.overlay : []} />
         </Photo>
 
         <div className={styles.panel}>
-          {onlyLooking && <LookProgress running={step === "look"} />}
-
-          {step === "tap" && (
-            <>
-              <h1 className={styles.heading}>Tap what your eye goes to first.</h1>
-              <p className={styles.keyboardHint}>Or use the arrow keys, then Enter.</p>
-            </>
-          )}
+          {(step === "loading" || step === "look") && <LookProgress running={step === "look"} />}
 
           {step === "choose" && (
             <>
-              <h1 className={styles.heading} ref={headingRef} tabIndex={-1}>
+              {/* Not shown: four words under a photo explain themselves. Screen readers do read it. */}
+              <h1 className={styles.hiddenHeading} ref={headingRef} tabIndex={-1}>
                 What's doing the most work here?
               </h1>
               <Choices choices={question.choices} disabled={saving} onChoose={handleChoice} />
@@ -114,16 +94,16 @@ export function Round({ question, savedReveal, onNext }: Props) {
           {step === "reveal" && reveal && (
             <>
               <h1 className={styles.heading} ref={headingRef} tabIndex={-1}>
-                <span className={reveal.correct ? styles.correct : styles.incorrect}>
-                  {reveal.correct ? "✓ Yes: " : "✗ Not quite. It's "}
-                </span>
-                {ELEMENT_LABELS[reveal.primaryElement].toLowerCase()}
+                {ELEMENT_LABELS[reveal.primaryElement]}{" "}
+                {reveal.correct ? (
+                  <span className={styles.correct}>✓ yes</span>
+                ) : (
+                  <span className={styles.incorrect}>✗ not {ELEMENT_LABELS[reveal.choice].toLowerCase()}</span>
+                )}
               </h1>
               <RevealPanel reveal={reveal} />
               <div className={styles.next}>
-                <Button variant="primary" onClick={onNext}>
-                  Next
-                </Button>
+                <Button onClick={onNext}>Next</Button>
               </div>
             </>
           )}

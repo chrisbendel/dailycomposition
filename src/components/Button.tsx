@@ -5,14 +5,14 @@ import styles from "./Button.module.css";
 type Props = {
   children: ReactNode;
   onClick: () => void;
-  variant?: "primary" | "plain";
   disabled?: boolean;
 };
 
-export function Button({ children, onClick, variant = "plain", disabled }: Props) {
+/** Just a word you can press: no box, so nothing competes with the photo. */
+export function Button({ children, onClick, disabled }: Props) {
   return (
     <BaseButton
-      className={`${styles.button} ${styles[variant]}`}
+      className={styles.button}
       disabled={disabled}
       focusableWhenDisabled // keeps keyboard focus in place while an answer is saving
       onClick={onClick}

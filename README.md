@@ -57,16 +57,14 @@ will only ever get photos marked `"status": "approved"`.
 
 1. `src/pages/DailyPage.tsx` asks the API for today's photo. The reply has the
    photo and 4 choices, but not the answer.
-2. `src/components/Round.tsx` runs the steps: load, look for 3 seconds, tap,
-   choose, reveal.
-3. `src/components/TapTarget.tsx` turns your tap into percentages of the photo,
-   so it means the same on every screen size.
-4. When you pick an element, `src/api.ts` sends the tap, the choice and the time
-   it took to `POST /api/responses`.
-5. `worker/index.ts` receives it. `worker/responses.ts` checks every value, and
+2. `src/components/Round.tsx` runs the steps: load, look for 3 seconds, choose,
+   reveal.
+3. When you tap a word, `src/api.ts` sends the choice and the time it took to
+   `POST /api/responses`.
+4. `worker/index.ts` receives it. `worker/responses.ts` checks every value, and
    `worker/player.ts` finds your player ID, or makes one and sets the cookie.
-6. `worker/responses.ts` saves one row in the `responses` table. It's marked
+5. `worker/responses.ts` saves one row in the `responses` table. It's marked
    `is_first` only if it's your first answer to this photo.
-7. The API replies with the answer, the overlay, the explanation and, from 10
+6. The API replies with the answer, the overlay, the explanation and, from 10
    votes, how others voted. `Round.tsx` moves to the reveal, and
    `Overlay.tsx` draws the lines.

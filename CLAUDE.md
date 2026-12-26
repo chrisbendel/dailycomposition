@@ -15,6 +15,15 @@ A small site that trains the owner to recognize photo composition. Read
 Cloudflare Workers Free plan only. Limits (check the docs again before relying on
 them): 100,000 Worker requests/day, 10 ms CPU, D1 5M rows read and 100k written/day.
 
+## Look and feel
+The photo is everything. Quiet page, as few controls and words as possible.
+Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
+shapes of light and dark before you see the subject. Never copy its art or text.
+- Photos are always shown in black and white (`--photo-filter`). No color toggle.
+- Photo on top, choices as plain words below. No tapping on the photo.
+- Navigation stays hidden until the reveal. Credit and votes sit behind "More".
+- Pick photos that still work without color.
+
 ## Decisions
 - Cloudflare setup lives in `cloudflare.config.ts`. The current Vite plugin ignores
   `wrangler.jsonc`, and the command line tool is `cf`, not `wrangler`.

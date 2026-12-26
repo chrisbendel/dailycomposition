@@ -3,7 +3,7 @@
  * never one-off values. See them all at /design while running `npm run dev`.
  *
  * CSS variables don't work inside @media rules, so the one breakpoint
- * (900px, when the text moves beside the photo) is written out where used.
+ * (900px, when the choices fit on one row) is written out where used.
  */
 :root {
   /* Neutrals, darkest to lightest */
@@ -24,7 +24,6 @@
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --text-s: 0.8125rem;
   --text-m: 1rem;
-  --text-l: 1.25rem;
   --text-xl: 1.75rem;
   --weight-normal: 400;
   --weight-strong: 600;
@@ -38,7 +37,6 @@
   --space-5: 2.5rem;
 
   --radius-s: 0.375rem;
-  --radius-round: 999px;
 
   --line-thin: 1px;
   --line-thick: 2px;
@@ -47,10 +45,12 @@
 
   --control-height: 3rem;
   --header-height: 3rem;
-  --panel-width: 22rem;
   --reading-width: 40rem;
-  --photo-max-height: 62dvh;
-  --photo-max-height-wide: calc(100dvh - var(--header-height) - var(--space-4));
+  --panel-min-height: 14rem; /* room for the words, so the photo never moves */
+  --photo-max-height: min(66dvh, 100dvh - var(--header-height) - var(--panel-min-height));
+
+  /* Black and white, so shapes and light do the talking. Set to "none" for color. */
+  --photo-filter: grayscale(1);
 
   --time-fast: 150ms;
   --time-slow: 500ms;

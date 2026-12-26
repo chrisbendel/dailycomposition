@@ -8,7 +8,6 @@ import { LookProgress } from "../components/LookProgress.tsx";
 import { Message } from "../components/Message.tsx";
 import { Overlay } from "../components/Overlay.tsx";
 import { RevealPanel } from "../components/RevealPanel.tsx";
-import { TapTarget } from "../components/TapTarget.tsx";
 import tokensCss from "../styles/tokens.css?raw";
 import styles from "./DesignPage.module.css";
 
@@ -31,8 +30,6 @@ const shapes: Record<string, Shape[]> = {
 };
 
 const sampleReveal: Reveal = {
-  tapX: 30,
-  tapY: 40,
   choice: "framing",
   correct: false,
   primaryElement: "light",
@@ -124,10 +121,7 @@ export default function DesignPage() {
 
       <Section title="Button">
         <div className={styles.row}>
-          <Button onClick={() => {}}>Plain</Button>
-          <Button variant="primary" onClick={() => {}}>
-            Primary
-          </Button>
+          <Button onClick={() => {}}>Button</Button>
           <Button disabled onClick={() => {}}>
             Disabled
           </Button>
@@ -143,12 +137,12 @@ export default function DesignPage() {
         <LookProgress running />
       </Section>
 
-      <Section title="Overlay shapes, with a tap">
+      <Section title="Overlay shapes">
         <div className={styles.grid}>
           {Object.entries(shapes).map(([name, example]) => (
             <div key={name}>
               <div className={styles.fakePhoto}>
-                <Overlay shapes={example} tap={[20, 25]} />
+                <Overlay shapes={example} />
               </div>
               <code>{name}</code>
             </div>
@@ -156,13 +150,7 @@ export default function DesignPage() {
         </div>
       </Section>
 
-      <Section title="Tap target">
-        <div className={styles.fakePhoto}>
-          <TapTarget onTap={(point) => console.log("tap", point)} />
-        </div>
-      </Section>
-
-      <Section title="Reveal, with votes">
+      <Section title="Reveal">
         <RevealPanel reveal={sampleReveal} />
       </Section>
 

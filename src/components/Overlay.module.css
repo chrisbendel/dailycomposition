@@ -33,12 +33,6 @@
   fill: var(--accent);
 }
 
-.tap {
-  stroke: var(--neutral-5);
-  stroke-width: var(--line-thick);
-  filter: drop-shadow(0 0 var(--line-thick) var(--neutral-0));
-}
-
 @keyframes appear {
   from {
     opacity: 0;

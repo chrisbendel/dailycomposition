@@ -5,11 +5,11 @@ import { getDailyPhoto, utcDate } from "./daily.ts";
 import { getApprovedPhoto, getChoices, toQuestion } from "./photos.ts";
 import { ensurePlayer, readPlayerId } from "./player.ts";
 import { getPracticePhoto } from "./practice.ts";
-import { buildReveal, findAnswerOnDate, parseAnswer, saveAnswer } from "./responses.ts";
+import { buildReveal, findChoiceOnDate, parseAnswer, saveAnswer } from "./responses.ts";
 
 const app = new Hono<{ Bindings: Env }>();
 
-// A real answer is about 150 bytes.
+// A real answer is about 100 bytes.
 const limitBody = bodyLimit({
   maxSize: 2048,
   onError: (c) => c.json({ error: "Request is too large" }, 413),
@@ -27,8 +27,8 @@ app.get("/api/daily", async (c) => {
   if (!photo) return c.json({ error: "No approved photos yet" }, 404);
 
   const playerId = readPlayerId(c);
-  const answer = playerId ? await findAnswerOnDate(c.env.DB, photo.id, playerId, date) : null;
-  const reveal = answer ? await buildReveal(c.env.DB, photo, answer) : null;
+  const choice = playerId ? await findChoiceOnDate(c.env.DB, photo.id, playerId, date) : null;
+  const reveal = choice ? await buildReveal(c.env.DB, photo, choice) : null;
 
   return c.json<DailyResponse>({ date, question: toQuestion(photo), reveal });
 });
@@ -51,7 +51,7 @@ app.post("/api/responses", limitBody, async (c) => {
   const playerId = await ensurePlayer(c, c.env.DB, now);
   await saveAnswer(c.env.DB, photo, playerId, answer, now);
 
-  return c.json<Reveal>(await buildReveal(c.env.DB, photo, answer));
+  return c.json<Reveal>(await buildReveal(c.env.DB, photo, answer.choice));
 });
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));

@@ -6,7 +6,7 @@ import styles from "./Photo.module.css";
 type Props = {
   question: Pick<Question, "file" | "width" | "height" | "altText">;
   onLoad?: () => void;
-  /** Drawn exactly on top of the photo (tap target, overlay). */
+  /** Drawn exactly on top of the photo. */
   children?: ReactNode;
 };
 
@@ -33,7 +33,7 @@ export function Photo({ question, onLoad, children }: Props) {
             className={styles.image}
             src={`/photos/${file}-1600.webp`}
             srcSet={`/photos/${file}-800.webp ${Math.round(width / 2)}w, /photos/${file}-1600.webp ${width}w`}
-            sizes="(min-width: 900px) calc(100vw - 26rem), 100vw"
+            sizes="100vw"
             width={width}
             height={height}
             alt={altText}
