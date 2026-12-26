@@ -1,6 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Header } from "./components/Header.tsx";
 import { Message } from "./components/Message.tsx";
+import { longDate } from "./dates.ts";
 import { DayPage } from "./pages/DayPage.tsx";
 import { PastPage } from "./pages/PastPage.tsx";
 import { usePath } from "./router.ts";
@@ -39,6 +40,12 @@ export function App() {
 
 function Page({ path }: { path: string }) {
   const pastDate = path.match(/^\/past\/(\d{4}-\d{2}-\d{2})$/)?.[1];
+
+  // The name in the browser tab. Screen readers also use it to say which page this is.
+  const name = pastDate ? longDate(pastDate) : path === "/past" ? "Past days" : "";
+  useEffect(() => {
+    document.title = name ? `${name} - Daily Composition` : "Daily Composition";
+  }, [name]);
 
   if (path === "/") return <DayPage />;
   if (path === "/past") return <PastPage />;

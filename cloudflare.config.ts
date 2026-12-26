@@ -24,6 +24,9 @@ export default defineConfig({
     env: {
       DB: bindings.d1({ name: "dailycomposition", id: DATABASE_ID }),
       IMAGES: bindings.r2({ name: BUCKET_NAME }),
+      // 60 answers a minute per internet connection: plenty for people, even a few in one
+      // house, but it stops a script from filling the database. The number is just a name.
+      ANSWER_LIMIT: bindings.rateLimit({ namespace: "1001", simple: { limit: 60, period: 60 } }),
     },
   },
 });

@@ -38,7 +38,12 @@ export function PastPage() {
               label: (
                 <>
                   {longDate(day.date)}
-                  {day.answered && <span aria-label="answered"> ✓</span>}
+                  {day.answered && (
+                    <>
+                      <span aria-hidden="true"> ✓</span>
+                      <span className="visually-hidden">, answered</span>
+                    </>
+                  )}
                 </>
               ),
             }))}
