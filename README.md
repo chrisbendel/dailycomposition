@@ -32,8 +32,8 @@ http://localhost:5173/design (that page is not in the real build).
 3. **Check:** `npm run catalog:check` looks for mistakes and repeats. No AI.
 4. **Review:** three Claude agents play the photo blind. If they agree, it's approved.
 5. **Merge:** you merge the pull request. It has the text, but no images.
-6. **Deploy:** approved photos go live. The images go into R2, Cloudflare's file storage.
-   The text goes into D1, the database, with only the name of the image.
+6. **Deploy:** starts by itself after the merge. The images go into R2, Cloudflare's file
+   storage. The text goes into D1, the database, with only the name of the image.
 
 Images are never in Git. On your computer they're in `catalog/images/`, and
 `npm run setup` gets any that are missing. If you lose the folder, it makes them again
@@ -84,6 +84,22 @@ doesn't make an exception for localhost, so there it would forget you.
 `setup` and `catalog:local` include drafts so you can try them. The live site
 will only ever get photos marked `"status": "approved"`. They also fill in a few
 pretend past days, so that page isn't empty.
+
+## How the site goes live
+
+Merging to `main` puts the site live. GitHub runs `.github/workflows/deploy.yml`:
+
+1. Run the tests and build the site.
+2. Update the database tables (`migrations/`).
+3. Make and upload the images the live site doesn't have yet.
+4. Load the texts of the approved photos.
+5. Deploy the site to https://dailycomposition.com.
+
+If a step fails, the ones after it don't run. A pull request only runs step 1, so it can't
+change the live site.
+
+The settings are in `cloudflare.config.ts`. The only thing outside the repository is the key
+GitHub uses to reach Cloudflare: a repository secret called `CLOUDFLARE_API_TOKEN`.
 
 ## What each folder does
 

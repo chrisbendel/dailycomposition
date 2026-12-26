@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
+import { createMiddleware } from "hono/factory";
 import type { DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 import { findSavedPhoto, getDailyPhoto, utcDate } from "./daily.ts";
 import { getPastDays } from "./days.ts";
@@ -13,6 +14,13 @@ const app = new Hono<{ Bindings: Env }>();
 const limitBody = bodyLimit({
   maxSize: 2048,
   onError: (c) => c.json({ error: "Request is too large" }, 413),
+});
+
+// There are no accounts, so the internet address is all we have to count by. It isn't saved.
+const limitAnswers = createMiddleware<{ Bindings: Env }>(async (c, next) => {
+  const { success } = await c.env.ANSWER_LIMIT.limit({ key: c.req.header("CF-Connecting-IP") ?? "unknown" });
+  if (!success) return c.json({ error: "That's a lot of answers. Wait a minute." }, 429);
+  await next();
 });
 
 // Answers depend on who is asking and when, so nothing here may be cached.
@@ -51,7 +59,7 @@ app.get("/api/days/:date", async (c) => {
   return c.json<DailyResponse>({ date, question: toQuestion(photo), reveal });
 });
 
-app.post("/api/responses", limitBody, async (c) => {
+app.post("/api/responses", limitAnswers, limitBody, async (c) => {
   const answer = parseAnswer(await c.req.json().catch(() => null));
   if (!answer) return c.json({ error: "Invalid answer" }, 400);
 

@@ -94,6 +94,13 @@ describe("past days", () => {
 });
 
 describe("POST /api/responses", () => {
+  it("stops someone who sends far too many answers, and nobody else", async () => {
+    const send = (ip: string) => api("/api/responses", { body: { ...answer, photoId: "none" }, ip });
+    for (let i = 0; i < 60; i++) expect((await send("192.0.2.1")).status).toBe(404);
+    expect((await send("192.0.2.1")).status).toBe(429);
+    expect((await send("192.0.2.2")).status).toBe(404);
+  });
+
   it("saves the answer and reveals the photo", async () => {
     const response = await api("/api/responses", { body: answer });
     const reveal = await response.json<Reveal>();

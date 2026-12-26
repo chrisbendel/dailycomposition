@@ -4,10 +4,15 @@ import { BUCKET_NAME } from "./shared/bucket-name.ts";
 import { DATABASE_ID } from "./shared/database-id.ts";
 
 export default defineConfig({
+  // Chris has access to more than one account. This makes sure we always use the right one.
+  accountId: "fb47e4777cbfbeed669ab89135ee3539",
   worker: {
     name: "dailycomposition",
     entrypoint,
     compatibilityDate: "2026-12-15",
+    domains: ["dailycomposition.com"],
+    // Keeps error logs, so we can see what went wrong on the live site.
+    observability: { enabled: true },
     assets: {
       // Any page URL (like /practice) serves index.html, and React picks the page.
       notFoundHandling: "single-page-application",
@@ -19,6 +24,9 @@ export default defineConfig({
     env: {
       DB: bindings.d1({ name: "dailycomposition", id: DATABASE_ID }),
       IMAGES: bindings.r2({ name: BUCKET_NAME }),
+      // 60 answers a minute per internet connection: plenty for people, even a few in one
+      // house, but it stops a script from filling the database. The number is just a name.
+      ANSWER_LIMIT: bindings.rateLimit({ namespace: "1001", simple: { limit: 60, period: 60 } }),
     },
   },
 });

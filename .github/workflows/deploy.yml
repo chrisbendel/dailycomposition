@@ -1,0 +1,51 @@
+# Pull requests: test and build. Merges to main: the same, and then the site goes live.
+name: Deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Never two deploys at the same time.
+concurrency:
+  group: deploy-${{ github.ref }}
+
+env:
+  CF_SEND_TELEMETRY: "false"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Update the live site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          node scripts/migrate.ts --remote
+          node scripts/get-images.ts --live
+          node scripts/sync-catalog.ts --remote
+          npx cf deploy --prebuilt

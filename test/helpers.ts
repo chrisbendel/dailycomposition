@@ -31,9 +31,10 @@ export async function clearDatabase() {
 }
 
 /** Calls the API like a browser would. Pass a cookie to be a returning player. */
-export function api(path: string, options: { body?: unknown; cookie?: string } = {}): Promise<Response> {
+export function api(path: string, options: { body?: unknown; cookie?: string; ip?: string } = {}): Promise<Response> {
   const headers = new Headers();
   if (options.cookie) headers.set("Cookie", options.cookie);
+  if (options.ip) headers.set("CF-Connecting-IP", options.ip);
   if (options.body === undefined) return exports.default.fetch(`https://test.local${path}`, { headers });
 
   headers.set("Content-Type", "application/json");
