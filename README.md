@@ -25,7 +25,12 @@ http://localhost:5173/design (that page is not in the real build).
 
 ## Review photos
 
-With `npm run dev` running, open http://localhost:5173/review and pick a waiting
+Agents do this, so you can play every photo without knowing the answer: ask Claude to
+review the drafts. Three of them play each photo blind, and it's approved if they agree with
+the label. Questions only you can answer, like an unclear license, are at the top of
+http://localhost:5173/review.
+
+You can also decide yourself, but that shows you the answer. With `npm run dev` running, open http://localhost:5173/review and pick a waiting
 photo. You answer it first, like a visitor. If you pick something else than the
 label, maybe the photo isn't clear enough. Then you can fix the text, and approve or
 reject it. Both take you to the next waiting photo.
@@ -44,7 +49,10 @@ doesn't make an exception for localhost, so there it would forget you.
 | `npm test` | Tests the API, the daily photo, the choices and saving a review |
 | `npm run typecheck` | Finds type mistakes |
 | `npm run build` | Makes the version that would be deployed |
-| `npm run catalog:check` | Checks every photo file for mistakes |
+| `npm run catalog:check` | Checks every photo file for mistakes, and drafts for repeats |
+| `npm run catalog:add` | Makes the two image sizes for a new photo |
+| `npm run catalog:blind` | Prepares the blind test for the drafts |
+| `npm run catalog:decide` | Approves or rejects photos without opening the review page |
 | `npm run catalog:local` | Loads the photos into the local database, **drafts included** |
 
 `setup` and `catalog:local` include drafts so you can try them. The live site

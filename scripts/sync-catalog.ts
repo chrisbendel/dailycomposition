@@ -8,7 +8,7 @@
  */
 import path from "node:path";
 import type { CatalogPhoto } from "../shared/types.ts";
-import { findAllProblems, readCatalog } from "./catalog.ts";
+import { findAllProblems, findLookalikes, findRepeatedSources, readCatalog } from "./catalog.ts";
 import { runSql, type Target } from "./database.ts";
 
 const root = path.join(import.meta.dirname, "..");
@@ -24,13 +24,18 @@ if (previewDrafts && remote) fail(["Drafts can never go to the live database."])
 
 const photos = readCatalog(root);
 fail(photos.flatMap((photo) => findAllProblems(root, photo).map((problem) => `${photo.id}: ${problem}`)));
+fail(findRepeatedSources(photos));
 
 const approved = photos.filter((photo) => photo.status === "approved");
 const drafts = photos.filter((photo) => photo.status === "draft");
 const rejected = photos.length - approved.length - drafts.length;
 console.log(`Catalog is fine: ${approved.length} approved, ${drafts.length} draft, ${rejected} rejected.`);
 
-if (!checkOnly) {
+if (checkOnly) {
+  const { same, lookCloser } = await findLookalikes(root, photos);
+  if (lookCloser.length > 0) console.log(`Look a bit alike, so compare them by eye:\n${lookCloser.map((pair) => `  ${pair}`).join("\n")}`);
+  fail(same);
+} else {
   const toLoad = previewDrafts ? [...approved, ...drafts] : approved;
   const target: Target = remote ? "remote" : "local";
   // Hide everything first, then switch on what's in the list. Rows are never

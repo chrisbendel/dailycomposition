@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from
 import path from "node:path";
 import type { CatalogPhoto, PhotoStatus, ReviewChange } from "../shared/types.ts";
 import { findPhotoProblems } from "../shared/validate-photo.ts";
+import { fingerprint, likeness, LOOK_CLOSER, SAME_PHOTO } from "./alike.ts";
 
 const SIZES = [800, 1600];
 
@@ -21,6 +22,40 @@ export function readCatalog(root: string): CatalogPhoto[] {
 export function findAllProblems(root: string, photo: CatalogPhoto): string[] {
   const missing = SIZES.map((size) => imagePath(photo, size)).filter((image) => !existsSync(path.join(root, image)));
   return [...findPhotoProblems(photo), ...missing.map((image) => `missing image ${image}`)];
+}
+
+/** Photos that link to the same source page. Rejected ones count too, so they don't come back. */
+export function findRepeatedSources(photos: CatalogPhoto[]): string[] {
+  const problems: string[] = [];
+  const seen = new Map<string, string>();
+  for (const photo of photos) {
+    const source = decodeURIComponent(photo.sourceUrl).toLowerCase().replace(/\/$/, "");
+    const first = seen.get(source);
+    if (first) problems.push(`${photo.id}: has the same source page as ${first}`);
+    else seen.set(source, photo.id);
+  }
+  return problems;
+}
+
+/**
+ * Compares every draft with every other photo by its pixels. Only drafts, because
+ * the others were compared when they were drafts themselves.
+ */
+export async function findLookalikes(root: string, photos: CatalogPhoto[]) {
+  const prints = await Promise.all(photos.map((photo) => fingerprint(path.join(root, imagePath(photo, 800)))));
+  const same: string[] = [];
+  const lookCloser: string[] = [];
+  photos.forEach((photo, index) => {
+    if (photo.status !== "draft") return;
+    photos.forEach((other, otherIndex) => {
+      // Two drafts would otherwise be compared twice.
+      if (index === otherIndex || (other.status === "draft" && otherIndex > index)) return;
+      const score = likeness(prints[index], prints[otherIndex]);
+      if (score >= SAME_PHOTO) same.push(`${photo.id}: looks like the same photo as ${other.id} (${score.toFixed(2)})`);
+      else if (score >= LOOK_CLOSER) lookCloser.push(`${photo.id} and ${other.id} (${score.toFixed(2)})`);
+    });
+  });
+  return { same, lookCloser };
 }
 
 /**
@@ -52,7 +87,7 @@ export function reviewPhoto(root: string, id: string, change: ReviewChange): str
 }
 
 /** Images in public/ get deployed, so only approved ones may be there. */
-function imagePath(photo: { file: string; status: PhotoStatus }, size: number): string {
+export function imagePath(photo: { file: string; status: PhotoStatus }, size: number): string {
   const folder = photo.status === "approved" ? "public/photos" : "catalog/drafts";
   return `${folder}/${photo.file}-${size}.webp`;
 }

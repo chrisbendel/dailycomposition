@@ -14,12 +14,14 @@ export type CatalogPhoto = {
   sourceUrl: string;
   license: string;
   licenseUrl: string;
+  /** Where the license was confirmed, if the source page alone doesn't settle it. */
+  licenseProof?: string;
   altText: string;
   primaryElement: Element;
   otherElements: Element[];
   explanation: string;
   fieldCue: string;
-  /** Something to check before approving. Only shown on the review page. */
+  /** A question only Chris can answer, like an unclear license. Must not give away the answer. */
   reviewNote?: string;
   status: PhotoStatus;
 };

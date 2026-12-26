@@ -50,9 +50,25 @@ export default function ReviewPage() {
     return <ReviewPhoto key={id} photo={photo} onSaved={load} onDecided={handleDecision} />;
   }
 
+  const questions = photos.filter((photo) => photo.status === "draft" && photo.reviewNote);
+
   return (
     <main className={styles.list}>
       <h1 className={styles.title}>Review photos</h1>
+      {questions.length > 0 && (
+        <section className={styles.group}>
+          <h2 className={styles.heading}>Questions for you</h2>
+          {/* No answers in here, so it doesn't spoil the photo. */}
+          {questions.map((photo) => (
+            <p key={photo.id}>
+              {photo.id}: {photo.reviewNote}{" "}
+              <a href={photo.sourceUrl} target="_blank" rel="noreferrer">
+                Source page
+              </a>
+            </p>
+          ))}
+        </section>
+      )}
       {GROUPS.map(({ status, title }) => {
         const group = photos.filter((photo) => photo.status === status);
         return (
