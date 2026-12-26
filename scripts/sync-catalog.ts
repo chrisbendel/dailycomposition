@@ -7,9 +7,11 @@
  *   node scripts/sync-catalog.ts --local --preview-drafts  drafts too, so you can try them locally
  *   node scripts/sync-catalog.ts --remote                  approved photos -> the live site
  */
+import { existsSync } from "node:fs";
 import path from "node:path";
 import type { CatalogPhoto } from "../shared/types.ts";
-import { uploadImages } from "./bucket.ts";
+import { findPhotoProblems } from "../shared/validate-photo.ts";
+import { listImages, uploadImages } from "./bucket.ts";
 import { findAllProblems, findLookalikes, findRepeatedSources, imagePath, readCatalog, SIZES } from "./catalog.ts";
 import { runSql, type Target } from "./cloudflare.ts";
 
@@ -25,7 +27,9 @@ if ([checkOnly, remote, args.includes("--local")].filter(Boolean).length !== 1) 
 if (previewDrafts && remote) fail(["Drafts can never go to the live site."]);
 
 const photos = readCatalog(root);
-fail(photos.flatMap((photo) => findAllProblems(root, photo).map((problem) => `${photo.id}: ${problem}`)));
+// The live site already has most images, so a deploy only needs the new ones on this computer.
+const findProblems = (photo: CatalogPhoto) => (remote ? findPhotoProblems(photo) : findAllProblems(root, photo));
+fail(photos.flatMap((photo) => findProblems(photo).map((problem) => `${photo.id}: ${problem}`)));
 fail(findRepeatedSources(photos));
 
 const approved = photos.filter((photo) => photo.status === "approved");
@@ -43,8 +47,12 @@ if (checkOnly) {
   // Images first, so no photo is ever listed without its image. The review page shows
   // rejected photos too, so locally every image goes in.
   const withImages = previewDrafts ? photos : approved;
-  const uploaded = uploadImages(withImages.flatMap((photo) => SIZES.map((size) => path.join(root, imagePath(photo, size)))), target);
+  const images = withImages.flatMap((photo) => SIZES.map((size) => path.join(root, imagePath(photo, size))));
+  const uploaded = uploadImages(images.filter((image) => existsSync(image)), target);
   console.log(`Uploaded ${uploaded} new images.`);
+
+  const inBucket = listImages(target);
+  fail(images.map((image) => path.basename(image)).filter((name) => !inBucket.has(name)).map((name) => `${name} is not in the bucket`));
 
   // Hide everything first, then switch on what's in the list. Rows are never
   // deleted, because people's saved answers point to them.

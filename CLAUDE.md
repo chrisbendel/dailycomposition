@@ -6,7 +6,8 @@ A small site that trains the owner to recognize photo composition. Read
 ## Rules
 - Claude handles git: branches, commits, pushes and opening pull requests. Chris
   tests locally and decides what gets merged.
-- Never deploy without asking.
+- Merging to `main` deploys the site (`.github/workflows/deploy.yml`), so Chris's merge is the
+  go-ahead. Never deploy or change the live database or bucket any other way without asking.
 - Chris is learning: clear, boring code over clever code. Explain new dependencies.
 - After each piece of work, say in a few sentences what was built and which 1-2 files to read.
 - Out of scope for v1: accounts, submissions, comments, AI grading. Don't block them either.

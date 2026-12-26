@@ -5,13 +5,25 @@ import path from "node:path";
 import { BUCKET_NAME } from "../shared/bucket-name.ts";
 import { runCf, type Target } from "./cloudflare.ts";
 
+const bucket = ["--bucket-name", BUCKET_NAME];
+const PER_PAGE = 1000; // the most R2 gives at once
+
+/** Every image in the bucket: its name, and its etag, which is the MD5 of the file. */
+export function listImages(target: Target): Map<string, string> {
+  const images = new Map<string, string>();
+  let page: { key: string; etag: string }[];
+  do {
+    const last = [...images.keys()].at(-1);
+    const startAfter = last ? ["--start-after", last] : [];
+    page = JSON.parse(runCf(["r2", "objects", "list", ...bucket, "--per-page", String(PER_PAGE), ...startAfter], target) || "[]");
+    for (const image of page) images.set(image.key, image.etag);
+  } while (page.length === PER_PAGE);
+  return images;
+}
+
 /** Uploads the files that aren't in the bucket yet, or that changed. Returns how many. */
 export function uploadImages(files: string[], target: Target): number {
-  const bucket = ["--bucket-name", BUCKET_NAME];
-  const listed = JSON.parse(runCf(["r2", "objects", "list", ...bucket], target) || "[]") as { key: string; etag: string }[];
-  // R2's etag is the MD5 of the file, so we can tell what's already there.
-  const existing = new Map(listed.map((object) => [object.key, object.etag]));
-
+  const existing = listImages(target);
   const toUpload = files.filter((file) => existing.get(path.basename(file)) !== md5(file));
   for (const file of toUpload) {
     runCf(["r2", "objects", "put", path.basename(file), ...bucket, "--file", file, "--content-type", "image/webp"], target);

@@ -4,9 +4,10 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import type { CatalogPhoto, ReviewChange } from "../shared/types.ts";
+import { findPhotoProblems } from "../shared/validate-photo.ts";
 import { findRepeatedSources, formatPhoto, readCatalog, reviewPhoto } from "./catalog.ts";
 
-// Works on throwaway files, never on the real catalog.
+// Works on throwaway files. Only the last test reads the real catalog.
 let root = "";
 const load = () => readCatalog(root)[0];
 
@@ -84,4 +85,10 @@ test("the same source page can't be used twice, however it's written", () => {
   const again = { ...photo, id: "photo-002", sourceUrl: "https://EXAMPLE.com/photo/" };
   assert.deepEqual(findRepeatedSources([photo, { ...again, sourceUrl: "https://example.com/other" }]), []);
   assert.equal(findRepeatedSources([photo, again]).length, 1);
+});
+
+test("every photo in the real catalog is allowed and complete", () => {
+  const photos = readCatalog(path.join(import.meta.dirname, ".."));
+  assert.deepEqual(photos.flatMap((photo) => findPhotoProblems(photo).map((problem) => `${photo.id}: ${problem}`)), []);
+  assert.deepEqual(findRepeatedSources(photos), []);
 });
