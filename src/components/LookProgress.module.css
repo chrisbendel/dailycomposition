@@ -1,0 +1,16 @@
+.track {
+  height: var(--line-thick);
+  background: var(--neutral-2);
+}
+
+.indicator {
+  background: var(--neutral-4);
+  transition: width var(--time-look) linear;
+}
+
+/* Three small jumps instead of a sliding bar. */
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition-timing-function: steps(3);
+  }
+}

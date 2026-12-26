@@ -1,0 +1,41 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--neutral-0);
+  color: var(--neutral-5);
+  color-scheme: dark;
+  font-family: var(--font);
+  font-size: 100%;
+  line-height: var(--line-normal);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: var(--space-1);
+}
+
+:focus-visible {
+  outline: var(--line-thick) solid var(--accent);
+  outline-offset: var(--line-thick);
+}
+
+/* Headings get focus from code when the question changes, so screen readers
+   read it out. They aren't controls, so no outline. */
+[tabindex="-1"]:focus {
+  outline: none;
+}

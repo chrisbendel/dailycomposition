@@ -1,0 +1,49 @@
+import { env } from "cloudflare:workers";
+import { beforeEach, describe, expect, it } from "vitest";
+import { getDailyPhoto, utcDate } from "../worker/daily.ts";
+import { addPhoto, clearDatabase } from "./helpers.ts";
+
+const pick = async (date: string) => (await getDailyPhoto(env.DB, date))?.id;
+
+describe("photo of the day", () => {
+  beforeEach(clearDatabase);
+
+  it("returns nothing when no photo is approved", async () => {
+    await addPhoto("draft", { status: "draft" });
+    expect(await pick("2026-01-01")).toBeUndefined();
+  });
+
+  it("stays the same all day, even when more photos are approved", async () => {
+    await addPhoto("a");
+    expect(await pick("2026-01-01")).toBe("a");
+    for (const id of ["b", "c", "d", "e"]) await addPhoto(id);
+    expect(await pick("2026-01-01")).toBe("a");
+  });
+
+  it("gives everyone the same photo when requests arrive together", async () => {
+    for (const id of ["a", "b", "c", "d", "e"]) await addPhoto(id);
+    const picks = await Promise.all(Array.from({ length: 20 }, () => pick("2026-01-01")));
+    expect(new Set(picks).size).toBe(1);
+  });
+
+  it("uses every photo once before repeating, then repeats the oldest", async () => {
+    for (const id of ["a", "b", "c"]) await addPhoto(id);
+    const days = [];
+    for (const day of ["01", "02", "03", "04", "05", "06"]) days.push(await pick(`2026-01-${day}`));
+    expect(new Set(days.slice(0, 3)).size).toBe(3);
+    expect(days.slice(3)).toEqual(days.slice(0, 3));
+  });
+
+  it("replaces today's photo if it stops being approved", async () => {
+    await addPhoto("a");
+    await pick("2026-01-01");
+    await addPhoto("b");
+    await env.DB.exec("UPDATE photos SET status = 'draft' WHERE id = 'a'");
+    expect(await pick("2026-01-01")).toBe("b");
+  });
+
+  it("changes at midnight UTC", () => {
+    expect(utcDate(new Date("2026-01-01T23:59:59Z"))).toBe("2026-01-01");
+    expect(utcDate(new Date("2026-01-02T00:00:00Z"))).toBe("2026-01-02");
+  });
+});

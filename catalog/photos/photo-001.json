@@ -1,0 +1,42 @@
+{
+  "id": "photo-001",
+  "file": "photo-001",
+  "width": 1067,
+  "height": 1600,
+  "title": "Boat under a rocky arch",
+  "creator": "Yoal Desurmont",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boat_under_a_rocky_arch_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "A small boat far out on grey water, with pale cliffs close by.",
+  "primaryElement": "framing",
+  "otherElements": [
+    "layering",
+    "light"
+  ],
+  "explanation": "The dark rock closes in on every side, so your eye has only one way out: the bright gap with the tiny boat in it. Without that edge, the boat would be lost.",
+  "fieldCue": "find a doorway, window or gap, step back, and put your subject inside it.",
+  "overlay": [
+    {
+      "type": "area",
+      "points": [
+        [48, 30],
+        [60, 28],
+        [74, 31],
+        [81, 43],
+        [77, 55],
+        [74, 70],
+        [70, 85],
+        [60, 97],
+        [43, 97],
+        [46, 80],
+        [49, 60]
+      ]
+    }, {
+      "type": "ellipse",
+      "center": [64, 36],
+      "radius": [6, 3.5]
+    }
+  ],
+  "status": "draft"
+}

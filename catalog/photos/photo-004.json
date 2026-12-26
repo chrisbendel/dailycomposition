@@ -1,0 +1,37 @@
+{
+  "id": "photo-004",
+  "file": "photo-004",
+  "width": 1600,
+  "height": 1067,
+  "title": "Minimal hike on the dunes",
+  "creator": "Matt Le",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minimal_hike_on_the_dunes_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "A person walking across white sand under a pink and blue evening sky.",
+  "primaryElement": "negative-space",
+  "otherElements": [
+    "rule-of-thirds",
+    "layering",
+    "light"
+  ],
+  "explanation": "Most of the photo is empty sky. All that nothing makes the walker feel tiny and alone, and leaves you nowhere else to look.",
+  "fieldCue": "make your subject much smaller than feels right, and leave the rest empty.",
+  "overlay": [
+    {
+      "type": "area",
+      "points": [
+        [2, 3],
+        [98, 3],
+        [98, 72],
+        [2, 72]
+      ]
+    },
+    {
+      "type": "ellipse",
+      "center": [27, 81.5],
+      "radius": [4, 9]
+    }
+  ],
+  "status": "draft"
+}

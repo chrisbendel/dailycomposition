@@ -1,0 +1,34 @@
+.stage {
+  --max-height: var(--photo-max-height);
+  display: grid;
+  place-items: center;
+}
+
+/* As wide as possible, unless that would make the photo too tall. */
+.frame {
+  position: relative;
+  width: min(100%, var(--max-height) * var(--width) / var(--height));
+  aspect-ratio: var(--width) / var(--height);
+  background: var(--neutral-1);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.failed {
+  display: grid;
+  place-content: center;
+  gap: var(--space-3);
+  height: 100%;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .stage {
+    --max-height: var(--photo-max-height-wide);
+  }
+}

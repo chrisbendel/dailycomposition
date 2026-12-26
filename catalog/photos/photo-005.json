@@ -1,0 +1,38 @@
+{
+  "id": "photo-005",
+  "file": "photo-005",
+  "width": 1600,
+  "height": 999,
+  "title": "Pier reaching out to the lake",
+  "creator": "Luke Pamer",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pier_reaching_out_to_the_lake_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "A wooden pier on a calm lake, with trees on the far shore.",
+  "primaryElement": "leading-lines",
+  "otherElements": [
+    "symmetry",
+    "diagonals",
+    "layering",
+    "negative-space"
+  ],
+  "explanation": "The two edges of the pier start at your feet and close in on each other. They walk your eye out over the water toward the far shore.",
+  "fieldCue": "stand where a path or railing starts, get low, and let it run away from you.",
+  "overlay": [
+    {
+      "type": "line",
+      "points": [
+        [27, 99],
+        [43, 58]
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        [69, 99],
+        [55, 58]
+      ]
+    }
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "photo-003",
+  "file": "photo-003",
+  "width": 1600,
+  "height": 1067,
+  "title": "Lone man on a wet beach",
+  "creator": "Joshua Ness",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lone_man_on_a_wet_beach_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "A person walking on a wet beach, with a large rock in the sea behind.",
+  "primaryElement": "light",
+  "otherElements": [
+    "symmetry",
+    "negative-space",
+    "layering"
+  ],
+  "explanation": "The person is small, but they are the darkest thing in the brightest part of the photo. That jump from dark to light pulls your eye there first.",
+  "fieldCue": "face the light and wait for someone to walk through the brightest patch.",
+  "overlay": [
+    {
+      "type": "ellipse",
+      "center": [50, 52],
+      "radius": [17, 20]
+    }
+  ],
+  "status": "draft"
+}

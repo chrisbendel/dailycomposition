@@ -1,0 +1,66 @@
+/* Phone: photo on top, text below. */
+.round {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.heading {
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-tight);
+}
+
+.correct {
+  color: var(--correct);
+}
+
+.incorrect {
+  color: var(--incorrect);
+}
+
+.error {
+  color: var(--incorrect);
+}
+
+.keyboardHint {
+  display: none;
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+}
+
+/* Next stays reachable while the explanation scrolls. */
+.next {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  padding: var(--space-2) 0 max(var(--space-2), env(safe-area-inset-bottom));
+  background: var(--neutral-0);
+}
+
+/* Devices with a mouse usually have a keyboard too. */
+@media (hover: hover) {
+  .keyboardHint {
+    display: block;
+  }
+}
+
+/* Wide screen: text beside the photo. */
+@media (min-width: 900px) {
+  .round {
+    grid-template-columns: minmax(0, 1fr) var(--panel-width);
+    gap: var(--space-4);
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .panel {
+    align-content: center;
+    padding: 0;
+  }
+}

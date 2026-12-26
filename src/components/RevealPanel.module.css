@@ -1,0 +1,10 @@
+.cue {
+  padding-left: var(--space-3);
+  border-left: var(--line-thick) solid var(--accent);
+}
+
+.quiet {
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}

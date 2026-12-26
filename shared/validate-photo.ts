@@ -1,0 +1,76 @@
+import { ELEMENTS, isElement } from "./elements.ts";
+import type { CatalogPhoto } from "./types.ts";
+
+/** Licenses we accept: CC0 and public domain only. */
+export const ALLOWED_LICENSE_URLS = [
+  /^https:\/\/creativecommons\.org\/publicdomain\/zero\/1\.0\/$/,
+  /^https:\/\/creativecommons\.org\/publicdomain\/mark\/1\.0\/$/,
+];
+
+/** Returns a list of problems in plain words. An empty list means the photo is fine. */
+export function findPhotoProblems(photo: CatalogPhoto): string[] {
+  const problems: string[] = [];
+  const texts = [
+    "title", "creator", "license", "altText", "explanation", "fieldCue",
+  ] as const;
+
+  if (!/^[a-z0-9-]+$/.test(photo.id ?? "")) problems.push("id must be lowercase letters, digits and dashes");
+  if (!/^[a-z0-9-]+$/.test(photo.file ?? "")) problems.push("file must be lowercase letters, digits and dashes");
+  for (const field of texts) {
+    if (typeof photo[field] !== "string" || photo[field].trim() === "") problems.push(`${field} is empty`);
+  }
+  if (!/^https:\/\//.test(photo.sourceUrl ?? "")) problems.push("sourceUrl must start with https://");
+  if (!ALLOWED_LICENSE_URLS.some((allowed) => allowed.test(photo.licenseUrl ?? ""))) {
+    problems.push("licenseUrl must be the CC0 or Public Domain Mark page");
+  }
+  if (!(photo.width > 0 && photo.height > 0)) problems.push("width and height must be positive");
+  if (photo.status !== "draft" && photo.status !== "approved") problems.push("status must be draft or approved");
+
+  problems.push(...findElementProblems(photo));
+  problems.push(...findOverlayProblems(photo.overlay));
+  return problems;
+}
+
+function findElementProblems(photo: CatalogPhoto): string[] {
+  const problems: string[] = [];
+  const others = Array.isArray(photo.otherElements) ? photo.otherElements : [];
+
+  if (!isElement(photo.primaryElement)) problems.push("primaryElement is not a known element");
+  if (!Array.isArray(photo.otherElements)) problems.push("otherElements must be a list");
+  if (!others.every(isElement)) problems.push("otherElements has an unknown element");
+  if (others.includes(photo.primaryElement)) problems.push("otherElements repeats the primary element");
+  if (new Set(others).size !== others.length) problems.push("otherElements has duplicates");
+  // We need 3 wrong choices that are not in the photo.
+  if (ELEMENTS.length - 1 - others.length < 3) problems.push("too many otherElements to leave 3 distractors");
+  return problems;
+}
+
+function findOverlayProblems(overlay: unknown): string[] {
+  if (!Array.isArray(overlay) || overlay.length === 0) return ["overlay needs at least one shape"];
+  return overlay.flatMap((shape, index) => (isValidShape(shape) ? [] : [`overlay shape ${index + 1} is not valid`]));
+}
+
+function isValidShape(shape: any): boolean {
+  switch (shape?.type) {
+    case "thirds":
+      return true;
+    case "line":
+      return Array.isArray(shape.points) && shape.points.length >= 2 && shape.points.every(isPoint);
+    case "area":
+      return Array.isArray(shape.points) && shape.points.length >= 3 && shape.points.every(isPoint);
+    case "ellipse":
+      return isPoint(shape.center) && isPoint(shape.radius);
+    case "point":
+      return isPoint(shape.at);
+    default:
+      return false;
+  }
+}
+
+function isPoint(value: unknown): boolean {
+  return (
+    Array.isArray(value) &&
+    value.length === 2 &&
+    value.every((number) => typeof number === "number" && number >= 0 && number <= 100)
+  );
+}

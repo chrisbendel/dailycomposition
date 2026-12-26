@@ -1,0 +1,46 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.halo {
+  stroke: var(--overlay-shadow);
+  stroke-width: var(--overlay-halo);
+  animation: appear var(--time-slow) ease-out;
+}
+
+.lines {
+  stroke: var(--accent);
+  stroke-width: var(--overlay-line);
+  animation: appear var(--time-slow) ease-out;
+}
+
+/* The grid is a guide, not the subject, so it's thinner than other lines. */
+.lines .grid {
+  stroke-width: var(--line-thin);
+}
+
+.halo .grid {
+  stroke-width: var(--overlay-line);
+}
+
+.lines .dot {
+  fill: var(--accent);
+}
+
+.tap {
+  stroke: var(--neutral-5);
+  stroke-width: var(--line-thick);
+  filter: drop-shadow(0 0 var(--line-thick) var(--neutral-0));
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
