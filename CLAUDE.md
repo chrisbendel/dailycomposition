@@ -62,7 +62,6 @@ Mix eras and sources, so a week doesn't look like one collection. Counted Dec 20
 - Cleveland Museum of Art: 1,012 CC0 photographs.
 - The Met: 39,625 objects in the photographs department, only some public domain.
 - Wikimedia Commons and Openverse for recent CC0 photos.
-- Chris's own photos.
 
 ## Rate limits when finding photos
 Openverse allows 10 anonymous searches a day. Wikimedia limits shared cloud
