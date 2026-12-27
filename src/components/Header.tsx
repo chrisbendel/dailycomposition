@@ -10,10 +10,11 @@ export function Header() {
 
   return (
     <header className={styles.header}>
-      <div className={styles.left}>
-        <a className={styles.link} href="/" onClick={followLink} aria-current={path === "/" ? "page" : undefined}>
-          <img src="/icon.svg" className={styles.logo} alt="Daily Composition: today's photo" />
-        </a>
+      <a className={styles.link} href="/" onClick={followLink} aria-current={path === "/" ? "page" : undefined}>
+        <img src="/icon.svg" className={styles.logo} alt="Daily Composition: today's photo" />
+      </a>
+      {pastDate && <DayNav date={pastDate} />}
+      <nav className={styles.pages} aria-label="Pages">
         <a
           className={styles.link}
           href={LESSON_PATH}
@@ -22,16 +23,15 @@ export function Header() {
         >
           Lessons
         </a>
-      </div>
-      {pastDate && <DayNav date={pastDate} />}
-      <a
-        className={`${styles.link} ${styles.past}`}
-        href="/past"
-        onClick={followLink}
-        aria-current={path === "/past" ? "page" : undefined}
-      >
-        Past days
-      </a>
+        <a
+          className={styles.link}
+          href="/past"
+          onClick={followLink}
+          aria-current={path === "/past" ? "page" : undefined}
+        >
+          Past days
+        </a>
+      </nav>
     </header>
   );
 }

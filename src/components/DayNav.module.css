@@ -1,5 +1,6 @@
 .nav {
   display: flex;
+  min-width: 0; /* lets the arrows shrink on a very narrow phone */
   align-items: center;
   height: 100%;
 }
@@ -13,7 +14,7 @@
 .arrow {
   display: grid;
   place-items: center;
-  flex: 0 1 var(--header-height); /* smaller on a very narrow phone */
+  width: var(--header-height);
   height: 100%;
   color: var(--neutral-4);
   font-size: var(--text-m);

@@ -39,8 +39,9 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - A round ends without a button. The header is enough to go somewhere else.
 - No loading bar, countdown or delay. The choices appear together with the photo, in gray, so
   the photo stays the center of attention.
-- The header is always there and always small: the logo (today's photo), "Lessons", "Past days",
-  and on a past day its date with arrows to the days next to it. No answer needed to skip a day.
+- The header is always there and always small: the logo (today's photo) on the left, "Lessons" and
+  "Past days" as plain links on the right, no menu. On a past day its date is in between, with
+  arrows to the days next to it. No answer needed to skip a day.
 - No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
   picked something else, small gray text says what.
 - Votes are one line of text, no bars.

@@ -1,4 +1,4 @@
-/* The outer columns are equally wide, so the middle one is really in the middle. */
+/* With enough space the outer columns are equally wide, so the date is really in the middle. */
 .header {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -18,15 +18,12 @@
   white-space: nowrap;
 }
 
-.left {
+.pages {
   display: flex;
-  gap: var(--space-2);
-  height: 100%;
-}
-
-.past {
   grid-column: 3;
   justify-self: end;
+  gap: var(--space-3);
+  height: 100%;
 }
 
 .link[aria-current] {
