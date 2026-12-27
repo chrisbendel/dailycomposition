@@ -39,6 +39,22 @@ Images are never in Git. On your computer they're in `catalog/images/`, and
 `npm run setup` gets any that are missing. If you lose the folder, it makes them again
 from the original links.
 
+### A new photo every night
+
+GitHub also looks for photos by itself, every night around 03:17 UTC
+(`.github/workflows/find-photos.yml`). Your computer isn't needed:
+
+1. It takes the next 40 or so photos from Wikimedia Commons and two museums, all CC0.
+2. Clef, a small AI model on Cloudflare, says which element does the most work, how sure it is,
+   and how strong the photo is. Only a clear winner in a strong photo goes on.
+3. Another model, Gemma, plays the photo like a visitor. It has to pick the same.
+4. A script checks for repeats and, for Unsplash photos, for proof of the license.
+5. A third model, Qwen, writes the text, and Clef checks that it fits the photo.
+
+The best one is added to `main`, which starts a normal deploy. From then on it can become the photo
+of the day. Some nights find nothing, and that's fine. The rules a photo has to pass are at the top of
+`scripts/judge.ts`. To take a photo off the site, set its `status` to `rejected` and merge that.
+
 ## Lessons
 
 "Lessons" in the header opens the first one, about light and dark. A lesson is a normal page,
@@ -51,9 +67,13 @@ spoils a coming day. `npm run catalog:check` makes sure that no photo is in both
 
 ### Where AI is used, and what it costs
 
-Only in steps 1, 2 and 4, inside Claude Code on your computer, and only when you ask. It
-counts toward the limits of your Claude plan. The site itself never calls AI and has no API
-key, so visitors can't cause AI costs.
+- **On Cloudflare**, for the nightly search. It stays within the free daily allowance. On the free
+  plan it stops when that's used up, and never costs money. The key is a repository secret called
+  `CLOUDFLARE_AI_TOKEN`, which can only use AI.
+- **In Claude Code**, for steps 1, 2 and 4 above, only when you ask. It counts toward the limits of
+  your Claude plan.
+
+The site itself never calls AI, so visitors can't cause AI costs.
 
 The first review, 3 agents and 18 photos, used about 170,000 tokens (57,000 per agent).
 
@@ -108,9 +128,12 @@ Merging to `main` puts the site live. GitHub runs `.github/workflows/deploy.yml`
 If a step fails, the ones after it don't run. A pull request only runs step 1, so it can't
 change the live site.
 
-The settings are in `cloudflare.config.ts`. Only two things are outside the repository:
+The settings are in `cloudflare.config.ts`. Only these are outside the repository:
 
-- The key GitHub uses to reach Cloudflare: a repository secret called `CLOUDFLARE_API_TOKEN`.
+- The keys GitHub uses to reach Cloudflare: repository secrets called `CLOUDFLARE_API_TOKEN` (to
+  deploy) and `CLOUDFLARE_AI_TOKEN` (to find photos).
+- The key that lets the nightly search add its photo to `main`: a repository secret called
+  `PUSH_KEY`. Everything else still needs a pull request.
 - "Always Use HTTPS", a setting of the domain in Cloudflare. It sends `http://` to `https://`.
 
 ## What each folder does
