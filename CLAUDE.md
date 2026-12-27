@@ -16,9 +16,11 @@ A small site that trains the owner to recognize photo composition. Read
 Cloudflare Workers Free plan only. Limits (check the docs again before relying on
 them): 100,000 Worker requests/day, 10 ms CPU, D1 5M rows read and 100k written/day.
 
-For now AI only runs in Claude Code, on Chris's Claude plan, when Chris asks. No API keys and
-no scheduled AI without asking first. Later the site can use Cloudflare Workers AI, but only
-within its free 10,000 neurons a day: on the free plan it fails after that instead of billing. After running agents, say how
+AI runs in two places. In Claude Code, on Chris's Claude plan, when Chris asks. And every night on
+Cloudflare Workers AI, to find one new photo (`scripts/find-photo.ts`), within its free 10,000
+neurons a day: on the free plan it fails after that instead of billing. No other scheduled AI and
+no other API keys without asking first. The nightly job only saves drafts, on the `new-photos` branch.
+After running agents, say how
 many ran, on which model, and how many tokens they used.
 
 ## Look and feel
@@ -61,6 +63,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   decide anything on `/review`. Rejected files stay, so they aren't suggested again. Put
   questions for Chris in `reviewNote`, without the answer.
 - Alt text, IDs and file names must not hint at the answer.
+- Every photo is a clear example of one element. If two could win, don't use it (maybe later, as a
+  harder level).
 - Pick photos you can reduce to 2-4 big masses of dark, mid and light in your head. If you
   can't, don't use it.
 - Elements that are also in the photo go in `otherElements`, so they're never distractors.

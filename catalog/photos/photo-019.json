@@ -1,0 +1,23 @@
+{
+  "id": "photo-019",
+  "file": "photo-019",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Auchterarder%2C_United_Kingdom_%28Unsplash%29.jpg/1920px-Auchterarder%2C_United_Kingdom_%28Unsplash%29.jpg",
+  "width": 1600,
+  "height": 1067,
+  "title": "Auchterarder, United Kingdom",
+  "creator": "Tomas Bankauskas",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auchterarder,_United_Kingdom_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170502222451/https://unsplash.com/photos/xyzc3eNA2Wg",
+  "altText": "A black and white photo shows a single dark tree on a grassy hill under a sky filled with large white clouds.",
+  "primaryElement": "negative-space",
+  "otherElements": [
+    "rule-of-thirds",
+    "layering",
+    "light"
+  ],
+  "explanation": "The sky takes up most of the frame and is made of soft clouds. The dark tree is very small by comparison and looks clear against the light background.",
+  "fieldCue": "shoot a person from a distance so they look small against a plain wall.",
+  "status": "draft"
+}

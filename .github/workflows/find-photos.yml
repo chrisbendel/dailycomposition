@@ -1,0 +1,64 @@
+# Every night: look for one new photo with Cloudflare's free AI, and save it as a draft on the
+# new-photos branch. It can't change main or the live site.
+name: Find photos
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch: # a button on the Actions page, to run it right now
+
+permissions:
+  contents: write # to push the new-photos branch
+
+concurrency:
+  group: find-photos
+
+env:
+  CF_SEND_TELEMETRY: "false"
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # all branches
+
+      - name: Continue on the new-photos branch, with the newest code from main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git show-ref --quiet refs/remotes/origin/new-photos; then
+            git switch new-photos
+            git merge --no-edit origin/main
+          else
+            git switch -c new-photos
+          fi
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # Keeps the images between nights, so we don't download them again.
+      - uses: actions/cache@v5
+        with:
+          path: catalog/images
+          key: images-${{ github.run_id }}
+          restore-keys: images-
+      - run: npm run catalog:images
+
+      - run: node scripts/find-photo.ts
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }} # can only use AI, nothing else
+
+      - run: npm run catalog:images # makes the two sizes of the new photo
+      - run: npm run catalog:check
+
+      - name: Save
+        run: |
+          git add catalog/photos catalog/progress.json
+          git commit -m "Look for a new photo"
+          git push origin new-photos
