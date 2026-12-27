@@ -27,6 +27,8 @@ export type CatalogPhoto = {
   fieldCue: string;
   /** A question only Chris can answer, like an unclear license. Must not give away the answer. */
   reviewNote?: string;
+  /** The day someone last looked at the flags of this photo, like "2027-01-05". Older ones don't count. */
+  checkedOn?: string;
   status: PhotoStatus;
 };
 

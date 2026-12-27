@@ -1,6 +1,6 @@
 ---
 name: review-photos
-description: Reviews draft photos for Daily Composition with agents that play them blind, then approves or holds them, so Chris can still play every photo unspoiled. Use when Chris asks to review, check or approve photos or drafts, or after new drafts were added.
+description: Reviews draft photos for Daily Composition with agents that play them blind, then approves or holds them, so Chris can still play every photo unspoiled. Use when Chris asks to review, check or approve photos or drafts, after new drafts were added, or when photos were flagged.
 ---
 
 # Review photos
@@ -59,6 +59,18 @@ npm run catalog:check
 ```
 
 Agents agreeing doesn't prove a label is right. Once a photo has votes, those count for more.
+
+## Flagged photos
+
+`npm run catalog:flagged` lists live photos that people flagged, or where most people picked something
+else. Play those blind like in step 2, with `npm run catalog:blind -- photo-006`. People's answers count
+for more than the agents', so when in doubt, reject.
+
+- **Reject:** `npm run catalog:decide -- rejected photo-006`.
+- **Keep:** set `"checkedOn"` in the photo's file to today, like `"2027-01-05"`. Older flags then
+  no longer count.
+
+Either way it needs a pull request, and changes the site when Chris merges it.
 
 ## 4. Report
 

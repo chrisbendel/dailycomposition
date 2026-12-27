@@ -89,7 +89,7 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, next }: Pr
                 <span className={styles.picked}>You picked {ELEMENT_LABELS[reveal.choice].toLowerCase()}</span>
               )}
             </h1>
-            <RevealPanel reveal={reveal} />
+            <RevealPanel reveal={reveal} photoId={onAnswer === sendAnswer ? question.photoId : undefined} />
             {next && (
               <div className={styles.actions}>
                 <Button onClick={next.onClick}>{next.label}</Button>

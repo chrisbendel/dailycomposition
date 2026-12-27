@@ -44,6 +44,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
   picked something else, small gray text says what.
 - Votes are one line of text, no bars.
+- "Not a good example?" is the last small line of the reveal. A flag never changes the site by
+  itself: flagged photos wait for a review (`npm run catalog:flagged`).
 - Credit is always visible after answering, never before: titles can give the answer away.
 - Pick photos that still work without color.
 

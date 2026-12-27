@@ -18,6 +18,7 @@
     "catalog:images": "node scripts/get-images.ts",
     "catalog:blind": "node scripts/blind.ts",
     "catalog:decide": "node scripts/decide.ts",
+    "catalog:flagged": "node scripts/flagged.ts",
     "catalog:local": "node scripts/sync-catalog.ts --local --preview-drafts"
   },
   "dependencies": {

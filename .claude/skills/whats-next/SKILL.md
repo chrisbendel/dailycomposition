@@ -17,11 +17,13 @@ git fetch -q; git status -sb; git log --oneline -5; git branch -vv
 gh pr list --json number,title,isDraft,reviewDecision,statusCheckRollup
 gh issue list --limit 100 --json number,title,labels,body,updatedAt
 npm run catalog:check
+npm run catalog:flagged
 npm run typecheck
 npm test
 ```
 
-`catalog:check` prints how many photos are approved. One is used per day, so that number is
+`catalog:flagged` lists live photos that people think are unclear. If there are any, offer to review
+them (the `review-photos` skill). `catalog:check` prints how many photos are approved. One is used per day, so that number is
 also how many days the site could run without repeating a photo.
 
 ## 2. Sort

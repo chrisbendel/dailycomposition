@@ -1,0 +1,9 @@
+/* Looks like the text around it. The space above and below makes it easier to hit. */
+.link {
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  cursor: pointer;
+}

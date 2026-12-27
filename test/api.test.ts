@@ -193,3 +193,26 @@ describe("GET /photos", () => {
     expect((await api("/photos/nope-800.webp")).status).toBe(404);
   });
 });
+
+describe("POST /api/flags", () => {
+  const count = async () => env.DB.prepare("SELECT COUNT(*) AS n FROM flags").first<number>("n");
+
+  it("saves one flag per person, only after they answered", async () => {
+    const stranger = await api("/api/flags", { body: { photoId: "a" } });
+    expect(stranger.status).toBe(400);
+    expect(await count()).toBe(0);
+
+    const cookie = cookieFrom(await api("/api/responses", { body: answer }));
+    expect((await api("/api/flags", { body: { photoId: "a" }, cookie })).status).toBe(204);
+    expect((await api("/api/flags", { body: { photoId: "a" }, cookie })).status).toBe(204);
+    expect(await count()).toBe(1);
+  });
+
+  it("refuses photos that weren't answered, and nonsense", async () => {
+    const cookie = cookieFrom(await api("/api/responses", { body: answer }));
+    for (const body of [{ photoId: "b" }, { photoId: 5 }, {}, null]) {
+      expect((await api("/api/flags", { body, cookie })).status).toBe(400);
+    }
+    expect(await count()).toBe(0);
+  });
+});
