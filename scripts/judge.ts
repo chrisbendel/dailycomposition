@@ -12,6 +12,13 @@ const JUDGE = "clef-2"; // answers multiple-choice questions, with how sure it i
 const PLAYER = "@cf/google/gemma-4-26b-a4b-it"; // a different model, so they don't share every mistake
 const WRITER = "@cf/qwen/qwen3.8-27b";
 
+// Cloudflare's free plan stops at 10,000 neurons a day and never bills. We stop ourselves at half
+// of that, so it would stay free even if the account ever moves to a paid plan.
+const MAX_NEURONS = 5000;
+const JUDGE_NEURONS_PER_TOKEN = 21818 / 1_000_000; // the judge only reports tokens, the others report neurons
+let used = 0;
+export const neuronsUsed = () => Math.round(used);
+
 // The rules a photo has to pass. Stricter means fewer photos, but clearer ones.
 const MIN_SURE = 0.65; // how much the main element has to win from all others, from 0 to 1
 const MIN_STRENGTH = 2; // 0 weak, 1 ordinary, 2 good, 3 excellent
@@ -168,12 +175,23 @@ function askWriter(model: string, text: string, image: string): string {
 }
 
 function run(model: string, body: object): any {
+  if (used >= MAX_NEURONS) throw new Error(`stopped: we used our ${MAX_NEURONS} neurons for tonight`);
   try {
     const reply = JSON.parse(runCf(["ai", "run", model, "--body", JSON.stringify(body)], "remote"));
-    return reply.result ?? reply;
+    const result = reply.result ?? reply;
+    used += countNeurons(result.usage);
+    return result;
   } catch (error) {
     // The full error repeats the question, and that can give away the answer in the public logs.
     const { stdout, stderr } = error as { stdout?: string; stderr?: string };
-    throw new Error(`${model} didn't answer: ${(stdout || stderr || "no reason given").slice(0, 300)}`);
+    const reason = stdout || stderr || "no reason given";
+    throw new Error(`${model} didn't answer: ${reason.slice(0, 300)}`);
   }
+}
+
+/** If a reply doesn't say what it cost, we can't guard the budget, so that's an error. */
+export function countNeurons(usage?: { neurons?: number; input_tokens?: number }): number {
+  const neurons = usage?.neurons ?? (usage?.input_tokens ?? NaN) * JUDGE_NEURONS_PER_TOKEN;
+  if (!Number.isFinite(neurons)) throw new Error("the model didn't say how much it used");
+  return neurons;
 }
