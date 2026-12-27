@@ -1,6 +1,7 @@
 /**
  * Loads the photos into Cloudflare: catalog/photos/*.json into the database (D1), and
- * their images into the file storage (R2).
+ * their images into the file storage (R2). Photos in lessons (catalog/lesson-photos/) only
+ * need their images there: the lesson itself has the rest.
  *
  *   node scripts/sync-catalog.ts --check                   only look for mistakes
  *   node scripts/sync-catalog.ts --local                   approved photos -> the pretend Cloudflare on your computer
@@ -9,10 +10,19 @@
  */
 import { existsSync } from "node:fs";
 import path from "node:path";
-import type { CatalogPhoto } from "../shared/types.ts";
-import { findPhotoProblems } from "../shared/validate-photo.ts";
+import type { CatalogPhoto, LessonPhoto } from "../shared/types.ts";
+import { findLessonPhotoProblems, findPhotoProblems } from "../shared/validate-photo.ts";
 import { listImages, uploadImages } from "./bucket.ts";
-import { findAllProblems, findLookalikes, findRepeatedSources, imagePath, readCatalog, SIZES } from "./catalog.ts";
+import {
+  findAllProblems,
+  findLookalikes,
+  findMissingImages,
+  findRepeatedSources,
+  imagePath,
+  readCatalog,
+  readLessonPhotos,
+  SIZES,
+} from "./catalog.ts";
 import { runSql, type Target } from "./cloudflare.ts";
 
 const root = path.join(import.meta.dirname, "..");
@@ -27,18 +37,24 @@ if ([checkOnly, remote, args.includes("--local")].filter(Boolean).length !== 1) 
 if (previewDrafts && remote) fail(["Drafts can never go to the live site."]);
 
 const photos = readCatalog(root);
+const lessonPhotos = readLessonPhotos(root);
 // The live site already has most images, so a deploy only needs the new ones on this computer.
 const findProblems = (photo: CatalogPhoto) => (remote ? findPhotoProblems(photo) : findAllProblems(root, photo));
 fail(photos.flatMap((photo) => findProblems(photo).map((problem) => `${photo.id}: ${problem}`)));
-fail(findRepeatedSources(photos));
+const findLessonProblems = (photo: LessonPhoto) => [
+  ...findLessonPhotoProblems(photo),
+  ...(remote ? [] : findMissingImages(root, photo)),
+];
+fail(lessonPhotos.flatMap((photo) => findLessonProblems(photo).map((problem) => `${photo.id}: ${problem}`)));
+fail(findRepeatedSources([...photos, ...lessonPhotos]));
 
 const approved = photos.filter((photo) => photo.status === "approved");
 const drafts = photos.filter((photo) => photo.status === "draft");
 const rejected = photos.length - approved.length - drafts.length;
-console.log(`Catalog is fine: ${approved.length} approved, ${drafts.length} draft, ${rejected} rejected.`);
+console.log(`Catalog is fine: ${approved.length} approved, ${drafts.length} draft, ${rejected} rejected, ${lessonPhotos.length} in lessons.`);
 
 if (checkOnly) {
-  const { same, lookCloser } = await findLookalikes(root, photos);
+  const { same, lookCloser } = await findLookalikes(root, photos, lessonPhotos);
   if (lookCloser.length > 0) console.log(`Look a bit alike, so compare them by eye:\n${lookCloser.map((pair) => `  ${pair}`).join("\n")}`);
   fail(same);
 } else {
@@ -46,7 +62,7 @@ if (checkOnly) {
   const target: Target = remote ? "remote" : "local";
   // Images first, so no photo is ever listed without its image. The review page shows
   // rejected photos too, so locally every image goes in.
-  const withImages = previewDrafts ? photos : approved;
+  const withImages = [...(previewDrafts ? photos : approved), ...lessonPhotos];
   const images = withImages.flatMap((photo) => SIZES.map((size) => path.join(root, imagePath(photo, size))));
   const uploaded = uploadImages(images.filter((image) => existsSync(image)), target);
   console.log(`Uploaded ${uploaded} new images.`);
@@ -54,9 +70,14 @@ if (checkOnly) {
   const inBucket = listImages(target);
   fail(images.map((image) => path.basename(image)).filter((name) => !inBucket.has(name)).map((name) => `${name} is not in the bucket`));
 
-  // Hide everything first, then switch on what's in the list. Rows are never
-  // deleted, because people's saved answers point to them.
-  runSql(["UPDATE photos SET status = 'draft'", ...toLoad.map(buildInsert), ...(previewDrafts ? buildSamplePastDays(toLoad) : [])], target);
+  // A few at a time, because one command can only be so long.
+  for (let start = 0; start < toLoad.length; start += 25) {
+    runSql(toLoad.slice(start, start + 25).map(buildInsert), target);
+  }
+  // Then hide what's no longer in the list. Rows are never deleted, because people's
+  // saved answers point to them.
+  runSql([`UPDATE photos SET status = 'draft' WHERE id NOT IN (${toLoad.map((photo) => sqlValue(photo.id)).join(", ")})`], target);
+  if (previewDrafts) runSql(buildSamplePastDays(toLoad), target);
   console.log(`Loaded ${toLoad.length} photos${previewDrafts ? ", drafts included (local preview)" : ""}.`);
 }
 

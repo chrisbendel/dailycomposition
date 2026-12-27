@@ -51,9 +51,19 @@ GitHub also looks for photos by itself, every night around 03:17 UTC
 4. A script checks for repeats and, for Unsplash photos, for proof of the license.
 5. A third model, Qwen, writes the text, and Clef checks that it fits the photo.
 
-The best one is saved as a **draft** on the `new-photos` branch. Drafts never go live. Some nights
-find nothing, and that's fine. After merging that branch, delete it: the next night starts a new one.
-The rules a photo has to pass are at the top of `scripts/judge.ts`.
+The best one is added to `main`, which starts a normal deploy. From then on it can become the photo
+of the day. Some nights find nothing, and that's fine. The rules a photo has to pass are at the top of
+`scripts/judge.ts`. To take a photo off the site, set its `status` to `rejected` and merge that.
+
+## Lessons
+
+"Lessons" in the header opens the first one, about light and dark. A lesson is a normal page,
+`src/lessons/LightAndDark.tsx`, with exercises in between the text. Nothing you do there is
+saved. The slider and the three-tone versions are made in the browser from the photo itself
+(`src/lessons/tones.ts`), without AI.
+
+Its photos are in `catalog/lesson-photos/`, apart from the photos of the day, so a lesson never
+spoils a coming day. `npm run catalog:check` makes sure that no photo is in both.
 
 ### Where AI is used, and what it costs
 
@@ -122,17 +132,20 @@ The settings are in `cloudflare.config.ts`. Only these are outside the repositor
 
 - The keys GitHub uses to reach Cloudflare: repository secrets called `CLOUDFLARE_API_TOKEN` (to
   deploy) and `CLOUDFLARE_AI_TOKEN` (to find photos).
+- The key that lets the nightly search add its photo to `main`: a repository secret called
+  `PUSH_KEY`. Everything else still needs a pull request.
 - "Always Use HTTPS", a setting of the domain in Cloudflare. It sends `http://` to `https://`.
 
 ## What each folder does
 
 | Folder | What's inside |
 |---|---|
-| `src/` | The website (React): `pages/`, `components/`, and all design tokens in `styles/tokens.css` |
+| `src/` | The website (React): `pages/`, `lessons/`, `components/`, and all design tokens in `styles/tokens.css` |
 | `worker/` | The API (Hono), which runs on Cloudflare |
 | `shared/` | Things both sides use: the list of elements, the shapes of the data |
 | `migrations/` | The database tables, as plain SQL |
-| `catalog/photos/` | One JSON file per photo: labels, explanation, credit |
+| `catalog/photos/` | One JSON file per photo of the day: labels, explanation, credit |
+| `catalog/lesson-photos/` | One JSON file per photo in a lesson: only the credit and the image. The lesson has the text. |
 | `catalog/images/` | The images. Not in Git, see above. |
 | `scripts/` | Small tools you run by hand |
 | `test/` | Tests |

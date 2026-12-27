@@ -1,5 +1,5 @@
-# Every night: look for one new photo with Cloudflare's free AI, and save it as a draft on the
-# new-photos branch. It can't change main or the live site.
+# Every night: look for one new photo with Cloudflare's free AI, and add the best one to main.
+# That starts deploy.yml, which runs the tests and puts it live.
 name: Find photos
 
 on:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch: # a button on the Actions page, to run it right now
 
 permissions:
-  contents: write # to push the new-photos branch
+  contents: read
 
 concurrency:
   group: find-photos
@@ -23,18 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0 # all branches
-
-      - name: Continue on the new-photos branch, with the newest code from main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git show-ref --quiet refs/remotes/origin/new-photos; then
-            git switch new-photos
-            git merge --no-edit origin/main
-          else
-            git switch -c new-photos
-          fi
+          ref: main
 
       - uses: actions/setup-node@v6
         with:
@@ -57,8 +46,24 @@ jobs:
       - run: npm run catalog:images # makes the two sizes of the new photo
       - run: npm run catalog:check
 
-      - name: Save
+      # The key may push to main without a pull request. So it only exists from here on, in a
+      # fresh copy of main, when no other code runs anymore.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: fresh
+          ssh-key: ${{ secrets.PUSH_KEY }}
+      - name: Add it to main
         run: |
-          git add catalog/photos catalog/progress.json
-          git commit -m "Look for a new photo"
-          git push origin new-photos
+          cp --update=none catalog/photos/*.json fresh/catalog/photos/
+          cp catalog/progress.json fresh/catalog/
+          cd fresh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog
+          if git diff --cached --quiet -- catalog/photos; then
+            git commit -m "Look for a new photo, none was good enough [skip ci]"
+          else
+            git commit -m "Add a new photo"
+          fi
+          git push origin main

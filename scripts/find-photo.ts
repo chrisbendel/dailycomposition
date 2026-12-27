@@ -1,5 +1,5 @@
 /**
- * Looks for one new photo and saves it as a draft. GitHub runs this every night, see
+ * Looks for one new photo and adds it to the catalog. GitHub runs this every night, see
  * .github/workflows/find-photos.yml. Most nights most photos aren't good enough, and
  * that's fine: no photo is better than an unclear one.
  *
@@ -12,7 +12,7 @@ import path from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import type { CatalogPhoto } from "../shared/types.ts";
 import { fingerprint, likeness, LOOK_CLOSER, SAME_PHOTO } from "./alike.ts";
-import { formatPhoto, imagePath, readCatalog, SIZES } from "./catalog.ts";
+import { formatPhoto, imagePath, readCatalog, readLessonPhotos, SIZES } from "./catalog.ts";
 import { decide, isSamePhoto, look, playsTheSame, toDataUrl, write, type Judgment } from "./judge.ts";
 import { cutMargin, type Cut } from "./margin.ts";
 import { download, SOURCES, type Candidate } from "./sources.ts";
@@ -23,7 +23,8 @@ const root = path.join(import.meta.dirname, "..");
 const progressFile = path.join(root, "catalog/progress.json"); // the next page of every source
 const progress = JSON.parse(readFileSync(progressFile, "utf8")) as Record<string, number>;
 const catalog = readCatalog(root);
-const known = new Set(catalog.map((photo) => photo.sourceUrl));
+const allPhotos = [...catalog, ...readLessonPhotos(root)];
+const known = new Set(allPhotos.map((photo) => photo.sourceUrl));
 
 type Seen = { candidate: Candidate; cut: Cut; image: string; judgment: Judgment };
 const clear: Seen[] = [];
@@ -78,7 +79,7 @@ async function examine(candidate: Candidate): Promise<Seen | null> {
   return judgment.problems.length === 0 ? { candidate, cut, image, judgment } : null;
 }
 
-/** The last checks. Saves the photo as a draft if it passes them all. */
+/** The last checks. Saves the photo if it passes them all. */
 async function save({ candidate, cut, image, judgment }: Seen): Promise<boolean> {
   const id = nextId();
   const skip = (reason: string) => {
@@ -111,7 +112,7 @@ async function save({ candidate, cut, image, judgment }: Seen): Promise<boolean>
     otherElements: judgment.otherElements,
     explanation: texts.explanation,
     fieldCue: texts.fieldCue,
-    status: "draft",
+    status: "approved",
   };
   writeFileSync(path.join(root, "catalog/photos", `${id}.json`), formatPhoto(photo));
   console.log(`${candidate.sourceUrl}: saved as ${id}`);
@@ -121,7 +122,7 @@ async function save({ candidate, cut, image, judgment }: Seen): Promise<boolean>
 /** True if this is a photo we already have, also when it's cropped or edited. */
 async function isRepeat(preview: Buffer): Promise<boolean> {
   const print = await fingerprint(preview);
-  for (const photo of catalog) {
+  for (const photo of allPhotos) {
     const file = path.join(root, imagePath(photo, 800));
     const score = likeness(print, await fingerprint(file));
     if (score >= SAME_PHOTO) return true;
