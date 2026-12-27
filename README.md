@@ -67,8 +67,9 @@ spoils a coming day. `npm run catalog:check` makes sure that no photo is in both
 
 ### Where AI is used, and what it costs
 
-- **On Cloudflare**, for the nightly search. It stays within the free daily allowance. On the free
-  plan it stops when that's used up, and never costs money. The key is a repository secret called
+- **On Cloudflare**, for the nightly search. It can't cost money: the free plan has no billing for AI, it
+  just stops at 10,000 neurons (Cloudflare's unit for AI work) a day. Our own limit in
+  `scripts/judge.ts` stops at half of that, in case the plan ever changes. The key is a repository secret called
   `CLOUDFLARE_AI_TOKEN`, which can only use AI.
 - **In Claude Code**, for steps 1, 2 and 4 above, only when you ask. It counts toward the limits of
   your Claude plan.
