@@ -2,8 +2,9 @@
  * Gets the images that aren't on this computer yet. They aren't in Git: each photo
  * file says where its image comes from (`imageUrl`), so this can always make them again.
  *
- *   npm run catalog:images              every photo, for working on your computer
- *   node scripts/get-images.ts --live   only photos the live site needs and has no images of yet
+ *   npm run catalog:images                 every photo, for working on your computer
+ *   node scripts/get-images.ts --live      only photos the live site needs and has no images of yet
+ *   node scripts/get-images.ts --preview   the same, for pull request previews
  *
  * If a photo is live, it copies our own images from the site. Otherwise it downloads the
  * original once, cuts off the paper margin of a scan if there is a `crop`, and makes the
@@ -15,6 +16,7 @@ import { setTimeout as wait } from "node:timers/promises";
 import sharp from "sharp";
 import type { LessonPhoto } from "../shared/types.ts";
 import { listImages } from "./bucket.ts";
+import type { Target } from "./cloudflare.ts";
 import { formatPhoto, imagePath, readCatalog, readLessonPhotos, SIZES } from "./catalog.ts";
 import { download } from "./sources.ts";
 
@@ -29,8 +31,10 @@ mkdirSync(path.join(root, "catalog/images"), { recursive: true });
 const photos = readCatalog(root);
 const lessonPhotos = readLessonPhotos(root);
 const missing = process.argv.includes("--live")
-  ? findMissingLive()
-  : [...photos, ...lessonPhotos].filter((photo) => !hasImages(photo));
+  ? findMissingOnline("remote")
+  : process.argv.includes("--preview")
+    ? findMissingOnline("preview")
+    : [...photos, ...lessonPhotos].filter((photo) => !hasImages(photo));
 
 for (const photo of missing) {
   if (await copyFromLiveSite(photo)) continue;
@@ -66,11 +70,11 @@ function hasImages(photo: LessonPhoto): boolean {
   return SIZES.every((size) => existsSync(path.join(root, imagePath(photo, size))));
 }
 
-function findMissingLive(): LessonPhoto[] {
-  const live = listImages("remote");
-  const isLive = (photo: LessonPhoto) => SIZES.every((size) => live.has(path.basename(imagePath(photo, size))));
+function findMissingOnline(target: Target): LessonPhoto[] {
+  const online = listImages(target);
+  const isOnline = (photo: LessonPhoto) => SIZES.every((size) => online.has(path.basename(imagePath(photo, size))));
   const needed = [...photos.filter((photo) => photo.status === "approved"), ...lessonPhotos];
-  return needed.filter((photo) => !isLive(photo) && !hasImages(photo));
+  return needed.filter((photo) => !isOnline(photo) && !hasImages(photo));
 }
 
 /** An image never changes once it's live, so ours is just as good, and the museums get fewer downloads. */
