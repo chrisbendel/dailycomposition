@@ -130,8 +130,8 @@ If a step fails, the ones after it don't run.
 
 ### Previews
 
-A pull request only runs step 1, and then puts a copy of the site online to try it. The
-"View deployment" button on the pull request opens it, and every push updates it.
+A pull request only runs step 1, and then puts a copy of the site online to try it. A
+comment on the pull request has the link, and every push updates the preview.
 
 - All previews share their own database (`dailycomposition-preview`) and bucket
   (`dailycomposition-photos-preview`), apart from the live ones. A few pretend past days are
