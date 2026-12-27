@@ -4,6 +4,7 @@ import { createMiddleware } from "hono/factory";
 import type { DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 import { findSavedPhoto, getDailyPhoto, utcDate } from "./daily.ts";
 import { getPastDays } from "./days.ts";
+import { saveFlag } from "./flags.ts";
 import { getReleasedPhoto, getChoices, toQuestion } from "./photos.ts";
 import { ensurePlayer, readPlayerId } from "./player.ts";
 import { buildReveal, findChoiceOnDate, findFirstChoice, parseAnswer, saveAnswer } from "./responses.ts";
@@ -72,6 +73,13 @@ app.post("/api/responses", limitAnswers, limitBody, async (c) => {
   await saveAnswer(c.env.DB, photo, playerId, answer, now);
 
   return c.json<Reveal>(await buildReveal(c.env.DB, photo, answer.choice));
+});
+
+app.post("/api/flags", limitAnswers, limitBody, async (c) => {
+  const { photoId } = ((await c.req.json().catch(() => null)) ?? {}) as { photoId?: unknown };
+  const playerId = readPlayerId(c);
+  const saved = playerId && typeof photoId === "string" && (await saveFlag(c.env.DB, photoId, playerId, new Date()));
+  return saved ? c.body(null, 204) : c.json({ error: "Answer the photo first" }, 400);
 });
 
 // The images, straight from R2. The database only knows their file names.

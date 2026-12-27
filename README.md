@@ -77,6 +77,15 @@ The site itself never calls AI, so visitors can't cause AI costs.
 
 The first review, 3 agents and 18 photos, used about 170,000 tokens (57,000 per agent).
 
+## When a photo isn't clear
+
+After answering, anyone can tap "Not a good example?". It's saved in the `flags` table, once per
+person, and nothing else happens by itself. So nobody can take a photo off the site with fake flags.
+
+`npm run catalog:flagged` lists the photos to look at again: 3 or more flags, or at least 10 people
+answered and most of them picked something else. Ask Claude to review the flagged photos. It has
+them played blind again, and then either rejects a photo or keeps it.
+
 ## Review photos
 
 Agents do this, so you can play every photo without knowing the answer: ask Claude to
@@ -109,6 +118,7 @@ doesn't make an exception for localhost, so there it would forget you.
 | `npm run catalog:images` | Downloads the images that are missing on your computer |
 | `npm run catalog:blind` | Prepares the blind test for the drafts |
 | `npm run catalog:decide` | Approves or rejects photos without opening the review page |
+| `npm run catalog:flagged` | Lists live photos that need another look, without the answers |
 | `npm run catalog:local` | Loads the photos into the local database, **drafts included** |
 
 `setup` and `catalog:local` include drafts so you can try them. The live site

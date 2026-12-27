@@ -25,7 +25,7 @@ export async function useOnDay(id: string, daysAgo: number): Promise<string> {
 }
 
 export async function clearDatabase() {
-  for (const table of ["responses", "daily_photos", "players", "photos"]) {
+  for (const table of ["flags", "responses", "daily_photos", "players", "photos"]) {
     await env.DB.exec(`DELETE FROM ${table}`);
   }
 }
