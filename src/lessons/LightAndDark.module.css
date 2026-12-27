@@ -1,0 +1,33 @@
+.lesson {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-5);
+}
+
+.lesson h1 {
+  font-size: var(--text-xl);
+  line-height: var(--line-tight);
+}
+
+.lesson h2 {
+  margin-top: var(--space-4);
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-tight);
+}
+
+/* One photo at a time, like the photo of the day. */
+.practice {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sources {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-3);
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+}

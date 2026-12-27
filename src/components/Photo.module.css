@@ -5,6 +5,7 @@
 
 /* As wide as possible, unless that would make the photo too tall. */
 .frame {
+  position: relative; /* for what lies on top */
   width: min(100%, var(--photo-max-height) * var(--width) / var(--height));
   aspect-ratio: var(--width) / var(--height);
   background: var(--neutral-1);

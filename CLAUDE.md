@@ -26,14 +26,16 @@ The photo is everything. Quiet page, as few controls and words as possible.
 Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
 shapes of light and dark before you see the subject. Never copy its art or text.
 - Photos are always shown in black and white (`--photo-filter`). No color toggle.
-- Photo on top, choices as plain words below. No tapping on the photo.
-- The reveal is the lesson: one idea, two sentences, one thing to try. The photo stays
-  untouched. Drawn shapes on top were tried and removed (#11).
+- Photo on top, choices as plain words below. No tapping on the photo of the day.
+- The reveal is a small lesson: one idea, two sentences, one thing to try. The photo of the day
+  stays untouched. Drawn shapes on top were tried and removed (#11).
+- In a lesson, a photo can be changed or drawn on, but people try it themselves before they see
+  our reading. Our reading is one of several, never the right answer.
 - A round ends without a button. The header is enough to go somewhere else.
 - No loading bar, countdown or delay. The choices appear together with the photo, in gray, so
   the photo stays the center of attention.
-- The header is always there and always small: the logo (today's photo), "Past days", and on a
-  past day its date with arrows to the days next to it. No answer needed to skip a day.
+- The header is always there and always small: the logo (today's photo), "Lessons", "Past days",
+  and on a past day its date with arrows to the days next to it. No answer needed to skip a day.
 - No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
   picked something else, small gray text says what.
 - Votes are one line of text, no bars.
@@ -68,6 +70,12 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   where every photo keeps its own shape. No photo can be seen through the API before its day.
 - The daily photo changes at midnight UTC (a cron trigger) and is saved per date in
   `daily_photos`.
+- Lessons (`src/lessons/`) teach, the daily photo tests. The order is: compare, read why, try it,
+  practice mixed with other elements, go outside (#23 has the research). Each lesson is a normal
+  page. No lesson editor or general system until a second lesson needs it.
+- Lesson photos are in `catalog/lesson-photos/` and never in the daily queue. They follow the
+  same license rules.
+- Open and read every source before a lesson cites it. Say what is evidence and what is opinion.
 - Public totals count first answers only. Progress will count every answer.
 - Styles use tokens from `src/styles/tokens.css`, never one-off values.
 - `/design` and `/review` exist only in development.

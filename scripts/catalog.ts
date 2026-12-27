@@ -1,19 +1,29 @@
-/** Reads and changes the photo files: catalog/photos/*.json and their images. */
+/** Reads and changes the photo files: catalog/photos/*.json, catalog/lesson-photos/*.json and their images. */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import type { CatalogPhoto, ReviewChange } from "../shared/types.ts";
+import type { CatalogPhoto, LessonPhoto, PhotoStatus, ReviewChange } from "../shared/types.ts";
 import { findPhotoProblems } from "../shared/validate-photo.ts";
 import { fingerprint, likeness, LOOK_CLOSER, SAME_PHOTO } from "./alike.ts";
 
 /** The longest side of the two versions we make of every image, in pixels. */
 export const SIZES = [800, 1600];
 
+/** The photos of the day. */
 export function readCatalog(root: string): CatalogPhoto[] {
-  return readdirSync(path.join(root, "catalog/photos"))
+  return readPhotos<CatalogPhoto>(path.join(root, "catalog/photos"));
+}
+
+/** The photos in lessons. Kept apart, so a lesson never shows a coming photo of the day. */
+export function readLessonPhotos(root: string): LessonPhoto[] {
+  return readPhotos<LessonPhoto>(path.join(root, "catalog/lesson-photos"));
+}
+
+function readPhotos<Photo extends LessonPhoto>(folder: string): Photo[] {
+  return readdirSync(folder)
     .filter((name) => name.endsWith(".json"))
     .sort()
     .map((name) => {
-      const photo = JSON.parse(readFileSync(path.join(root, "catalog/photos", name), "utf8")) as CatalogPhoto;
+      const photo = JSON.parse(readFileSync(path.join(folder, name), "utf8")) as Photo;
       if (`${photo.id}.json` !== name) throw new Error(`${name}: the id inside must match the file name`);
       return photo;
     });
@@ -21,12 +31,17 @@ export function readCatalog(root: string): CatalogPhoto[] {
 
 /** Everything wrong with a photo, including missing images. */
 export function findAllProblems(root: string, photo: CatalogPhoto): string[] {
-  const missing = SIZES.map((size) => imagePath(photo, size)).filter((image) => !existsSync(path.join(root, image)));
-  return [...findPhotoProblems(photo), ...missing.map((image) => `missing image ${image}, run "npm run catalog:images"`)];
+  return [...findPhotoProblems(photo), ...findMissingImages(root, photo)];
+}
+
+export function findMissingImages(root: string, photo: { file: string }): string[] {
+  return SIZES.map((size) => imagePath(photo, size))
+    .filter((image) => !existsSync(path.join(root, image)))
+    .map((image) => `missing image ${image}, run "npm run catalog:images"`);
 }
 
 /** Photos that link to the same source page. Rejected ones count too, so they don't come back. */
-export function findRepeatedSources(photos: CatalogPhoto[]): string[] {
+export function findRepeatedSources(photos: LessonPhoto[]): string[] {
   const problems: string[] = [];
   const seen = new Map<string, string>();
   for (const photo of photos) {
@@ -42,7 +57,8 @@ export function findRepeatedSources(photos: CatalogPhoto[]): string[] {
  * Compares every draft with every other photo by its pixels. Only drafts, because
  * the others were compared when they were drafts themselves.
  */
-export async function findLookalikes(root: string, photos: CatalogPhoto[]) {
+export async function findLookalikes(root: string, catalog: CatalogPhoto[], lessonPhotos: LessonPhoto[]) {
+  const photos: (LessonPhoto & { status?: PhotoStatus })[] = [...catalog, ...lessonPhotos];
   const prints = await Promise.all(photos.map((photo) => fingerprint(path.join(root, imagePath(photo, 800)))));
   const same: string[] = [];
   const lookCloser: string[] = [];
@@ -89,6 +105,6 @@ export function imagePath(photo: { file: string }, size: number): string {
   return `catalog/images/${photo.file}-${size}.webp`;
 }
 
-export function formatPhoto(photo: CatalogPhoto): string {
+export function formatPhoto(photo: LessonPhoto): string {
   return `${JSON.stringify(photo, null, 2)}\n`;
 }

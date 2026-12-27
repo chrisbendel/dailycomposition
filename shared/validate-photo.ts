@@ -1,5 +1,5 @@
 import { ELEMENTS, isElement } from "./elements.ts";
-import type { CatalogPhoto } from "./types.ts";
+import type { CatalogPhoto, LessonPhoto } from "./types.ts";
 
 /** Asks for credit and a note of what was changed. Not BY-SA, BY-ND or BY-NC. */
 export const CC_BY = /^https:\/\/creativecommons\.org\/licenses\/by\/(2\.0|2\.5|3\.0|4\.0)\/$/;
@@ -17,15 +17,25 @@ export const ALLOWED_LICENSE_URLS = [
 
 /** Returns a list of problems in plain words. An empty list means the photo is fine. */
 export function findPhotoProblems(photo: CatalogPhoto): string[] {
+  const problems = findLessonPhotoProblems(photo);
+
+  for (const field of ["explanation", "fieldCue"] as const) {
+    if (isBlank(photo[field])) problems.push(`${field} is empty`);
+  }
+  if (!["draft", "approved", "rejected"].includes(photo.status)) problems.push("status must be draft, approved or rejected");
+
+  problems.push(...findElementProblems(photo));
+  return problems;
+}
+
+/** The part that every photo needs, also one in a lesson: where it's from, and that we may use it. */
+export function findLessonPhotoProblems(photo: LessonPhoto): string[] {
   const problems: string[] = [];
-  const texts = [
-    "title", "creator", "license", "altText", "explanation", "fieldCue",
-  ] as const;
 
   if (!/^[a-z0-9-]+$/.test(photo.id ?? "")) problems.push("id must be lowercase letters, digits and dashes");
   if (!/^[a-z0-9-]+$/.test(photo.file ?? "")) problems.push("file must be lowercase letters, digits and dashes");
-  for (const field of texts) {
-    if (typeof photo[field] !== "string" || photo[field].trim() === "") problems.push(`${field} is empty`);
+  for (const field of ["title", "creator", "license", "altText"] as const) {
+    if (isBlank(photo[field])) problems.push(`${field} is empty`);
   }
   for (const field of ["sourceUrl", "imageUrl"] as const) {
     if (!/^https:\/\//.test(photo[field] ?? "")) problems.push(`${field} must start with https://`);
@@ -34,10 +44,11 @@ export function findPhotoProblems(photo: CatalogPhoto): string[] {
     problems.push("licenseUrl must be a CC0, public domain, no-known-restrictions or CC BY page");
   }
   if (!(photo.width > 0 && photo.height > 0)) problems.push("width and height must be positive");
-  if (!["draft", "approved", "rejected"].includes(photo.status)) problems.push("status must be draft, approved or rejected");
-
-  problems.push(...findElementProblems(photo));
   return problems;
+}
+
+function isBlank(text: unknown): boolean {
+  return typeof text !== "string" || text.trim() === "";
 }
 
 function findElementProblems(photo: CatalogPhoto): string[] {

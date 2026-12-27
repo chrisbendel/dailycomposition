@@ -1,6 +1,6 @@
 import { ELEMENT_LABELS } from "../../shared/elements.ts";
 import type { Reveal } from "../../shared/types.ts";
-import { CC_BY } from "../../shared/validate-photo.ts";
+import { Credit } from "./Credit.tsx";
 import styles from "./RevealPanel.module.css";
 
 /** The reveal: why it works, what to try, how others voted, and who made the photo. */
@@ -19,15 +19,7 @@ export function RevealPanel({ reveal }: { reveal: Reveal }) {
           </p>
         )}
         <p>
-          Photo:{" "}
-          <a href={credit.sourceUrl} target="_blank" rel="noreferrer">
-            {credit.title}
-          </a>{" "}
-          by {credit.creator} (
-          <a href={credit.licenseUrl} target="_blank" rel="noreferrer">
-            {credit.license}
-          </a>
-          {CC_BY.test(credit.licenseUrl) && ", shown in black and white"})
+          Photo: <Credit credit={credit} />
         </p>
       </div>
     </>
