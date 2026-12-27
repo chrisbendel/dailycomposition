@@ -13,7 +13,7 @@ import { setTimeout as wait } from "node:timers/promises";
 import type { CatalogPhoto } from "../shared/types.ts";
 import { fingerprint, likeness, LOOK_CLOSER, SAME_PHOTO } from "./alike.ts";
 import { formatPhoto, imagePath, readCatalog, readLessonPhotos, SIZES } from "./catalog.ts";
-import { decide, isSamePhoto, look, playsTheSame, toDataUrl, write, type Judgment } from "./judge.ts";
+import { decide, isSamePhoto, look, neuronsUsed, playsTheSame, toDataUrl, write, type Judgment } from "./judge.ts";
 import { cutMargin, type Cut } from "./margin.ts";
 import { download, SOURCES, type Candidate } from "./sources.ts";
 
@@ -57,6 +57,7 @@ for (const seen of clear) {
   if ((saved = await save(seen))) break;
 }
 if (!saved) console.log("No new photo today.");
+console.log(`Used ${neuronsUsed()} of the 10,000 free neurons.`);
 
 /** Downloads a small version and judges it. Returns null if it isn't a clear example. */
 async function examine(candidate: Candidate): Promise<Seen | null> {

@@ -67,8 +67,9 @@ spoils a coming day. `npm run catalog:check` makes sure that no photo is in both
 
 ### Where AI is used, and what it costs
 
-- **On Cloudflare**, for the nightly search. It stays within the free daily allowance. On the free
-  plan it stops when that's used up, and never costs money. The key is a repository secret called
+- **On Cloudflare**, for the nightly search. It can't cost money: the free plan has no billing for AI, it
+  just stops at 10,000 neurons (Cloudflare's unit for AI work) a day. Our own limit in
+  `scripts/judge.ts` stops at half of that, in case the plan ever changes. The key is a repository secret called
   `CLOUDFLARE_AI_TOKEN`, which can only use AI.
 - **In Claude Code**, for steps 1, 2 and 4 above, only when you ask. It counts toward the limits of
   your Claude plan.
@@ -135,8 +136,21 @@ Merging to `main` puts the site live. GitHub runs `.github/workflows/deploy.yml`
 4. Load the texts of the approved photos.
 5. Deploy the site to https://dailycomposition.com.
 
-If a step fails, the ones after it don't run. A pull request only runs step 1, so it can't
-change the live site.
+If a step fails, the ones after it don't run.
+
+### Previews
+
+A pull request only runs step 1, and then puts a copy of the site online to try it. The
+"View deployment" button on the pull request opens it, and every push updates it.
+
+- All previews share their own database (`dailycomposition-preview`) and bucket
+  (`dailycomposition-photos-preview`), apart from the live ones. A few pretend past days are
+  in there too. What you answer there isn't saved on the live site.
+- Two pull requests that change the same photo or the database tables can get in each other's
+  way, because they share one database.
+- Anyone with the address can open a preview, but search engines don't list it.
+- Only branches in this repository get one, because it needs the Cloudflare key.
+- They're part of the free plan. Above 100 previews, Cloudflare deletes the oldest.
 
 The settings are in `cloudflare.config.ts`. Only these are outside the repository:
 

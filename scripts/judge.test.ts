@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ELEMENTS } from "../shared/elements.ts";
-import { decide, readTexts } from "./judge.ts";
+import { countNeurons, decide, readTexts } from "./judge.ts";
 import { spread } from "./sources.ts";
 
 /** What the model answers for a photo that clearly shows framing. */
@@ -41,6 +41,13 @@ test("texts have to be complete, short and not give the answer away", () => {
   assert.equal(read({ explanation: "Only one sentence." }), null);
   assert.equal(read({ fieldCue: undefined }), null);
   assert.equal(readTexts("Sorry, I can't help with that.", "framing"), null);
+});
+
+test("counts what every model used, and never guesses", () => {
+  assert.equal(countNeurons({ neurons: 32.6 }), 32.6);
+  assert.equal(Math.round(countNeurons({ input_tokens: 2524 })), 55);
+  assert.throws(() => countNeurons({}));
+  assert.throws(() => countNeurons(undefined));
 });
 
 test("jumping through a museum's list shows every page once", () => {
