@@ -10,6 +10,7 @@ A small site that trains the owner to recognize photo composition. Read
   Chris the preview's link.
 - Merging to `main` deploys the site (`.github/workflows/deploy.yml`), so Chris's merge is the
   go-ahead. Never deploy or change the live database or bucket any other way without asking.
+  One exception, chosen by Chris: the nightly photo search adds its photo to `main` by itself.
 - Chris is learning: clear, boring code over clever code. Explain new dependencies.
 - After each piece of work, say in a few sentences what was built and which 1-2 files to read.
 - Out of scope for v1: accounts, submissions, comments, AI grading. Don't block them either.
@@ -18,9 +19,11 @@ A small site that trains the owner to recognize photo composition. Read
 Cloudflare Workers Free plan only. Limits (check the docs again before relying on
 them): 100,000 Worker requests/day, 10 ms CPU, D1 5M rows read and 100k written/day.
 
-For now AI only runs in Claude Code, on Chris's Claude plan, when Chris asks. No API keys and
-no scheduled AI without asking first. Later the site can use Cloudflare Workers AI, but only
-within its free 10,000 neurons a day: on the free plan it fails after that instead of billing. After running agents, say how
+AI runs in two places. In Claude Code, on Chris's Claude plan, when Chris asks. And every night on
+Cloudflare Workers AI, to find one new photo (`scripts/find-photo.ts`), within its free 10,000
+neurons a day: on the free plan it fails after that instead of billing. No other scheduled AI and
+no other API keys without asking first.
+After running agents, say how
 many ran, on which model, and how many tokens they used.
 
 ## Look and feel
@@ -60,11 +63,15 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   lists pairs that look a bit alike, to compare by eye. A heavy crop can still slip through.
 - Chris uses the site to learn, so never tell Chris the answer to a photo: not in replies,
   commits, issues or pull requests.
-- A new photo is `"status": "draft"`. Agents play it blind and approve it if they agree (the
+- The nightly search approves its own photos, so its rules are strict (top of `scripts/judge.ts`).
+  When in doubt, no photo. Never loosen them just to get more photos.
+- A photo that Claude adds is `"status": "draft"` first. Agents play it blind and approve it if they agree (the
   `review-photos` skill). Chris only gets questions, like an unclear license, and can still
   decide anything on `/review`. Rejected files stay, so they aren't suggested again. Put
   questions for Chris in `reviewNote`, without the answer.
 - Alt text, IDs and file names must not hint at the answer.
+- Every photo is a clear example of one element. If two could win, don't use it (maybe later, as a
+  harder level).
 - Pick photos you can reduce to 2-4 big masses of dark, mid and light in your head. If you
   can't, don't use it.
 - Elements that are also in the photo go in `otherElements`, so they're never distractors.

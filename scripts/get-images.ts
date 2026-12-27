@@ -6,8 +6,9 @@
  *   node scripts/get-images.ts --live      only photos the live site needs and has no images of yet
  *   node scripts/get-images.ts --preview   the same, for pull request previews
  *
- * For every missing one it downloads the original once, cuts off the paper margin of
- * a scan if there is a `crop`, and makes the two sizes the site uses.
+ * If a photo is live, it copies our own images from the site. Otherwise it downloads the
+ * original once, cuts off the paper margin of a scan if there is a `crop`, and makes the
+ * two sizes the site uses.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -17,9 +18,11 @@ import type { LessonPhoto } from "../shared/types.ts";
 import { listImages } from "./bucket.ts";
 import type { Target } from "./cloudflare.ts";
 import { formatPhoto, imagePath, readCatalog, readLessonPhotos, SIZES } from "./catalog.ts";
+import { download } from "./sources.ts";
 
 const root = path.join(import.meta.dirname, "..");
 const originals = path.join(root, "catalog/originals");
+const LIVE_SITE = "https://dailycomposition.com";
 const PAUSE_MS = 3000; // sources ask for slow downloads
 
 mkdirSync(originals, { recursive: true });
@@ -34,9 +37,11 @@ const missing = process.argv.includes("--live")
     : [...photos, ...lessonPhotos].filter((photo) => !hasImages(photo));
 
 for (const photo of missing) {
+  if (await copyFromLiveSite(photo)) continue;
+
   const original = path.join(originals, photo.id);
   if (!existsSync(original)) {
-    await download(photo.imageUrl, original);
+    writeFileSync(original, Buffer.from(await (await download(photo.imageUrl)).arrayBuffer()));
     await wait(PAUSE_MS);
   }
 
@@ -72,11 +77,13 @@ function findMissingOnline(target: Target): LessonPhoto[] {
   return needed.filter((photo) => !isOnline(photo) && !hasImages(photo));
 }
 
-async function download(url: string, target: string) {
-  const response = await fetch(url, { headers: { "User-Agent": "photo-import/1.0" } });
-  if (!response.ok) {
-    const retry = response.headers.get("Retry-After");
-    throw new Error(`${url} answered ${response.status}${retry ? `, try again after ${retry} seconds` : ""}`);
+/** An image never changes once it's live, so ours is just as good, and the museums get fewer downloads. */
+async function copyFromLiveSite(photo: LessonPhoto): Promise<boolean> {
+  const responses = await Promise.all(SIZES.map((size) => fetch(`${LIVE_SITE}/photos/${path.basename(imagePath(photo, size))}`)));
+  if (responses.some((response) => !response.ok)) return false;
+  for (const [index, size] of SIZES.entries()) {
+    writeFileSync(path.join(root, imagePath(photo, size)), Buffer.from(await responses[index].arrayBuffer()));
   }
-  writeFileSync(target, Buffer.from(await response.arrayBuffer()));
+  console.log(`${photo.id}: copied from the live site`);
+  return true;
 }

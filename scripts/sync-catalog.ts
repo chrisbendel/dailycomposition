@@ -70,9 +70,14 @@ if (!target) {
   const inBucket = listImages(target);
   fail(images.map((image) => path.basename(image)).filter((name) => !inBucket.has(name)).map((name) => `${name} is not in the bucket`));
 
-  // Hide everything first, then switch on what's in the list. Rows are never
-  // deleted, because people's saved answers point to them.
-  runSql(["UPDATE photos SET status = 'draft'", ...toLoad.map(buildInsert), ...(target === "remote" ? [] : buildSamplePastDays(toLoad))], target);
+  // A few at a time, because one command can only be so long.
+  for (let start = 0; start < toLoad.length; start += 25) {
+    runSql(toLoad.slice(start, start + 25).map(buildInsert), target);
+  }
+  // Then hide what's no longer in the list. Rows are never deleted, because people's
+  // saved answers point to them.
+  runSql([`UPDATE photos SET status = 'draft' WHERE id NOT IN (${toLoad.map((photo) => sqlValue(photo.id)).join(", ")})`], target);
+  if (target !== "remote") runSql(buildSamplePastDays(toLoad), target);
   console.log(`Loaded ${toLoad.length} photos${previewDrafts ? ", drafts included (local preview)" : ""}.`);
 }
 
