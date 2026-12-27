@@ -1,0 +1,19 @@
+{
+  "id": "lesson-009",
+  "file": "lesson-009",
+  "imageUrl": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/50600/50648u.tif",
+  "crop": {
+    "left": 160,
+    "top": 241,
+    "width": 7426,
+    "height": 5690
+  },
+  "width": 1600,
+  "height": 1226,
+  "title": "Drowned lands of the lower Raquette, Adirondacks, c. 1888",
+  "creator": "Seneca Ray Stoddard",
+  "sourceUrl": "https://www.loc.gov/item/89711552/",
+  "license": "No known restrictions",
+  "licenseUrl": "https://guides.loc.gov/p-and-p-rights-and-restrictions/risk-assessment",
+  "altText": "A person sits on a fallen trunk in a flooded forest, with bare dead trees and branches all around."
+}

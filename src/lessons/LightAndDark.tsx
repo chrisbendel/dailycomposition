@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import cathedral from "../../catalog/lesson-photos/lesson-007.json";
 import chapel from "../../catalog/lesson-photos/lesson-006.json";
-import field from "../../catalog/lesson-photos/lesson-002.json";
+import forest from "../../catalog/lesson-photos/lesson-009.json";
+import lake from "../../catalog/lesson-photos/lesson-008.json";
 import river from "../../catalog/lesson-photos/lesson-003.json";
 import readers from "../../catalog/lesson-photos/lesson-005.json";
 import stream from "../../catalog/lesson-photos/lesson-001.json";
@@ -16,7 +17,6 @@ const SOURCES = {
   robinson: "https://archive.org/details/pictorialeffecti00robi",
   dow: "https://www.gutenberg.org/ebooks/45410",
   torralba: "https://doi.org/10.1017/S0952523808080930",
-  post: "https://clevelandart.org/art/1993.28",
 };
 
 const PRACTICE: PracticePhoto[] = [
@@ -70,26 +70,26 @@ export function LightAndDark() {
         is about seeing that one first.
       </p>
       <p>
-        Here are two winter fields from around 1900, small on purpose. Lean back from your screen. Which one can you
-        still make out?
+        Here are two photos from the Adirondacks, both by Seneca Ray Stoddard, from around 1888. They're small on
+        purpose. Lean back from your screen. Which one can you still make out?
       </p>
-      <Compare photos={[stream, field]} picked={picked} onPick={setPicked} />
+      <Compare photos={[lake, forest]} picked={picked} onPick={setPicked} />
 
       {/* The idea comes after the choice, so you've looked for yourself first. */}
       {picked && (
         <>
           <h2 ref={changedRef} tabIndex={-1}>
-            Now with three tones
+            Now with only dark and light
           </h2>
           <p>
-            You picked the {picked === stream ? "first" : "second"}. Below each photo is the same one with only dark,
-            middle and light left. In the first, most of the snow stays one pale shape, with dark above it and the
-            dark stream cutting in from the left. In the second, light and dark break into smaller pieces.
+            You picked the {picked === lake ? "first" : "second"}. Below each photo is the same one with only dark and
+            light left. In the first, two dark slopes close in on one pale shape of sky and water. In the second, the
+            sky is one big shape too, but the pale trunks disappear into it, and the ground breaks up into scraps of
+            branch and water.
           </p>
           <p>
-            That doesn't make the second one a mistake. The museum that owns it{" "}
-            <Source href={SOURCES.post}>points to the fences</Source>, which lead your eye to the mountains. We'd say
-            lines hold it together, more than light and dark.
+            That doesn't make the second one a mistake. It's a drowned forest, and we'd say the tangle is what it's
+            about. You just need to come closer to see it.
           </p>
 
           <h2>A few big shapes</h2>
@@ -120,7 +120,20 @@ export function LightAndDark() {
           <Simplify photo={river}>
             <p>
               Our reading: the bank, the trees and their reflections grow together into one dark shape, with light sky
-              above it and light water below. The boats are almost gone. Your reading can be different.
+              above it and light water below. The boats are only a few thin strokes. Your reading can be different.
+            </p>
+          </Simplify>
+
+          <h2>In the snow</h2>
+          <p>
+            Winter can make this easier or harder. Snow is one big light shape already, but every twig in front of it
+            is a small dark one. Which dark shapes would you keep here? Decide first, then move the slider.
+          </p>
+          <Simplify photo={stream}>
+            <p>
+              Our reading: the snow stays almost whole, with a dark band above it and the dark stream cutting in from
+              the left. Of the trees, only the thickest trunks are left. In the woods, try looking for one dark shape
+              like that stream, and find a spot where the snow around it is clean.
             </p>
           </Simplify>
 
@@ -156,10 +169,6 @@ export function LightAndDark() {
             <li>
               <Source href={SOURCES.torralba}>How many pixels make an image?</Source>, Antonio Torralba, 2009. A study.
               In the part we use, 14 people saw the photos in black and white.
-            </li>
-            <li>
-              <Source href={SOURCES.post}>Untitled (Winter Landscape)</Source>, Cleveland Museum of Art. The museum's
-              text about the photo.
             </li>
           </ul>
         </>

@@ -11,7 +11,7 @@ type Props = {
   children: ReactNode;
 };
 
-/** A photo with a slider that takes the detail away until three tones are left. */
+/** A photo with a slider that fades it into flat shapes of dark and light. */
 export function Simplify({ photo, children }: Props) {
   const id = useId();
   const [percent, setPercent] = useState(0);
@@ -25,8 +25,8 @@ export function Simplify({ photo, children }: Props) {
   return (
     <div className={styles.simplify}>
       <Photo question={photo} sizes="(min-width: 40rem) 40rem, 100vw" lazy>
-        <div className={styles.tones} hidden={percent === 0}>
-          <Tones photo={photo} amount={percent / 100} />
+        <div className={styles.tones} style={{ opacity: percent / 100 }}>
+          <Tones photo={photo} />
         </div>
       </Photo>
       <div className={styles.control}>
@@ -39,7 +39,7 @@ export function Simplify({ photo, children }: Props) {
           max={100}
           step={5}
           value={percent}
-          aria-valuetext={percent === 0 ? "The photo" : percent === 100 ? "Three tones" : `${percent}%`}
+          aria-valuetext={percent === 0 ? "The photo" : percent === 100 ? "Only dark and light" : `${percent}%`}
           onChange={(event) => handleChange(event.target.valueAsNumber)}
         />
       </div>

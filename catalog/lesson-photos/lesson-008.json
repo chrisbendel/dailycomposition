@@ -1,0 +1,19 @@
+{
+  "id": "lesson-008",
+  "file": "lesson-008",
+  "imageUrl": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/49800/49835u.tif",
+  "crop": {
+    "left": 272,
+    "top": 221,
+    "width": 7426,
+    "height": 5690
+  },
+  "width": 1600,
+  "height": 1226,
+  "title": "Avalanche Lake, Adirondacks, c. 1888",
+  "creator": "Seneca Ray Stoddard",
+  "sourceUrl": "https://www.loc.gov/item/89711553/",
+  "license": "No known restrictions",
+  "licenseUrl": "https://guides.loc.gov/p-and-p-rights-and-restrictions/risk-assessment",
+  "altText": "A narrow lake between a steep rock wall on the left and a wooded slope on the right."
+}

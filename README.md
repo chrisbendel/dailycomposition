@@ -59,7 +59,7 @@ of the day. Some nights find nothing, and that's fine. The rules a photo has to 
 
 "Lessons" in the header opens the first one, about light and dark. A lesson is a normal page,
 `src/lessons/LightAndDark.tsx`, with exercises in between the text. Nothing you do there is
-saved. The slider and the three-tone versions are made in the browser from the photo itself
+saved. The versions with only dark and light are made in the browser from the photo itself
 (`src/lessons/tones.ts`), without AI.
 
 Its photos are in `catalog/lesson-photos/`, apart from the photos of the day, so a lesson never

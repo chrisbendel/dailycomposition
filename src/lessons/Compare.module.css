@@ -1,4 +1,4 @@
-/* Three rows: the photos, what's under them (a button, or three tones), and the credits. */
+/* Three rows: the photos, what's under them (a button, or the photo in dark and light), and the credits. */
 .photos {
   display: grid;
   grid-template-columns: 1fr 1fr;
