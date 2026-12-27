@@ -1,4 +1,5 @@
 import { followLink, usePath } from "../router.ts";
+import { LESSON_PATH } from "../lessons/path.ts";
 import { DayNav } from "./DayNav.tsx";
 import styles from "./Header.module.css";
 
@@ -9,9 +10,19 @@ export function Header() {
 
   return (
     <header className={styles.header}>
-      <a className={styles.link} href="/" onClick={followLink} aria-current={path === "/" ? "page" : undefined}>
-        <img src="/icon.svg" className={styles.logo} alt="Daily Composition: today's photo" />
-      </a>
+      <div className={styles.left}>
+        <a className={styles.link} href="/" onClick={followLink} aria-current={path === "/" ? "page" : undefined}>
+          <img src="/icon.svg" className={styles.logo} alt="Daily Composition: today's photo" />
+        </a>
+        <a
+          className={styles.link}
+          href={LESSON_PATH}
+          onClick={followLink}
+          aria-current={path === LESSON_PATH ? "page" : undefined}
+        >
+          Lessons
+        </a>
+      </div>
       {pastDate && <DayNav date={pastDate} />}
       <a
         className={`${styles.link} ${styles.past}`}

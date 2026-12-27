@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import type { CatalogPhoto, ReviewChange } from "../shared/types.ts";
-import { findPhotoProblems } from "../shared/validate-photo.ts";
-import { findRepeatedSources, formatPhoto, readCatalog, reviewPhoto } from "./catalog.ts";
+import { findLessonPhotoProblems, findPhotoProblems } from "../shared/validate-photo.ts";
+import { findRepeatedSources, formatPhoto, readCatalog, readLessonPhotos, reviewPhoto } from "./catalog.ts";
 
 // Works on throwaway files. Only the last test reads the real catalog.
 let root = "";
@@ -88,7 +88,11 @@ test("the same source page can't be used twice, however it's written", () => {
 });
 
 test("every photo in the real catalog is allowed and complete", () => {
-  const photos = readCatalog(path.join(import.meta.dirname, ".."));
+  const real = path.join(import.meta.dirname, "..");
+  const photos = readCatalog(real);
+  const lessonPhotos = readLessonPhotos(real);
   assert.deepEqual(photos.flatMap((photo) => findPhotoProblems(photo).map((problem) => `${photo.id}: ${problem}`)), []);
-  assert.deepEqual(findRepeatedSources(photos), []);
+  assert.deepEqual(lessonPhotos.flatMap((photo) => findLessonPhotoProblems(photo).map((problem) => `${photo.id}: ${problem}`)), []);
+  // Together, so a lesson can't show a coming photo of the day.
+  assert.deepEqual(findRepeatedSources([...photos, ...lessonPhotos]), []);
 });
