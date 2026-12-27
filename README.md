@@ -39,6 +39,16 @@ Images are never in Git. On your computer they're in `catalog/images/`, and
 `npm run setup` gets any that are missing. If you lose the folder, it makes them again
 from the original links.
 
+## Lessons
+
+"Lessons" in the header opens the first one, about light and dark. A lesson is a normal page,
+`src/lessons/LightAndDark.tsx`, with exercises in between the text. Nothing you do there is
+saved. The slider and the three-tone versions are made in the browser from the photo itself
+(`src/lessons/tones.ts`), without AI.
+
+Its photos are in `catalog/lesson-photos/`, apart from the photos of the day, so a lesson never
+spoils a coming day. `npm run catalog:check` makes sure that no photo is in both.
+
 ### Where AI is used, and what it costs
 
 Only in steps 1, 2 and 4, inside Claude Code on your computer, and only when you ask. It
@@ -120,11 +130,12 @@ The settings are in `cloudflare.config.ts`. Only two things are outside the repo
 
 | Folder | What's inside |
 |---|---|
-| `src/` | The website (React): `pages/`, `components/`, and all design tokens in `styles/tokens.css` |
+| `src/` | The website (React): `pages/`, `lessons/`, `components/`, and all design tokens in `styles/tokens.css` |
 | `worker/` | The API (Hono), which runs on Cloudflare |
 | `shared/` | Things both sides use: the list of elements, the shapes of the data |
 | `migrations/` | The database tables, as plain SQL |
-| `catalog/photos/` | One JSON file per photo: labels, explanation, credit |
+| `catalog/photos/` | One JSON file per photo of the day: labels, explanation, credit |
+| `catalog/lesson-photos/` | One JSON file per photo in a lesson: only the credit and the image. The lesson has the text. |
 | `catalog/images/` | The images. Not in Git, see above. |
 | `scripts/` | Small tools you run by hand |
 | `test/` | Tests |

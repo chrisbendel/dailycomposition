@@ -30,6 +30,13 @@ export type CatalogPhoto = {
   status: PhotoStatus;
 };
 
+/** One file in catalog/lesson-photos/. The text around it is in the lesson itself. */
+export type LessonPhoto = Pick<
+  CatalogPhoto,
+  | "id" | "file" | "imageUrl" | "crop" | "width" | "height"
+  | "title" | "creator" | "sourceUrl" | "license" | "licenseUrl" | "altText"
+>;
+
 /** What the review page can change about a photo. */
 export type ReviewChange = Pick<
   CatalogPhoto,

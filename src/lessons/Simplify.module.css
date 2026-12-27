@@ -1,0 +1,32 @@
+.simplify {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.tones {
+  position: absolute;
+  inset: 0;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+}
+
+.slider {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-height);
+  margin: 0;
+  accent-color: var(--neutral-4);
+  cursor: pointer;
+}
+
+.credit {
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}

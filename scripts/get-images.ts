@@ -3,7 +3,7 @@
  * file says where its image comes from (`imageUrl`), so this can always make them again.
  *
  *   npm run catalog:images                 every photo, for working on your computer
- *   node scripts/get-images.ts --live      only approved photos the live site has no images of yet
+ *   node scripts/get-images.ts --live      only photos the live site needs and has no images of yet
  *   node scripts/get-images.ts --preview   the same, for pull request previews
  *
  * For every missing one it downloads the original once, cuts off the paper margin of
@@ -13,10 +13,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import sharp from "sharp";
-import type { CatalogPhoto } from "../shared/types.ts";
+import type { LessonPhoto } from "../shared/types.ts";
 import { listImages } from "./bucket.ts";
 import type { Target } from "./cloudflare.ts";
-import { formatPhoto, imagePath, readCatalog, SIZES } from "./catalog.ts";
+import { formatPhoto, imagePath, readCatalog, readLessonPhotos, SIZES } from "./catalog.ts";
 
 const root = path.join(import.meta.dirname, "..");
 const originals = path.join(root, "catalog/originals");
@@ -26,11 +26,12 @@ mkdirSync(originals, { recursive: true });
 mkdirSync(path.join(root, "catalog/images"), { recursive: true });
 
 const photos = readCatalog(root);
+const lessonPhotos = readLessonPhotos(root);
 const missing = process.argv.includes("--live")
   ? findMissingOnline("remote")
   : process.argv.includes("--preview")
     ? findMissingOnline("preview")
-    : photos.filter((photo) => !hasImages(photo));
+    : [...photos, ...lessonPhotos].filter((photo) => !hasImages(photo));
 
 for (const photo of missing) {
   const original = path.join(originals, photo.id);
@@ -51,7 +52,8 @@ for (const photo of missing) {
       .toFile(path.join(root, imagePath(photo, size)));
     if (Math.max(width, height) < size) throw new Error(`${photo.id}: the image is too small, its longest side should be ${size}`);
     if (size === 1600 && (width !== photo.width || height !== photo.height)) {
-      writeFileSync(path.join(root, "catalog/photos", `${photo.id}.json`), formatPhoto({ ...photo, width, height }));
+      const folder = lessonPhotos.includes(photo) ? "catalog/lesson-photos" : "catalog/photos";
+      writeFileSync(path.join(root, folder, `${photo.id}.json`), formatPhoto({ ...photo, width, height }));
       console.log(`${photo.id}: saved its size, ${width} x ${height}`);
     }
   }
@@ -59,14 +61,15 @@ for (const photo of missing) {
 }
 console.log(missing.length === 0 ? "All images are here." : `Got ${missing.length} images.`);
 
-function hasImages(photo: CatalogPhoto): boolean {
+function hasImages(photo: LessonPhoto): boolean {
   return SIZES.every((size) => existsSync(path.join(root, imagePath(photo, size))));
 }
 
-function findMissingOnline(target: Target): CatalogPhoto[] {
+function findMissingOnline(target: Target): LessonPhoto[] {
   const online = listImages(target);
-  const isOnline = (photo: CatalogPhoto) => SIZES.every((size) => online.has(path.basename(imagePath(photo, size))));
-  return photos.filter((photo) => photo.status === "approved" && !isOnline(photo) && !hasImages(photo));
+  const isOnline = (photo: LessonPhoto) => SIZES.every((size) => online.has(path.basename(imagePath(photo, size))));
+  const needed = [...photos.filter((photo) => photo.status === "approved"), ...lessonPhotos];
+  return needed.filter((photo) => !isOnline(photo) && !hasImages(photo));
 }
 
 async function download(url: string, target: string) {

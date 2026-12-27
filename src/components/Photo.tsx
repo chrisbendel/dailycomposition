@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import type { Question } from "../../shared/types.ts";
 import { Button } from "./Button.tsx";
 import styles from "./Photo.module.css";
@@ -6,9 +6,15 @@ import styles from "./Photo.module.css";
 type Props = {
   question: Pick<Question, "file" | "width" | "height" | "altText">;
   onLoad?: () => void;
+  /** How wide the photo is on the page, so the browser can pick the right file. */
+  sizes?: string;
+  /** For photos further down a page: waits until you're almost there. */
+  lazy?: boolean;
+  /** Lies exactly on top of the photo. */
+  children?: ReactNode;
 };
 
-export function Photo({ question, onLoad }: Props) {
+export function Photo({ question, onLoad, sizes = "100vw", lazy, children }: Props) {
   const [failed, setFailed] = useState(false);
   const { file, width, height, altText } = question;
 
@@ -30,7 +36,8 @@ export function Photo({ question, onLoad }: Props) {
             className={styles.image}
             src={`/photos/${file}-1600.webp`}
             srcSet={`/photos/${file}-800.webp ${Math.round(width / 2)}w, /photos/${file}-1600.webp ${width}w`}
-            sizes="100vw"
+            sizes={sizes}
+            loading={lazy ? "lazy" : undefined}
             width={width}
             height={height}
             alt={altText}
@@ -39,6 +46,7 @@ export function Photo({ question, onLoad }: Props) {
             onError={() => setFailed(true)}
           />
         )}
+        {!failed && children}
       </div>
     </div>
   );

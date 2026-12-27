@@ -1,0 +1,29 @@
+/* Three rows: the photos, what's under them (a button, or three tones), and the credits. */
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* Both photos use the same rows, so everything lines up even if their shapes differ. */
+.photo {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-items: start;
+}
+
+.photo > :first-child {
+  align-self: end;
+}
+
+/* The canvas has the shape of its photo. */
+.photo canvas {
+  height: auto;
+}
+
+.credit {
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
