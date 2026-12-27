@@ -4,7 +4,7 @@ import { BUCKET_NAME, PREVIEW_BUCKET_NAME } from "./shared/bucket-name.ts";
 import { DATABASE_ID, PREVIEW_DATABASE_ID } from "./shared/database-id.ts";
 
 // isPreview is true for the copy of the site that every pull request gets. It has its own
-// database and images, and the scheduled trigger and the domains don't apply to it.
+// database and images.
 export default defineConfig(({ isPreview }) => ({
   // Chris has access to more than one account. This makes sure we always use the right one.
   accountId: "fb47e4777cbfbeed669ab89135ee3539",
@@ -24,7 +24,8 @@ export default defineConfig(({ isPreview }) => ({
       runWorkerFirst: ["/api/*", "/photos/*"],
     },
     // Picks the new photo of the day at midnight UTC. Runs only once deployed.
-    triggers: [triggers.scheduled({ schedule: "0 0 * * *" })],
+    // Previews can't have a schedule. There, the first visit of the day picks the photo.
+    triggers: isPreview ? undefined : [triggers.scheduled({ schedule: "0 0 * * *" })],
     env: {
       DB: isPreview
         ? bindings.d1({ name: "dailycomposition-preview", id: PREVIEW_DATABASE_ID })
