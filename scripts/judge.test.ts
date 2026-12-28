@@ -25,6 +25,7 @@ test("a clear photo passes, and what else is in it is never a wrong choice", () 
   assert.deepEqual(judgment.problems, []);
   assert.equal(judgment.element, "framing");
   assert.deepEqual(judgment.otherElements, ["light"]);
+  assert.deepEqual(decide(answers({ "has-pattern": { noul: 0.5 }, "has-symmetry": { noul: 0.6 } })).otherElements, ["light", "symmetry", "pattern"]);
 });
 
 test("an unclear, weak, framed or upsetting photo doesn't pass, and neither does a painting", () => {

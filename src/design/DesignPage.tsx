@@ -24,6 +24,7 @@ const sampleReveal: Reveal = {
   choice: "framing",
   correct: false,
   primaryElement: "light",
+  alsoHere: ["layering", "diagonals"],
   explanation: "The explanation says in one or two sentences why the photo works.",
   fieldCue: "one line to try the next time you're out.",
   votes: {

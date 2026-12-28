@@ -59,6 +59,7 @@ jobs:
         with:
           ref: main
           path: fresh
+          fetch-depth: 0 # the last step looks back at older commits
           ssh-key: ${{ secrets.PUSH_KEY }}
       - name: Add it to main
         run: |
@@ -74,3 +75,16 @@ jobs:
             git commit -m "Add a new photo"
           fi
           git push origin main
+
+      # A night without a photo is normal, but a whole week means that something is wrong. A failed
+      # run makes GitHub send an email, and older photos fill the days until then.
+      - name: Fail if there was no new photo for a week
+        working-directory: fresh
+        run: |
+          last=$(git log -1 --diff-filter=A --format=%ct -- catalog/photos)
+          days=$(( ($(date +%s) - last) / 86400 ))
+          echo "The newest photo is $days days old."
+          if [ "$days" -ge 7 ]; then
+            echo "::error::No new photo for $days days. Look at the logs of the last few nights."
+            exit 1
+          fi

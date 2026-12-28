@@ -1,9 +1,10 @@
 import { isElement, type Element } from "../shared/elements.ts";
 import type { Answer, Reveal, Votes } from "../shared/types.ts";
-import { getChoices, type PhotoRow } from "./photos.ts";
+import { getChoices, getOtherElements, type PhotoRow } from "./photos.ts";
 
 /** Public totals stay hidden until this many people have answered. */
 export const MIN_VOTES = 10;
+const MAX_ALSO_HERE = 2; // the reveal teaches one idea, so the rest stays short
 const MAX_RESPONSE_MS = 60 * 60 * 1000;
 
 /** Checks an answer from the browser. Returns null if anything about it is off. */
@@ -90,6 +91,7 @@ export async function buildReveal(db: D1Database, photo: PhotoRow, choice: Eleme
     choice,
     correct: choice === photo.primary_element,
     primaryElement: photo.primary_element,
+    alsoHere: getOtherElements(photo).slice(0, MAX_ALSO_HERE),
     explanation: photo.explanation,
     fieldCue: photo.field_cue,
     votes: await getVotes(db, photo),
