@@ -13,7 +13,7 @@ import { setTimeout as wait } from "node:timers/promises";
 import type { CatalogPhoto } from "../shared/types.ts";
 import { fingerprint, likeness, LOOK_CLOSER, SAME_PHOTO } from "./alike.ts";
 import { formatPhoto, imagePath, readCatalog, readLessonPhotos, SIZES } from "./catalog.ts";
-import { decide, isSamePhoto, look, neuronsUsed, playsTheSame, toDataUrl, write, type Judgment } from "./judge.ts";
+import { bestFirst, decide, isSamePhoto, look, neuronsUsed, playsTheSame, toDataUrl, write, type Judgment } from "./judge.ts";
 import { cutMargin, type Cut } from "./margin.ts";
 import { download, SOURCES, type Candidate } from "./sources.ts";
 
@@ -27,7 +27,7 @@ const catalog = readCatalog(root);
 const allPhotos = [...catalog, ...readLessonPhotos(root)];
 const known = new Set(allPhotos.map((photo) => photo.sourceUrl));
 
-type Seen = { candidate: Candidate; cut: Cut; image: string; judgment: Judgment };
+type Seen = { source: string; candidate: Candidate; cut: Cut; image: string; judgment: Judgment };
 const clear: Seen[] = [];
 
 for (const [source, { getPage, pagesPerNight }] of Object.entries(SOURCES)) {
@@ -45,7 +45,7 @@ for (const [source, { getPage, pagesPerNight }] of Object.entries(SOURCES)) {
     for (const candidate of candidates) {
       if (known.has(candidate.sourceUrl)) continue;
       try {
-        const seen = await examine(candidate);
+        const seen = await examine(source, candidate);
         if (seen) clear.push(seen);
         worked++;
       } catch (error) {
@@ -63,10 +63,14 @@ for (const [source, { getPage, pagesPerNight }] of Object.entries(SOURCES)) {
 }
 writeFileSync(progressFile, `${JSON.stringify(progress, null, 2)}\n`);
 
-// The clearest one first. If something is wrong with it, the next one gets a chance.
-clear.sort((a, b) => b.judgment.sure * b.judgment.strength - a.judgment.sure * a.judgment.strength);
+// Every night another source goes first, so old and new photos mix. If something is wrong with
+// the best one, the next one gets a chance.
+const today = Math.floor(Date.now() / (24 * 60 * 60 * 1000));
+const names = Object.keys(SOURCES);
+const turn = names[today % names.length];
+console.log(`Tonight ${turn} goes first.`);
 let saved = false;
-for (const seen of clear) {
+for (const seen of bestFirst(clear, turn)) {
   try {
     if ((saved = await save(seen))) break;
   } catch (error) {
@@ -77,7 +81,7 @@ if (!saved) console.log("No new photo today.");
 console.log(`Used ${neuronsUsed()} of the 10,000 free neurons.`);
 
 /** Downloads a small version and judges it. Returns null if it isn't a clear example. Throws if that didn't work. */
-async function examine(candidate: Candidate): Promise<Seen | null> {
+async function examine(source: string, candidate: Candidate): Promise<Seen | null> {
   const preview = Buffer.from(await (await download(candidate.previewUrl)).arrayBuffer());
   const cut = await cutMargin(preview, candidate);
   if (Math.max(cut.width, cut.height) < Math.max(...SIZES)) {
@@ -88,7 +92,7 @@ async function examine(candidate: Candidate): Promise<Seen | null> {
   const judgment = decide(look(image));
   const verdict = judgment.problems.join(", ") || "clear";
   console.log(`${candidate.sourceUrl}: sure ${judgment.sure.toFixed(2)}, strength ${judgment.strength.toFixed(1)}: ${verdict}`);
-  return judgment.problems.length === 0 ? { candidate, cut, image, judgment } : null;
+  return judgment.problems.length === 0 ? { source, candidate, cut, image, judgment } : null;
 }
 
 /** The last checks. Saves the photo if it passes them all. */
@@ -116,8 +120,8 @@ async function save({ candidate, cut, image, judgment }: Seen): Promise<boolean>
     title: candidate.title,
     creator: candidate.creator,
     sourceUrl: candidate.sourceUrl,
-    license: "CC0 1.0",
-    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    license: candidate.license,
+    licenseUrl: candidate.licenseUrl,
     ...(licenseProof ? { licenseProof } : {}),
     altText: texts.altText,
     primaryElement: judgment.element,

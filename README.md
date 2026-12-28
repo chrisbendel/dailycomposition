@@ -44,14 +44,15 @@ from the original links.
 GitHub also looks for photos by itself, every night around 03:17 UTC
 (`.github/workflows/find-photos.yml`). Your computer isn't needed:
 
-1. It takes the next 40 or so photos from Wikimedia Commons and two museums, all CC0.
+1. It takes the next 50 or so photos: modern ones from Unsplash, the best of Wikimedia Commons,
+   America from 1935 to 1944, and older ones from the Cleveland Museum of Art. All are free to use.
 2. Clef, a small AI model on Cloudflare, says which element does the most work, how sure it is,
    and how strong the photo is. Only a clear winner in a strong photo goes on.
 3. Another model, Gemma, plays the photo like a visitor. It has to pick the same.
 4. A script checks for repeats and, for Unsplash photos, for proof of the license.
 5. A third model, Qwen, writes the text, and Clef checks that it fits the photo.
 
-The best one is added to `main`, which starts a normal deploy. At the next midnight UTC it
+Every night another source goes first, so old and new photos mix. The best one is added to `main`, which starts a normal deploy. At the next midnight UTC it
 becomes the photo of the day. Some nights find nothing, and then an older photo that was never used
 gets its turn. If a source is down or blocks GitHub, the search tries the same page again the next
 night. The rules a photo has to pass are at the top of

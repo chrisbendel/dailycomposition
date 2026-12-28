@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ELEMENTS } from "../shared/elements.ts";
-import { countNeurons, decide, readTexts } from "./judge.ts";
+import { bestFirst, countNeurons, decide, readTexts } from "./judge.ts";
 import { spread } from "./sources.ts";
 
 /** What the model answers for a photo that clearly shows framing. */
@@ -13,6 +13,7 @@ function answers(change: Record<string, unknown> = {}) {
     main2: main,
     ...Object.fromEntries(ELEMENTS.map((element) => [`has-${element}`, { noul: element === "framing" || element === "light" ? 0.9 : 0.1 }])),
     strength: { score: 2.4 },
+    photograph: { noul: 0.9 },
     border: { noul: 0.1 },
     upsetting: { noul: 0.1 },
     ...change,
@@ -26,11 +27,19 @@ test("a clear photo passes, and what else is in it is never a wrong choice", () 
   assert.deepEqual(judgment.otherElements, ["light"]);
 });
 
-test("an unclear, weak, framed or upsetting photo doesn't pass", () => {
+test("an unclear, weak, framed or upsetting photo doesn't pass, and neither does a painting", () => {
   const torn = { choice: "light", probabilities: { ...answers().main0.probabilities, framing: 0.4, light: 0.5 } };
-  for (const change of [{ main2: torn }, { strength: { score: 1.2 } }, { border: { noul: 0.9 } }, { upsetting: { noul: 0.9 } }]) {
+  for (const change of [{ main2: torn }, { strength: { score: 1.2 } }, { photograph: { noul: 0.2 } }, { border: { noul: 0.9 } }, { upsetting: { noul: 0.9 } }]) {
     assert.notEqual(decide(answers(change)).problems.length, 0, JSON.stringify(change));
   }
+});
+
+test("a source goes first on its own night, and after that the clearest photo", () => {
+  const seen = (source: string, sure: number) => ({ source, judgment: { ...decide(answers()), sure } });
+  const photos = [seen("old", 0.7), seen("new", 0.8), seen("old", 0.75), seen("new", 0.9)];
+  const order = (turn: string) => bestFirst(photos, turn).map(({ judgment }) => judgment.sure);
+  assert.deepEqual(order("old"), [0.75, 0.7, 0.9, 0.8]);
+  assert.deepEqual(order("nothing found tonight"), [0.9, 0.8, 0.75, 0.7]);
 });
 
 test("texts have to be complete, short and not give the answer away", () => {
