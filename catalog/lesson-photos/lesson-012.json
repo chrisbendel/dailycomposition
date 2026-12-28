@@ -1,0 +1,19 @@
+{
+  "id": "lesson-012",
+  "file": "lesson-012",
+  "imageUrl": "https://tile.loc.gov/storage-services/master/pnp/det/4a10000/4a16000/4a16400/4a16470u.tif",
+  "crop": {
+    "left": 229,
+    "top": 204,
+    "width": 4636,
+    "height": 3470
+  },
+  "width": 1600,
+  "height": 1198,
+  "title": "Winter scene near Mount Pleasant House, White Mountains, between 1895 and 1910",
+  "creator": "Detroit Publishing Co.",
+  "sourceUrl": "https://www.loc.gov/item/2016806828/",
+  "license": "No known restrictions",
+  "licenseUrl": "https://guides.loc.gov/p-and-p-rights-and-restrictions/risk-assessment",
+  "altText": "Tree trunks on a snowy slope, with snow on the branches behind them."
+}

@@ -57,12 +57,13 @@ of the day. Some nights find nothing, and that's fine. The rules a photo has to 
 
 ## Lessons
 
-"Lessons" in the header opens the first one, about light and dark. A lesson is a normal page,
-`src/lessons/LightAndDark.tsx`, with exercises in between the text. Nothing you do there is
-saved. The versions with only dark and light are made in the browser from the photo itself
-(`src/lessons/tones.ts`), without AI.
+"Lessons" in the header opens a list of all lessons. Each lesson is one file with text and
+exercises, like `src/lessons/WinterWoods.tsx`. `src/lessons/Lesson.tsx` puts the parts in the same
+order in every lesson, and the list comes from `src/lessons/lessons.ts`. Nothing you do in a
+lesson is saved. The versions with only dark and light are made in the browser from the photo
+itself (`src/lessons/tones.ts`), without AI.
 
-Its photos are in `catalog/lesson-photos/`, apart from the photos of the day, so a lesson never
+The photos are in `catalog/lesson-photos/`, apart from the photos of the day, so a lesson never
 spoils a coming day. `npm run catalog:check` makes sure that no photo is in both.
 
 ### Where AI is used, and what it costs

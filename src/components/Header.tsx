@@ -1,5 +1,4 @@
 import { followLink, usePath } from "../router.ts";
-import { LESSON_PATH } from "../lessons/path.ts";
 import { DayNav } from "./DayNav.tsx";
 import styles from "./Header.module.css";
 
@@ -17,9 +16,9 @@ export function Header() {
       <nav className={styles.pages} aria-label="Pages">
         <a
           className={styles.link}
-          href={LESSON_PATH}
+          href="/lessons"
           onClick={followLink}
-          aria-current={path === LESSON_PATH ? "page" : undefined}
+          aria-current={path === "/lessons" ? "page" : path.startsWith("/lessons/") ? "true" : undefined}
         >
           Lessons
         </a>

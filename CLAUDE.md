@@ -83,8 +83,10 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - The daily photo changes at midnight UTC (a cron trigger) and is saved per date in
   `daily_photos`.
 - Lessons (`src/lessons/`) teach, the daily photo tests. The order is: compare, read why, try it,
-  practice mixed with other elements, go outside (#23 has the research). Each lesson is a normal
-  page. No lesson editor or general system until a second lesson needs it.
+  practice mixed with other elements, go outside (#23 has the research). `Lesson.tsx` keeps
+  that order the same in all of them. A new lesson is one file and a line in `lessons.ts`. No editor.
+- Lesson text is short and plain: one idea per lesson, 1-3 short paragraphs per part. The same
+  headings and phrases in every lesson, like "Our reading". Start from *Framed Ink*, then textbooks.
 - Lesson photos are in `catalog/lesson-photos/` and never in the daily queue. They follow the
   same license rules. Two photos to compare have the same shape, so neither one looks more important.
 - Open and read every source before a lesson cites it. Say what is evidence and what is opinion.
