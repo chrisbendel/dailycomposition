@@ -17,6 +17,7 @@
   height: 100%;
   user-select: none;
   filter: var(--photo-filter);
+  transition: filter var(--time-slow);
 }
 
 .failed {

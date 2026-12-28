@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { ColorSwitch } from "./components/ColorSwitch.tsx";
 import { Header } from "./components/Header.tsx";
 import { Message } from "./components/Message.tsx";
 import { longDate } from "./dates.ts";
@@ -38,6 +39,7 @@ export function App() {
     <>
       <Header />
       <Page path={path} />
+      <ColorSwitch />
     </>
   );
 }

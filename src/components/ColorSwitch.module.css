@@ -1,0 +1,60 @@
+/* Small to look at, but big enough for a thumb. */
+.switch {
+  --spread: 0.55; /* how far the lights are apart: 1 is all the way */
+  position: fixed;
+  right: calc(var(--space-2) + env(safe-area-inset-right));
+  bottom: calc(var(--space-2) + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: var(--header-height);
+  height: var(--header-height);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.switch[aria-checked="true"] {
+  --spread: 1;
+}
+
+/* A dark disc, so the lights are also visible on top of a photo in the gallery. */
+.lights {
+  width: var(--space-5);
+  height: var(--space-5);
+  padding: var(--space-1);
+  border-radius: 50%;
+  background: var(--neutral-0);
+  filter: var(--photo-filter); /* gray and colored together with the photos */
+  transition: filter var(--time-slow);
+}
+
+/* Like real light: where the colors overlap, they add up to white. */
+.lights circle {
+  mix-blend-mode: screen;
+  transition: transform var(--time-slow);
+}
+
+.red {
+  fill: var(--light-red);
+  transform: translate(0, calc(-4px * var(--spread)));
+}
+
+.green {
+  fill: var(--light-green);
+  transform: translate(calc(-3.5px * var(--spread)), calc(2.5px * var(--spread)));
+}
+
+.blue {
+  fill: var(--light-blue);
+  transform: translate(calc(3.5px * var(--spread)), calc(2.5px * var(--spread)));
+}
+
+@media (hover: hover) {
+  .switch:hover {
+    --spread: 0.8;
+  }
+}
