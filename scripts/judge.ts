@@ -23,7 +23,7 @@ export const neuronsUsed = () => Math.round(used);
 const MIN_SURE = 0.65; // how much the main element has to win from all others, from 0 to 1
 const MIN_STRENGTH = 2; // 0 weak, 1 ordinary, 2 good, 3 excellent
 const PRESENT = 0.3; // from here on, another element may also be in the photo, so it's never a wrong choice
-const MAX_DOUBT = 0.5; // for borders and upsetting pictures
+const MAX_DOUBT = 0.5; // for borders, upsetting pictures and things that aren't photographs
 const STARTS = [0, 3, 7]; // the judge gets the list of elements three times, starting at another one
 
 const MEANING: Record<Element, string> = {
@@ -81,6 +81,7 @@ export function look(image: string): Record<string, any> {
       instructions: "How strong and clear is the composition, as an example to teach beginners from?",
       criteria: ["Weak or cluttered, a plain record of something", "Ordinary", "Good, one clear idea", "Excellent, one idea you see at once"],
     },
+    photograph: yesNo("Is this a photograph of a real scene? Not a painting, drawing, map, diagram, or a picture from a microscope, telescope or satellite."),
     border: yesNo("Is there a paper border, a mount, or a printed caption around the photo?"),
     upsetting: yesNo("Could this photo upset people? For example nudity, violence, death, or people shown in a demeaning way."),
   });
@@ -98,12 +99,19 @@ export function decide(answers: Record<string, any>): Judgment {
   if (mains.some((main) => main.choice !== element)) problems.push("the answer changes with the order of the choices");
   if (sure < MIN_SURE) problems.push("no single element clearly wins");
   if (strength < MIN_STRENGTH) problems.push("the composition isn't strong enough");
+  if (answers.photograph.noul < 1 - MAX_DOUBT) problems.push("it may not be a photograph");
   if (answers.border.noul > MAX_DOUBT) problems.push("it has a border");
   if (answers.upsetting.noul > MAX_DOUBT) problems.push("it could upset people");
 
   const otherElements = ELEMENTS.filter((other) => other !== element && answers[`has-${other}`].noul >= PRESENT);
   if (otherElements.length > ELEMENTS.length - 4) problems.push("too much is going on"); // 3 wrong choices have to be left
   return { element, otherElements, sure, strength, problems };
+}
+
+/** The clearest photo first. But photos from one source go before all others, so every source gets a turn. */
+export function bestFirst<Seen extends { source: string; judgment: Judgment }>(seen: Seen[], turn: string): Seen[] {
+  const score = ({ source, judgment }: Seen) => judgment.sure * judgment.strength + (source === turn ? 100 : 0);
+  return [...seen].sort((a, b) => score(b) - score(a));
 }
 
 /** Another model plays the photo like a visitor: 4 choices, no hints. */

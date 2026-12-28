@@ -103,7 +103,14 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - `/design` and `/review` exist only in development.
 
 ## Where photos come from
-Mix eras and sources, so a week doesn't look like one collection. Counted Dec 2026:
+Mix eras and sources, from the first photos to today, so a week doesn't look like one collection.
+The nightly search gives every source a turn. It gets most photos through Wikimedia Commons, because
+the Art Institute of Chicago's images and the Library of Congress's search don't answer GitHub (tested
+Dec 2026). Counted Dec 2026:
+- Wikimedia Commons, featured pictures: 2,280 CC0 or CC BY and big enough. Voted the best, mostly modern.
+- Wikimedia Commons, large format masters: 2,932 by Atget, Ansel Adams (only his National Park Service
+  photos), W. H. Jackson and O'Sullivan. Chris loves this kind of photography.
+- Wikimedia Commons, FSA/OWI: 2,980 big scans with a link to their Library of Congress page.
 - Library of Congress, FSA/OWI: 171,512 negatives, 1935-44. Listed as "no known
   restrictions", which is allowed.
 - Art Institute of Chicago: 4,224 public domain photographs, but only 470 from 1900 on.
