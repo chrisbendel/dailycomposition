@@ -45,6 +45,11 @@
   --control-height: 3.5rem;
   --header-height: 3rem;
   --reading-width: 40rem;
+  /* The header and the gallery are as wide as a 3:2 photo of the day, the most common wide shape.
+     Not as wide as today's photo, because then the header would move from day to day. */
+  --site-width: max(var(--reading-width), var(--photo-max-height) * 3 / 2);
+  /* Empty space left and right. On a wide screen it grows, so what's in between stays in the middle. */
+  --gutter: max(var(--space-3), (100% - var(--site-width)) / 2);
   --thumbnail-min: 9rem;
   --gallery-row: 7rem; /* two wide photos next to each other on a phone */
   --panel-min-height: 14rem; /* room for the words, so the photo never moves */
@@ -60,6 +65,7 @@
 @media (min-width: 900px) {
   :root {
     --gallery-row: 11rem;
+    --gutter: max(var(--space-4), (100% - var(--site-width)) / 2);
   }
 }
 
