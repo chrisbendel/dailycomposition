@@ -54,7 +54,8 @@ GitHub also looks for photos by itself, every night around 03:17 UTC
 
 Every night another source goes first, so old and new photos mix. The best one is added to `main`, which starts a normal deploy. At the next midnight UTC it
 becomes the photo of the day. Some nights find nothing, and then an older photo that was never used
-gets its turn. If a source is down or blocks GitHub, the search tries the same page again the next
+gets its turn. After a week without a new photo, the run fails on purpose, so GitHub sends an email.
+If a source is down or blocks GitHub, the search tries the same page again the next
 night. The rules a photo has to pass are at the top of
 `scripts/judge.ts`. To take a photo off the site, set its `status` to `rejected` and merge that.
 

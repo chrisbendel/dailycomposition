@@ -110,6 +110,15 @@ describe("POST /api/responses", () => {
     expect(row).toMatchObject({ photo_id: "a", choice: "framing", correct: 1, response_ms: 1234, is_first: 1 });
   });
 
+  it("says what else is in the photo, but only after answering, and at most two things", async () => {
+    await addPhoto("busy", { others: ["light", "layering", "pattern"] });
+    const date = await useOnDay("busy", 1);
+    expect(await (await api(`/api/days/${date}`)).text()).not.toMatch(/light|layering|pattern/);
+
+    const response = await api("/api/responses", { body: { ...answer, photoId: "busy" } });
+    expect((await response.json<Reveal>()).alsoHere).toEqual(["light", "layering"]);
+  });
+
   it("marks a wrong answer as wrong", async () => {
     const response = await api("/api/responses", { body: { ...answer, choice: await wrongChoice() } });
     expect(await response.json<Reveal>()).toMatchObject({ correct: false, primaryElement: "framing" });

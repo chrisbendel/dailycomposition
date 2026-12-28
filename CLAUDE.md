@@ -34,8 +34,10 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   lights in the bottom right corner (`ColorSwitch.tsx`). It's for every page, lessons too, and
   remembered in the browser. It's an experiment (#10).
 - Photo on top, choices as plain words below. No tapping on the photo of the day.
-- The reveal is a small lesson: one idea, two sentences, one thing to try. The photo of the day
-  stays untouched. Drawn shapes on top were tried and removed (#11).
+- The reveal is a small lesson: one idea, two sentences, one thing to try. The first sentence says
+  what in the photo does the work, the second what that makes you feel or where your eye goes. "It
+  feels calm" is enough, don't force drama. Small gray text names at most two other elements that
+  may be there too. The photo of the day stays untouched. Drawn shapes on top were tried and removed (#11).
 - In a lesson, a photo can be changed or drawn on, but people try it themselves before they see
   our reading. Our reading is one of several, never the right answer.
 - A round ends without a button. The header is enough to go somewhere else.

@@ -22,6 +22,7 @@ export type CatalogPhoto = {
   licenseProof?: string;
   altText: string;
   primaryElement: Element;
+  /** What else may be in the photo, strongest first. Never one of the choices. */
   otherElements: Element[];
   explanation: string;
   fieldCue: string;
@@ -72,6 +73,8 @@ export type Reveal = {
   choice: Element;
   correct: boolean;
   primaryElement: Element;
+  /** What else may be in the photo, strongest first. At most two. */
+  alsoHere: Element[];
   explanation: string;
   fieldCue: string;
   /** null until enough people have answered. */

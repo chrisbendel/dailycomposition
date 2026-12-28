@@ -103,7 +103,9 @@ export function decide(answers: Record<string, any>): Judgment {
   if (answers.border.noul > MAX_DOUBT) problems.push("it has a border");
   if (answers.upsetting.noul > MAX_DOUBT) problems.push("it could upset people");
 
-  const otherElements = ELEMENTS.filter((other) => other !== element && answers[`has-${other}`].noul >= PRESENT);
+  // Strongest first, because the site only names the first two.
+  const present = (other: Element) => answers[`has-${other}`].noul;
+  const otherElements = ELEMENTS.filter((other) => other !== element && present(other) >= PRESENT).sort((a, b) => present(b) - present(a));
   if (otherElements.length > ELEMENTS.length - 4) problems.push("too much is going on"); // 3 wrong choices have to be left
   return { element, otherElements, sure, strength, problems };
 }
@@ -136,7 +138,7 @@ export function write(image: string, element: Element): Texts | null {
     WRITER,
     `This photo teaches beginners one idea about composition. The idea: ${ELEMENT_LABELS[element]}. ${MEANING[element]}.
 Reply with only JSON, with these three texts in plain, simple English:
-"explanation": exactly two short sentences on why this idea makes this photo work. Say only what is clearly visible.
+"explanation": exactly two short sentences. The first says what in this photo shows the idea. Name only what is clearly visible. The second says what that does to the person looking: a feeling, like "It feels calm", or where the eye goes. Keep it modest, not dramatic. Don't write the words "the idea" or "the viewer".
 "fieldCue": one small thing to try outside with a camera, under 15 words, starting with a lowercase verb and ending with a period.
 "altText": one sentence that says what is in the photo, for someone who can't see it. Don't mention composition, and don't hint at the idea.`,
     image,
@@ -145,7 +147,7 @@ Reply with only JSON, with these three texts in plain, simple English:
   if (!texts) return null;
 
   const { honest } = askJudge(`${texts.altText} ${texts.explanation}`, [image], {
-    honest: yesNo("Is everything this text describes really visible in the photo?"),
+    honest: yesNo("Is every object and shape this text describes really visible in the photo? What it says about feelings doesn't count."),
   });
   return honest.noul >= 0.5 ? texts : null;
 }

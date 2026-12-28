@@ -10,15 +10,18 @@ type Props = {
   photoId?: string;
 };
 
-/** The reveal: why it works, what to try, how others voted, and who made the photo. */
+/** The reveal: why it works, what else is there, what to try, how others voted, and who made the photo. */
 export function RevealPanel({ reveal, photoId }: Props) {
-  const { credit, votes } = reveal;
+  const { alsoHere, credit, votes } = reveal;
   const agreed = votes?.counts.find((count) => count.element === reveal.primaryElement)?.votes ?? 0;
 
   return (
     <>
       <p>{reveal.explanation}</p>
       <div className={styles.quiet}>
+        {alsoHere.length > 0 && (
+          <p>You may also see: {alsoHere.map((element) => ELEMENT_LABELS[element].toLowerCase()).join(", ")}.</p>
+        )}
         <p>Try this outside: {reveal.fieldCue}</p>
         {votes && (
           <p>

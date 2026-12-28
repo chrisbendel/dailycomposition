@@ -196,6 +196,7 @@ function toReveal(photo: CatalogPhoto, choice: Element): Reveal {
     choice,
     correct: choice === photo.primaryElement,
     primaryElement: photo.primaryElement,
+    alsoHere: photo.otherElements.slice(0, 2),
     explanation: photo.explanation,
     fieldCue: photo.fieldCue,
     votes: null,
