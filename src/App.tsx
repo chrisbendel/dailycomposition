@@ -39,8 +39,7 @@ export function App() {
     <>
       <Header />
       <Page path={path} />
-      {/* Lessons are about light and dark, so they stay black and white. */}
-      {!path.startsWith("/lessons") && <ColorSwitch />}
+      <ColorSwitch />
     </>
   );
 }

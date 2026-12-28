@@ -10,11 +10,9 @@ const STORAGE_KEY = "color";
 export function ColorSwitch() {
   const [inColor, setInColor] = useState(readChoice);
 
-  // Before the browser paints, so a photo never flashes in the wrong version. Pages without the
-  // switch, like the lessons, are always black and white, so leaving takes the color away.
+  // Before the browser paints, so a photo never flashes in the wrong version.
   useLayoutEffect(() => {
     document.documentElement.toggleAttribute("data-color", inColor);
-    return () => document.documentElement.removeAttribute("data-color");
   }, [inColor]);
 
   function handleClick() {
