@@ -45,6 +45,9 @@
   --control-height: 3.5rem;
   --header-height: 3rem;
   --reading-width: 40rem;
+  --site-width: 68rem; /* the header and the gallery don't get wider than this */
+  /* Empty space left and right. On a wide screen it grows, so what's in between stays in the middle. */
+  --gutter: max(var(--space-3), (100% - var(--site-width)) / 2);
   --thumbnail-min: 9rem;
   --gallery-row: 7rem; /* two wide photos next to each other on a phone */
   --panel-min-height: 14rem; /* room for the words, so the photo never moves */
@@ -60,6 +63,7 @@
 @media (min-width: 900px) {
   :root {
     --gallery-row: 11rem;
+    --gutter: max(var(--space-4), (100% - var(--site-width)) / 2);
   }
 }
 

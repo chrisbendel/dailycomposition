@@ -1,7 +1,7 @@
 .page {
   display: grid;
   gap: var(--space-5);
-  padding: var(--space-3);
+  padding: var(--space-3) var(--gutter);
 }
 
 .heading {
@@ -9,10 +9,4 @@
   font-size: var(--text-m);
   font-weight: var(--weight-strong);
   line-height: var(--line-tight);
-}
-
-@media (min-width: 900px) {
-  .page {
-    padding: var(--space-3) var(--space-4);
-  }
 }
