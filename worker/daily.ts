@@ -36,7 +36,7 @@ export function findSavedPhoto(db: D1Database, date: string): Promise<PhotoRow |
 }
 
 async function saveNewPick(db: D1Database, date: string): Promise<void> {
-  // Photos that were never used come first, then the one used longest ago.
+  // The newest photo that was never used comes first. If there is none, the one used longest ago.
   // The ON CONFLICT part only replaces a pick that is no longer approved.
   await db
     .prepare(
@@ -46,7 +46,7 @@ async function saveNewPick(db: D1Database, date: string): Promise<void> {
          LEFT JOIN daily_photos AS used ON used.photo_id = photos.id
         WHERE photos.status = 'approved'
         GROUP BY photos.id
-        ORDER BY MAX(used.date) IS NOT NULL, MAX(used.date), RANDOM()
+        ORDER BY MAX(used.date) IS NOT NULL, MAX(used.date), photos.id DESC
         LIMIT 1
        ON CONFLICT (date) DO UPDATE SET photo_id = excluded.photo_id
         WHERE daily_photos.photo_id NOT IN (SELECT id FROM photos WHERE status = 'approved')`,

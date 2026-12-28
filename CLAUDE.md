@@ -83,7 +83,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - One daily photo is the heart of the site. Past days pile up in `/past`, a gallery
   where every photo keeps its own shape. No photo can be seen through the API before its day.
 - The daily photo changes at midnight UTC (a cron trigger) and is saved per date in
-  `daily_photos`.
+  `daily_photos`. The newest unused photo goes first, so last night's find is today's photo. Older
+  ones only fill the days without a new one. The search has to keep going without Chris.
 - Lessons (`src/lessons/`) teach, the daily photo tests. The order is: compare, read why, try it,
   practice mixed with other elements, go outside (#23 has the research). Each lesson is a normal
   page. No lesson editor or general system until a second lesson needs it.
