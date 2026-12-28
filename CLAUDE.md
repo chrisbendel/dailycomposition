@@ -13,7 +13,7 @@ A small site that trains the owner to recognize photo composition. Read
   One exception, chosen by Chris: the nightly photo search adds its photo to `main` by itself.
 - Chris is learning: clear, boring code over clever code. Explain new dependencies.
 - After each piece of work, say in a few sentences what was built and which 1-2 files to read.
-- Out of scope for v1: accounts, submissions, comments, AI grading. Don't block them either.
+- Out of scope for v1: submissions, comments, AI grading. Don't block them either.
 
 ## Must cost nothing
 Cloudflare Workers Free plan only. Limits (check the docs again before relying on
@@ -89,6 +89,9 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   same license rules. Two photos to compare have the same shape, so neither one looks more important.
 - Open and read every source before a lesson cites it. Say what is evidence and what is opinion.
 - Public totals count first answers only. Progress will count every answer.
+- Accounts are optional and only a passkey (#14): no email, name or password. Playing never needs one.
+  Signing in puts the account's player ID in the player cookie, so that ID is a secret: never send
+  it to the browser any other way, and never log it.
 - Styles use tokens from `src/styles/tokens.css`, never one-off values.
 - `/design` and `/review` exist only in development.
 

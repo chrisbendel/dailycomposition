@@ -23,6 +23,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.1",
     "hono": "^5.0.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

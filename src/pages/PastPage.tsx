@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { PastDay } from "../../shared/types.ts";
 import { errorMessage, getPastDays } from "../api.ts";
 import { ContactSheet } from "../components/ContactSheet.tsx";
+import { KeepHistory } from "../components/KeepHistory.tsx";
 import { Message } from "../components/Message.tsx";
 import { longDate } from "../dates.ts";
 import styles from "./PastPage.module.css";
@@ -31,6 +32,8 @@ export function PastPage() {
         <main className={styles.page}>
           {/* The header already says it. */}
           <h1 className="visually-hidden">Past days</h1>
+          {/* Another history has other answered days, so load the list again. */}
+          <KeepHistory onChange={() => setAttempt((count) => count + 1)} />
           <ContactSheet
             items={days.map((day) => ({
               ...day,

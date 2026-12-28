@@ -5,6 +5,7 @@ import type { DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts
 import { findSavedPhoto, getDailyPhoto, utcDate } from "./daily.ts";
 import { getPastDays } from "./days.ts";
 import { saveFlag } from "./flags.ts";
+import { account } from "./passkeys.ts";
 import { getReleasedPhoto, getChoices, toQuestion } from "./photos.ts";
 import { ensurePlayer, readPlayerId } from "./player.ts";
 import { buildReveal, findChoiceOnDate, findFirstChoice, parseAnswer, saveAnswer } from "./responses.ts";
@@ -17,10 +18,16 @@ const limitBody = bodyLimit({
   onError: (c) => c.json({ error: "Request is too large" }, 413),
 });
 
-// There are no accounts, so the internet address is all we have to count by. It isn't saved.
-const limitAnswers = createMiddleware<{ Bindings: Env }>(async (c, next) => {
+// A passkey is about 1 kB, but some devices send more.
+const limitPasskeyBody = bodyLimit({
+  maxSize: 16 * 1024,
+  onError: (c) => c.json({ error: "Request is too large" }, 413),
+});
+
+// Most people have no account, so the internet address is all we have to count by. It isn't saved.
+const limitRequests = createMiddleware<{ Bindings: Env }>(async (c, next) => {
   const { success } = await c.env.ANSWER_LIMIT.limit({ key: c.req.header("CF-Connecting-IP") ?? "unknown" });
-  if (!success) return c.json({ error: "That's a lot of answers. Wait a minute." }, 429);
+  if (!success) return c.json({ error: "That's a lot at once. Wait a minute." }, 429);
   await next();
 });
 
@@ -60,7 +67,7 @@ app.get("/api/days/:date", async (c) => {
   return c.json<DailyResponse>({ date, question: toQuestion(photo), reveal });
 });
 
-app.post("/api/responses", limitAnswers, limitBody, async (c) => {
+app.post("/api/responses", limitRequests, limitBody, async (c) => {
   const answer = parseAnswer(await c.req.json().catch(() => null));
   if (!answer) return c.json({ error: "Invalid answer" }, 400);
 
@@ -75,12 +82,15 @@ app.post("/api/responses", limitAnswers, limitBody, async (c) => {
   return c.json<Reveal>(await buildReveal(c.env.DB, photo, answer.choice));
 });
 
-app.post("/api/flags", limitAnswers, limitBody, async (c) => {
+app.post("/api/flags", limitRequests, limitBody, async (c) => {
   const { photoId } = ((await c.req.json().catch(() => null)) ?? {}) as { photoId?: unknown };
   const playerId = readPlayerId(c);
   const saved = playerId && typeof photoId === "string" && (await saveFlag(c.env.DB, photoId, playerId, new Date()));
   return saved ? c.body(null, 204) : c.json({ error: "Answer the photo first" }, 400);
 });
+
+app.post("/api/account/*", limitRequests, limitPasskeyBody);
+app.route("/api/account", account);
 
 // The images, straight from R2. The database only knows their file names.
 app.get("/photos/:name", async (c) => {

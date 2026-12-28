@@ -103,3 +103,6 @@ export type PastDay = {
 };
 
 export type PastDaysResponse = { days: PastDay[] };
+
+/** Signed in means that this player has a passkey. */
+export type Account = { signedIn: boolean };
