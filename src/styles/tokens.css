@@ -17,6 +17,11 @@
   --accent: #e0a84e;
   --error: #ee8a7a;
 
+  /* The three lights of the color switch */
+  --light-red: #f0483c;
+  --light-green: #35b558;
+  --light-blue: #4470f5;
+
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --text-s: 0.8125rem;
   --text-m: 1rem;
@@ -45,10 +50,11 @@
   --panel-min-height: 14rem; /* room for the words, so the photo never moves */
   --photo-max-height: min(66dvh, 100dvh - var(--header-height) - var(--panel-min-height));
 
-  /* Black and white, so shapes and light do the talking. Color photos have a switch. */
+  /* Black and white, so shapes and light do the talking. The switch in the corner turns it off. */
   --photo-filter: grayscale(1);
 
   --time-fast: 150ms;
+  --time-slow: 600ms; /* color fading in and out */
 }
 
 @media (min-width: 900px) {
@@ -60,5 +66,11 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --time-fast: 0ms;
+    --time-slow: 0ms;
   }
+}
+
+/* Set by ColorSwitch.tsx. Not "none", because that can't fade. */
+:root[data-color] {
+  --photo-filter: grayscale(0);
 }

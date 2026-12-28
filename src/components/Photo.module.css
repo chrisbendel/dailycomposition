@@ -11,16 +11,13 @@
   background: var(--neutral-1);
 }
 
-.image,
-.imageInColor {
+.image {
   display: block;
   width: 100%;
   height: 100%;
   user-select: none;
-}
-
-.image {
   filter: var(--photo-filter);
+  transition: filter var(--time-slow);
 }
 
 .failed {

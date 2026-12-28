@@ -5,9 +5,7 @@ import styles from "./Photo.module.css";
 
 type Props = {
   question: Pick<Question, "file" | "width" | "height" | "altText">;
-  onLoad?: (image: HTMLImageElement) => void;
-  /** Shows the photo as it was made, instead of in black and white. */
-  inColor?: boolean;
+  onLoad?: () => void;
   /** How wide the photo is on the page, so the browser can pick the right file. */
   sizes?: string;
   /** For photos further down a page: waits until you're almost there. */
@@ -16,7 +14,7 @@ type Props = {
   children?: ReactNode;
 };
 
-export function Photo({ question, onLoad, inColor, sizes = "100vw", lazy, children }: Props) {
+export function Photo({ question, onLoad, sizes = "100vw", lazy, children }: Props) {
   const [failed, setFailed] = useState(false);
   const { file, width, height, altText } = question;
 
@@ -35,7 +33,7 @@ export function Photo({ question, onLoad, inColor, sizes = "100vw", lazy, childr
           </div>
         ) : (
           <img
-            className={inColor ? styles.imageInColor : styles.image}
+            className={styles.image}
             src={`/photos/${file}-1600.webp`}
             srcSet={`/photos/${file}-800.webp ${Math.round(width / 2)}w, /photos/${file}-1600.webp ${width}w`}
             sizes={sizes}
@@ -44,7 +42,7 @@ export function Photo({ question, onLoad, inColor, sizes = "100vw", lazy, childr
             height={height}
             alt={altText}
             draggable={false}
-            onLoad={(event) => onLoad?.(event.currentTarget)}
+            onLoad={onLoad}
             onError={() => setFailed(true)}
           />
         )}
