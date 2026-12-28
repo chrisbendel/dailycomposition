@@ -2,6 +2,18 @@
   padding: var(--space-3);
 }
 
+/* Next to each other if there's space, otherwise on two lines. */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  margin-bottom: var(--space-2);
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+}
+
 @media (min-width: 900px) {
   .page {
     padding: var(--space-3) var(--space-4);

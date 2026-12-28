@@ -44,7 +44,7 @@ export function KeepHistory({ onChange }: { onChange: () => void }) {
   if (!account || (!account.signedIn && !browserSupportsWebAuthn())) return null;
 
   return (
-    <div className={styles.line}>
+    <div>
       <p role="status">
         {step === "deleted" && "Your history is deleted. You can remove the passkey from your device too."}
 

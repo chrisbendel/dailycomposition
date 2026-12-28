@@ -37,6 +37,10 @@
   filter: var(--photo-filter);
 }
 
+.highlight {
+  color: var(--neutral-5);
+}
+
 @media (hover: hover) {
   .item:hover {
     color: var(--neutral-5);
