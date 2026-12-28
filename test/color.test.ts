@@ -22,4 +22,9 @@ describe("telling color photos from black and white ones", () => {
   it("sees a photo that is blue all over as color", () => {
     expect(hasColor(picture([100, 120, 140], [150, 170, 190]))).toBe(true);
   });
+
+  it("sees a brown photo with a bit of blue water as color", () => {
+    const rock: Color[] = Array.from({ length: 19 }, () => [120, 105, 95]);
+    expect(hasColor(picture(...rock, [90, 95, 98]))).toBe(true);
+  });
 });

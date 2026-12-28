@@ -1,13 +1,14 @@
 /*
  * Tells a color photo from a black and white one, so only color photos get the color switch.
  * Old prints are rarely pure gray: the paper turned brown or yellow. But they have one tint all
- * over. A color photo has several, or it's bluish, which old paper never is.
+ * over, and it's never blue. So a photo has color if part of it is bluish, or if it has several tints.
  *
- * The limits come from comparing the photos in the catalog by eye. A wrong guess is harmless:
+ * The limits come from measuring the photos in the catalog in Chrome. A wrong guess is harmless:
  * the switch is missing, or it shows the tint of the paper.
  */
-const MAX_STRAY = 2.1;
-const MAX_BLUE = 5;
+const BLUISH = 4; // how much more blue than red, out of 255
+const MIN_BLUISH_SHARE = 0.03;
+const MAX_STRAY = 3;
 
 /** Takes red, green, blue and opacity for every pixel. */
 export function hasColor(data: Uint8ClampedArray): boolean {
@@ -17,11 +18,13 @@ export function hasColor(data: Uint8ClampedArray): boolean {
     pixels.push({ redGreen: data[index] - data[index + 1], greenBlue: data[index + 1] - data[index + 2] });
   }
 
+  const bluish = pixels.filter((pixel) => -(pixel.redGreen + pixel.greenBlue) > BLUISH);
+  if (bluish.length / pixels.length > MIN_BLUISH_SHARE) return true;
+
   // The tint of the whole photo.
   const redGreen = average(pixels.map((pixel) => pixel.redGreen));
   const greenBlue = average(pixels.map((pixel) => pixel.greenBlue));
   const strength = Math.hypot(redGreen, greenBlue);
-  if (-(redGreen + greenBlue) > MAX_BLUE) return true; // more blue than red
 
   // How far pixels are from that tint. Paler or stronger is fine, another color isn't.
   const stray = pixels.map((pixel) =>
