@@ -126,21 +126,6 @@ describe("passkeys", () => {
     expect(await browser.todaysChoice()).toBe("framing");
   });
 
-  it("deletes everything about me, and nothing about others", async () => {
-    const [browser, device, stranger] = [new Browser(), new FakeDevice(), new Browser()];
-    for (const each of [browser, stranger]) {
-      await each.send("/api/responses", answer("a"));
-      await each.send("/api/flags", { photoId: "a" });
-    }
-    await browser.register(device);
-    await browser.send("/api/account/delete", {});
-
-    expect(await count("passkeys")).toBe(0);
-    for (const table of ["players", "responses", "flags"]) expect(await count(table)).toBe(1);
-    expect((await browser.signIn(device)).status).toBe(400);
-    expect(await stranger.todaysChoice()).toBe("framing");
-  });
-
   it("allows one passkey per player", async () => {
     const browser = new Browser();
     await browser.register(new FakeDevice());

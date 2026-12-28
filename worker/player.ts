@@ -61,20 +61,7 @@ export async function mergePlayers(db: D1Database, fromId: string, toId: string)
       .bind(toId),
     // Skips photos that both flagged. The leftovers go with the old player.
     db.prepare("UPDATE OR IGNORE flags SET player_id = ? WHERE player_id = ?").bind(toId, fromId),
-    ...deleteStatements(db, fromId),
+    db.prepare("DELETE FROM flags WHERE player_id = ?").bind(fromId),
+    db.prepare("DELETE FROM players WHERE id = ?").bind(fromId),
   ]);
-}
-
-/** Deletes a player and everything we know about them. */
-export async function deletePlayer(db: D1Database, id: string): Promise<void> {
-  await db.batch(deleteStatements(db, id));
-}
-
-function deleteStatements(db: D1Database, id: string): D1PreparedStatement[] {
-  return [
-    db.prepare("DELETE FROM passkeys WHERE player_id = ?").bind(id),
-    db.prepare("DELETE FROM flags WHERE player_id = ?").bind(id),
-    db.prepare("DELETE FROM responses WHERE player_id = ?").bind(id),
-    db.prepare("DELETE FROM players WHERE id = ?").bind(id),
-  ];
 }

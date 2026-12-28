@@ -10,7 +10,7 @@ import { Hono, type Context } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { Account } from "../shared/types.ts";
 import { utcDate } from "./daily.ts";
-import { deletePlayer, ensurePlayer, forgetPlayer, mergePlayers, readPlayerId, rememberPlayer } from "./player.ts";
+import { ensurePlayer, forgetPlayer, mergePlayers, readPlayerId, rememberPlayer } from "./player.ts";
 
 /*
  * Signing in with a passkey, to keep your history on more than one device.
@@ -100,7 +100,7 @@ account.post("/login", async (c) => {
   const passkey = await c.env.DB.prepare("SELECT player_id, public_key FROM passkeys WHERE id = ?")
     .bind(response.id)
     .first<{ player_id: string; public_key: number[] }>();
-  if (!passkey) return c.json({ error: "We don't know this passkey. Its history may be deleted." }, 400);
+  if (!passkey) return c.json({ error: "We don't know this passkey" }, 400);
 
   const site = siteOf(c);
   const result = await verifyAuthenticationResponse({
@@ -124,13 +124,6 @@ account.post("/login", async (c) => {
 });
 
 account.post("/logout", (c) => {
-  forgetPlayer(c);
-  return c.json<Account>({ signedIn: false });
-});
-
-account.post("/delete", async (c) => {
-  const playerId = readPlayerId(c);
-  if (playerId) await deletePlayer(c.env.DB, playerId);
   forgetPlayer(c);
   return c.json<Account>({ signedIn: false });
 });

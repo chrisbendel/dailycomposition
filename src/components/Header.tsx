@@ -1,6 +1,7 @@
 import { followLink, usePath } from "../router.ts";
 import { DayNav } from "./DayNav.tsx";
 import styles from "./Header.module.css";
+import { SignIn } from "./SignIn.tsx";
 
 /** Always there: the logo leads to today's photo, and on a past day you can step to its neighbors. */
 export function Header() {
@@ -30,6 +31,7 @@ export function Header() {
         >
           Past days
         </a>
+        <SignIn className={styles.link} />
       </nav>
     </header>
   );

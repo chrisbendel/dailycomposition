@@ -1,0 +1,40 @@
+.unknown {
+  visibility: hidden;
+}
+
+/* Right below the link that opens it. */
+.dialog {
+  width: min(20rem, 100vw - 2 * var(--space-3));
+  margin: var(--header-height) var(--space-3) auto auto;
+  padding: 0; /* so every click inside is on the content */
+  border: var(--line-thin) solid var(--neutral-2);
+  border-radius: var(--radius-s);
+  background: var(--neutral-1);
+  color: var(--neutral-5);
+  font-size: var(--text-s);
+}
+
+.dialog::backdrop {
+  background: none;
+}
+
+.content {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.quiet {
+  color: var(--neutral-4);
+  text-align: center;
+}
+
+.error {
+  color: var(--error);
+}
+
+@media (min-width: 900px) {
+  .dialog {
+    margin-right: var(--space-4);
+  }
+}

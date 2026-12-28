@@ -34,8 +34,6 @@ export const getAccount = () => request<Account>("/api/account");
 
 export const signOut = () => post<Account>("/api/account/logout");
 
-export const deleteHistory = () => post<Account>("/api/account/delete");
-
 export function errorMessage(error: unknown): string {
   return error instanceof ApiError ? error.message : "Couldn't reach the server. Check your connection.";
 }

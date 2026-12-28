@@ -132,14 +132,13 @@ pretend past days, so that page isn't empty.
 ## Keep your history on all your devices
 
 Nobody needs an account. Your answers belong to a random player ID in a cookie, so they stay in one
-browser. "Sign in" on "Past days" uses your passkey: a key that your device keeps, and that you unlock
+browser. "Sign in" in the header uses your passkey: a key that your device keeps, and that you unlock
 with your face, finger or PIN. If you don't have one yet, it offers to create it. Sign in on another
 device, and your answers are there too.
 
 - We save only the public half of the key. No name, no email, no password.
 - Answers you gave before signing in come along. If you answered a photo on both devices, the
   earliest answer counts.
-- "Delete your history" removes your answers, flags and passkey right away.
 - Apple and Google copy a passkey to your other devices with the same account. Anywhere else, choose
   to use a phone in the sign-in window, and scan the QR code.
 - There's no email, so there's no way to recover a lost passkey. Phones and password managers
