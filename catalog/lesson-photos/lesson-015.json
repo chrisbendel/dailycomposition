@@ -1,0 +1,19 @@
+{
+  "id": "lesson-015",
+  "file": "lesson-015",
+  "imageUrl": "https://openaccess-cdn.clevelandart.org/2002.50/2002.50_print.jpg",
+  "crop": {
+    "left": 136,
+    "top": 61,
+    "width": 3121,
+    "height": 2563
+  },
+  "width": 1600,
+  "height": 1314,
+  "title": "Hemlock Forest, Lehigh Valley Railroad, c. 1895",
+  "creator": "William H. Rau",
+  "sourceUrl": "https://clevelandart.org/art/2002.50",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "A railroad through a forest of tall evergreens."
+}

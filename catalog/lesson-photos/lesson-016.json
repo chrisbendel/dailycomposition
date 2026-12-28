@@ -1,0 +1,19 @@
+{
+  "id": "lesson-016",
+  "file": "lesson-016",
+  "imageUrl": "https://openaccess-cdn.clevelandart.org/2006.4/2006.4_print.jpg",
+  "crop": {
+    "left": 48,
+    "top": 61,
+    "width": 3298,
+    "height": 2822
+  },
+  "width": 1600,
+  "height": 1369,
+  "title": "Winter Trees Reflected in a Pond, 1841–42",
+  "creator": "William Henry Fox Talbot",
+  "sourceUrl": "https://clevelandart.org/art/2006.4",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "altText": "Bare trees at the edge of a pond."
+}
