@@ -12,7 +12,7 @@ export function Credit({ credit }: { credit: Reveal["credit"] }) {
       <a href={credit.licenseUrl} target="_blank" rel="noreferrer">
         {credit.license}
       </a>
-      {CC_BY.test(credit.licenseUrl) && ", shown in black and white"})
+      {CC_BY.test(credit.licenseUrl) && ", black and white version by us"})
     </>
   );
 }

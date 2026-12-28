@@ -45,7 +45,7 @@
   --panel-min-height: 14rem; /* room for the words, so the photo never moves */
   --photo-max-height: min(66dvh, 100dvh - var(--header-height) - var(--panel-min-height));
 
-  /* Black and white, so shapes and light do the talking. Set to "none" for color. */
+  /* Black and white, so shapes and light do the talking. Color photos have a switch. */
   --photo-filter: grayscale(1);
 
   --time-fast: 150ms;

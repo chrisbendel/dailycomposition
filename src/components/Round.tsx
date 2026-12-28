@@ -4,6 +4,7 @@ import type { Answer, Question, Reveal } from "../../shared/types.ts";
 import { errorMessage, sendAnswer } from "../api.ts";
 import { Button } from "./Button.tsx";
 import { Choices } from "./Choices.tsx";
+import { hasColor } from "./color.ts";
 import { Photo } from "./Photo.tsx";
 import { RevealPanel } from "./RevealPanel.tsx";
 import styles from "./Round.module.css";
@@ -32,13 +33,17 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, next }: Pr
   const [reveal, setReveal] = useState<Reveal | null>(savedReveal);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [canSwitch, setCanSwitch] = useState(false);
+  const [inColor, setInColor] = useState(false); // every photo starts in black and white
   const headingRef = useRef<HTMLHeadingElement>(null);
   const chooseStartedAt = useRef(0);
 
-  function handlePhotoLoad() {
-    if (step !== "loading") return;
-    chooseStartedAt.current = performance.now();
-    setStep("choose");
+  function handlePhotoLoad(image: HTMLImageElement) {
+    if (step === "loading") {
+      chooseStartedAt.current = performance.now();
+      setStep("choose");
+    }
+    setCanSwitch(hasColor(readPixels(image)));
   }
 
   // Move focus along with the steps, so screen readers read the new heading and
@@ -65,7 +70,14 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, next }: Pr
 
   return (
     <main className={styles.round}>
-      <Photo question={question} onLoad={handlePhotoLoad} />
+      <div className={styles.photo}>
+        <Photo question={question} onLoad={handlePhotoLoad} inColor={inColor} />
+        {canSwitch && (
+          <button className={styles.colorSwitch} onClick={() => setInColor(!inColor)}>
+            {inColor ? "Show in black and white" : "Show in color"}
+          </button>
+        )}
+      </div>
 
       <div className={styles.panel}>
         {step === "choose" && (
@@ -100,4 +112,16 @@ export function Round({ question, savedReveal, onAnswer = sendAnswer, next }: Pr
       </div>
     </main>
   );
+}
+
+/** A tiny copy of the photo is enough to see if it has color, and it averages out the grain. */
+function readPixels(image: HTMLImageElement): Uint8ClampedArray {
+  const size = 32;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d")!;
+  context.imageSmoothingQuality = "high";
+  context.drawImage(image, 0, 0, size, size);
+  return context.getImageData(0, 0, size, size).data;
 }

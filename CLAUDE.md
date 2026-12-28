@@ -30,7 +30,9 @@ many ran, on which model, and how many tokens they used.
 The photo is everything. Quiet page, as few controls and words as possible.
 Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
 shapes of light and dark before you see the subject. Never copy its art or text.
-- Photos are always shown in black and white (`--photo-filter`). No color toggle.
+- Every photo starts in black and white (`--photo-filter`). A color photo of the day has a small
+  "Show in color" link below it. The choice isn't remembered. It's an experiment (#10): the link is in
+  `Round.tsx`, and `src/components/color.ts` decides which photos get it.
 - Photo on top, choices as plain words below. No tapping on the photo of the day.
 - The reveal is a small lesson: one idea, two sentences, one thing to try. The photo of the day
   stays untouched. Drawn shapes on top were tried and removed (#11).

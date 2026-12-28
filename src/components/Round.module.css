@@ -3,6 +3,29 @@
   gap: var(--space-4);
 }
 
+.photo {
+  position: relative;
+}
+
+/* Sits in the gap below the photo, so nothing moves when it appears. */
+.colorSwitch {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  width: fit-content;
+  height: var(--space-4);
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  cursor: pointer;
+}
+
 .panel {
   display: grid;
   align-content: start;
