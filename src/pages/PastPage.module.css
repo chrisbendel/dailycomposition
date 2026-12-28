@@ -1,5 +1,14 @@
 .page {
+  display: grid;
+  gap: var(--space-5);
   padding: var(--space-3);
+}
+
+.heading {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-tight);
 }
 
 @media (min-width: 900px) {

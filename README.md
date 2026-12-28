@@ -129,6 +129,25 @@ doesn't make an exception for localhost, so there it would forget you.
 will only ever get photos marked `"status": "approved"`. They also fill in a few
 pretend past days, so that page isn't empty.
 
+## Keep your history on all your devices
+
+Nobody needs an account. Your answers belong to a random player ID in a cookie, so they stay in one
+browser. "Sign in" in the header uses your passkey: a key that your device keeps, and that you unlock
+with your face, finger or PIN. If you don't have one yet, it offers to create it. Sign in on another
+device, and your answers are there too.
+
+- We save only the public half of the key. No name, no email, no password.
+- Answers you gave before signing in come along. If you answered a photo on both devices, the
+  earliest answer counts.
+- Apple and Google copy a passkey to your other devices with the same account. Anywhere else, choose
+  to use a phone in the sign-in window, and scan the QR code.
+- There's no email, so there's no way to recover a lost passkey. Phones and password managers
+  usually keep a copy for you.
+- A passkey belongs to one address. The live site, each preview and your computer all need their own.
+
+`worker/passkeys.ts` is the server side and `src/passkey.ts` the browser side. Checking a passkey is easy
+to get wrong, so [SimpleWebAuthn](https://simplewebauthn.dev) does that part.
+
 ## How the site goes live
 
 Merging to `main` puts the site live. GitHub runs `.github/workflows/deploy.yml`:

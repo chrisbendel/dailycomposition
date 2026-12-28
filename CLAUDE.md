@@ -13,7 +13,7 @@ A small site that trains the owner to recognize photo composition. Read
   One exception, chosen by Chris: the nightly photo search adds its photo to `main` by itself.
 - Chris is learning: clear, boring code over clever code. Explain new dependencies.
 - After each piece of work, say in a few sentences what was built and which 1-2 files to read.
-- Out of scope for v1: accounts, submissions, comments, AI grading. Don't block them either.
+- Out of scope for v1: submissions, comments, AI grading. Don't block them either.
 
 ## Must cost nothing
 Cloudflare Workers Free plan only. Limits (check the docs again before relying on
@@ -41,12 +41,14 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - A round ends without a button. The header is enough to go somewhere else.
 - No loading bar, countdown or delay. The choices appear together with the photo, in gray, so
   the photo stays the center of attention.
-- The header is always there and always small: the logo (today's photo) on the left, "Lessons" and
-  "Past days" as plain links on the right, no menu. On a past day its date is in between, with
+- The header is always there and always small: the logo (today's photo) on the left, "Lessons",
+  "Past days" and "Sign in" (or "Sign out") as plain links on the right, no menu. On a past day its date is in between, with
   arrows to the days next to it. No answer needed to skip a day.
 - No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
   picked something else, small gray text says what.
 - Votes are one line of text, no bars.
+- "Past days" has two groups, "to answer" and "answered", each with a count. That's the only sign of
+  progress: no ticks, dimmed photos or progress bar.
 - "Not a good example?" is the last small line of the reveal. A flag never changes the site by
   itself: flagged photos wait for a review (`npm run catalog:flagged`).
 - Credit is always visible after answering, never before: titles can give the answer away.
@@ -94,6 +96,9 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   same license rules. Two photos to compare have the same shape, so neither one looks more important.
 - Open and read every source before a lesson cites it. Say what is evidence and what is opinion.
 - Public totals count first answers only. Progress will count every answer.
+- Accounts are optional and only a passkey (#14): no email, name or password. Playing never needs one.
+  Signing in puts the account's player ID in the player cookie, so that ID is a secret: never send
+  it to the browser any other way, and never log it.
 - Styles use tokens from `src/styles/tokens.css`, never one-off values.
 - `/design` and `/review` exist only in development.
 

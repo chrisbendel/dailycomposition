@@ -6,7 +6,7 @@ import { Message } from "../components/Message.tsx";
 import { longDate } from "../dates.ts";
 import styles from "./PastPage.module.css";
 
-/** Every earlier photo of the day. */
+/** Every earlier photo of the day: first the ones you haven't answered yet, then the others. */
 export function PastPage() {
   const [days, setDays] = useState<PastDay[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -31,25 +31,23 @@ export function PastPage() {
         <main className={styles.page}>
           {/* The header already says it. */}
           <h1 className="visually-hidden">Past days</h1>
-          <ContactSheet
-            items={days.map((day) => ({
-              ...day,
-              href: `/past/${day.date}`,
-              label: (
-                <>
-                  {longDate(day.date)}
-                  {day.answered && (
-                    <>
-                      <span aria-hidden="true"> ✓</span>
-                      <span className="visually-hidden">, answered</span>
-                    </>
-                  )}
-                </>
-              ),
-            }))}
-          />
+          <Group title="to answer" days={days.filter((day) => !day.answered)} />
+          <Group title="answered" days={days.filter((day) => day.answered)} />
         </main>
       )}
     </>
+  );
+}
+
+/** An empty group isn't shown, so there's never a "0 answered". */
+function Group({ title, days }: { title: string; days: PastDay[] }) {
+  if (days.length === 0) return null;
+  return (
+    <section>
+      <h2 className={styles.heading}>
+        {days.length} {title}
+      </h2>
+      <ContactSheet items={days.map((day) => ({ ...day, href: `/past/${day.date}`, label: longDate(day.date) }))} />
+    </section>
   );
 }

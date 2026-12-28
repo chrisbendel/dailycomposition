@@ -1,4 +1,4 @@
-import type { Answer, DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
+import type { Account, Answer, DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 
 /** An error the server explained, so its message is safe to show. */
 export class ApiError extends Error {}
@@ -18,19 +18,21 @@ export const getDay = (date?: string) => request<DailyResponse>(date ? `/api/day
 
 export const getPastDays = () => request<PastDaysResponse>("/api/days");
 
-export const sendAnswer = (answer: Answer) =>
-  request<Reveal>("/api/responses", {
+/** Sends something to the server as JSON. */
+export const post = <T>(path: string, body: unknown = {}) =>
+  request<T>(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(answer),
+    body: JSON.stringify(body),
   });
 
-export const sendFlag = (photoId: string) =>
-  request<void>("/api/flags", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ photoId }),
-  });
+export const sendAnswer = (answer: Answer) => post<Reveal>("/api/responses", answer);
+
+export const sendFlag = (photoId: string) => post<void>("/api/flags", { photoId });
+
+export const getAccount = () => request<Account>("/api/account");
+
+export const signOut = () => post<Account>("/api/account/logout");
 
 export function errorMessage(error: unknown): string {
   return error instanceof ApiError ? error.message : "Couldn't reach the server. Check your connection.";

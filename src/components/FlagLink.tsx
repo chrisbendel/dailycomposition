@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { sendFlag } from "../api.ts";
-import styles from "./FlagLink.module.css";
+import { TextButton } from "./TextButton.tsx";
 
 /** A quiet way to say that a photo doesn't show its idea well. Someone looks at it later. */
 export function FlagLink({ photoId }: { photoId: string }) {
@@ -20,9 +20,9 @@ export function FlagLink({ photoId }: { photoId: string }) {
       {step === "thanks" ? (
         "Thanks, we'll take another look."
       ) : (
-        <button className={styles.link} onClick={flag}>
+        <TextButton onClick={flag}>
           {step === "ask" ? "Not a good example?" : "That didn't work. Try again?"}
-        </button>
+        </TextButton>
       )}
     </p>
   );

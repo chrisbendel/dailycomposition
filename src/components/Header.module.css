@@ -18,6 +18,13 @@
   white-space: nowrap;
 }
 
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .pages {
   display: flex;
   grid-column: 3;

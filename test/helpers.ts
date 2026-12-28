@@ -25,20 +25,24 @@ export async function useOnDay(id: string, daysAgo: number): Promise<string> {
 }
 
 export async function clearDatabase() {
-  for (const table of ["flags", "responses", "daily_photos", "players", "photos"]) {
+  for (const table of ["challenges", "passkeys", "flags", "responses", "daily_photos", "players", "photos"]) {
     await env.DB.exec(`DELETE FROM ${table}`);
   }
 }
 
 /** Calls the API like a browser would. Pass a cookie to be a returning player. */
-export function api(path: string, options: { body?: unknown; cookie?: string; ip?: string } = {}): Promise<Response> {
+export function api(
+  path: string,
+  options: { body?: unknown; cookie?: string; ip?: string; host?: string } = {},
+): Promise<Response> {
+  const url = `https://${options.host ?? "test.local"}${path}`;
   const headers = new Headers();
   if (options.cookie) headers.set("Cookie", options.cookie);
   if (options.ip) headers.set("CF-Connecting-IP", options.ip);
-  if (options.body === undefined) return exports.default.fetch(`https://test.local${path}`, { headers });
+  if (options.body === undefined) return exports.default.fetch(url, { headers });
 
   headers.set("Content-Type", "application/json");
-  return exports.default.fetch(`https://test.local${path}`, {
+  return exports.default.fetch(url, {
     method: "POST",
     headers,
     body: JSON.stringify(options.body),
