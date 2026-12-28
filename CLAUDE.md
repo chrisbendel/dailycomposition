@@ -85,7 +85,7 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   practice mixed with other elements, go outside (#23 has the research). Each lesson is a normal
   page. No lesson editor or general system until a second lesson needs it.
 - Lesson photos are in `catalog/lesson-photos/` and never in the daily queue. They follow the
-  same license rules.
+  same license rules. Two photos to compare have the same shape, so neither one looks more important.
 - Open and read every source before a lesson cites it. Say what is evidence and what is opinion.
 - Public totals count first answers only. Progress will count every answer.
 - Styles use tokens from `src/styles/tokens.css`, never one-off values.

@@ -1,19 +1,15 @@
 /*
- * Turns a photo into three flat tones: dark, middle and light. First it blurs the
- * photo, so small details disappear, and then every pixel becomes one of the three.
- * No AI, only arithmetic on the pixels.
+ * Turns a photo into flat shapes of dark and light. First every pixel becomes dark or light,
+ * and then small specks take the tone of what's around them. In this order, edges stay where
+ * they are in the photo. No AI, only arithmetic on the pixels.
  */
 
 /** A black and white picture: one number per pixel, from 0 (black) to 255 (white). */
 export type GrayPicture = { width: number; height: number; pixels: Uint8ClampedArray };
 
-/** Pixels darker than `dark` are dark, pixels from `light` up are light, and the rest is in between. */
-export type Limits = { dark: number; light: number };
-
 const DARK_TONE = 20;
-const MIDDLE_TONE = 125;
 const LIGHT_TONE = 235;
-const MOST_BLUR = 1 / 60; // of the longest side
+const SPECK = 1 / 200; // of the longest side
 
 /** From the browser's red, green, blue and opacity to one gray value, the way CSS grayscale() does it. */
 export function toGray({ width, height, data }: { width: number; height: number; data: Uint8ClampedArray }): GrayPicture {
@@ -24,49 +20,42 @@ export function toGray({ width, height, data }: { width: number; height: number;
   return { width, height, pixels };
 }
 
-/** The limits that fit this photo, so a dark photo isn't all dark and a pale one isn't all light. */
-export function findLimits(picture: GrayPicture): Limits {
-  const { pixels } = blur(picture, mostBlur(picture));
+/** The photo with only dark and light left. */
+export function toTwoTones(picture: GrayPicture): GrayPicture {
+  const limit = findLimit(picture);
+  const split = picture.pixels.map((value) => (value < limit ? 0 : 255));
 
-  // How many pixels are darker than each value, and what those add up to.
-  const count = new Float64Array(257);
-  const sum = new Float64Array(257);
-  for (const value of pixels) count[value + 1]++;
-  for (let value = 0; value < 256; value++) {
-    sum[value + 1] = sum[value] + count[value + 1] * value;
-    count[value + 1] += count[value];
-  }
+  // The blur says how much light is around each pixel. More than half makes it light.
+  const radius = Math.round(Math.max(picture.width, picture.height) * SPECK);
+  const around = blur({ ...picture, pixels: split }, radius);
+  return { ...around, pixels: around.pixels.map((value) => (value < 128 ? DARK_TONE : LIGHT_TONE)) };
+}
 
-  // Try every pair of limits, and keep the one where the three groups differ the most (Otsu's method).
-  const score = (from: number, to: number) => {
-    const size = count[to] - count[from];
-    return size === 0 ? 0 : (sum[to] - sum[from]) ** 2 / size;
-  };
-  let best = -1;
-  let limits: Limits = { dark: 85, light: 170 };
-  for (let dark = 1; dark < 255; dark++) {
-    for (let light = dark + 1; light < 256; light++) {
-      const total = score(0, dark) + score(dark, light) + score(light, 256);
-      if (total > best) {
-        best = total;
-        limits = { dark, light };
-      }
+/** Where dark ends and light begins. It fits the photo, so a dark photo isn't all dark and a pale one isn't all light. */
+function findLimit({ pixels }: GrayPicture): number {
+  const count = new Array<number>(256).fill(0);
+  for (const value of pixels) count[value]++;
+  const sum = count.reduce((total, amount, value) => total + amount * value, 0);
+
+  // Try every limit, and keep the one where dark and light differ the most (Otsu's method).
+  let best = 0;
+  let limit = 128;
+  let darkCount = 0;
+  let darkSum = 0;
+  for (let value = 0; value < 255; value++) {
+    darkCount += count[value];
+    darkSum += count[value] * value;
+    const lightCount = pixels.length - darkCount;
+    if (darkCount === 0 || lightCount === 0) continue;
+    const difference = darkSum / darkCount - (sum - darkSum) / lightCount;
+    const score = darkCount * lightCount * difference ** 2;
+    if (score > best) {
+      best = score;
+      limit = value + 1;
     }
   }
-  return limits;
+  return limit;
 }
-
-/** `amount` goes from 0, the photo, to 1, only three tones. */
-export function simplify(picture: GrayPicture, limits: Limits, amount: number): GrayPicture {
-  const blurred = blur(picture, Math.round(mostBlur(picture) * amount));
-  const pixels = blurred.pixels.map((value) => {
-    const tone = value < limits.dark ? DARK_TONE : value < limits.light ? MIDDLE_TONE : LIGHT_TONE;
-    return value + (tone - value) * amount;
-  });
-  return { ...blurred, pixels };
-}
-
-const mostBlur = ({ width, height }: GrayPicture) => Math.round(Math.max(width, height) * MOST_BLUR);
 
 /** Replaces every pixel by the average around it. Doing that three times gives a smooth blur. */
 function blur(picture: GrayPicture, radius: number): GrayPicture {
@@ -83,7 +72,7 @@ function blur(picture: GrayPicture, radius: number): GrayPicture {
 /**
  * Blurs along lines of pixels. `nextLine` and `nextPixel` say how far apart they are in
  * the list, so the same code does rows and columns. It keeps a running total instead of
- * adding everything up again for each pixel, which keeps the slider smooth.
+ * adding everything up again for each pixel, which is a lot faster.
  */
 function blurLines(
   pixels: Uint8ClampedArray,

@@ -12,7 +12,7 @@ type Props = {
   onPick: (photo: LessonPhoto) => void;
 };
 
-/** Small photos next to each other to pick one from. After that, the same photos in three tones. */
+/** Small photos next to each other to pick one from. After that, the same photos in dark and light. */
 export function Compare({ photos, picked, onPick }: Props) {
   return (
     <div className={styles.photos}>
@@ -22,7 +22,7 @@ export function Compare({ photos, picked, onPick }: Props) {
           {!picked && <Button onClick={() => onPick(photo)}>{index === 0 ? "The first" : "The second"}</Button>}
           {picked && (
             <>
-              <Tones photo={photo} amount={1} label={`The ${index === 0 ? "first" : "second"} photo in three tones`} />
+              <Tones photo={photo} label={`The ${index === 0 ? "first" : "second"} photo in dark and light`} />
               <p className={styles.credit}>
                 <Credit credit={photo} />
               </p>

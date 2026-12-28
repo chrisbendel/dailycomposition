@@ -1,36 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { findLimits, simplify, toGray, type GrayPicture } from "../src/lessons/tones.ts";
+import { toGray, toTwoTones, type GrayPicture } from "../src/lessons/tones.ts";
 
-/** 120 x 60 pixels: a dark, a gray and a light stripe next to each other, with a small speck in the dark one. */
-function stripes(): GrayPicture {
-  const width = 120;
-  const height = 60;
-  const pixels = new Uint8ClampedArray(width * height);
-  for (let index = 0; index < pixels.length; index++) {
-    const x = index % width;
-    pixels[index] = x < 40 ? 30 : x < 80 ? 110 : 200;
-  }
-  pixels[30 * width + 20] = 255;
-  return { width, height, pixels };
+const WIDTH = 400;
+const HEIGHT = 200;
+
+/** The left half is one gray and the right half a lighter one. */
+function halves(left: number, right: number): GrayPicture {
+  const pixels = new Uint8ClampedArray(WIDTH * HEIGHT).map((_, index) => (index % WIDTH < WIDTH / 2 ? left : right));
+  return { width: WIDTH, height: HEIGHT, pixels };
 }
 
-describe("reducing a photo to three tones", () => {
-  it("gives each of three clear shapes its own tone, and drops small details", () => {
-    const picture = stripes();
-    const { pixels } = simplify(picture, findLimits(picture), 1);
-    const middleRow = [20, 60, 100].map((x) => pixels[30 * picture.width + x]);
-    expect(new Set(pixels).size).toBe(3);
-    expect(middleRow).toEqual([...new Set(pixels)].sort((a, b) => a - b)); // the speck at x = 20 is gone too
+describe("reducing a photo to dark and light", () => {
+  it("leaves two tones, with the edge where it was", () => {
+    const { pixels } = toTwoTones(halves(30, 200));
+    const row = [...pixels.slice(100 * WIDTH, 101 * WIDTH)];
+    expect(new Set(pixels).size).toBe(2);
+    expect(row.lastIndexOf(Math.min(...row))).toBe(WIDTH / 2 - 1);
   });
 
-  it("changes nothing at 0", () => {
-    const picture = stripes();
-    expect(simplify(picture, findLimits(picture), 0).pixels).toEqual(picture.pixels);
+  it("drops small details", () => {
+    const picture = halves(30, 200);
+    picture.pixels[100 * WIDTH + 50] = 255;
+    expect(toTwoTones(picture).pixels).toEqual(toTwoTones(halves(30, 200)).pixels);
+  });
+
+  it("fits the limit to the photo, so a dark or a pale one still gets both tones", () => {
+    expect(new Set(toTwoTones(halves(10, 60)).pixels).size).toBe(2);
+    expect(new Set(toTwoTones(halves(190, 240)).pixels).size).toBe(2);
   });
 
   it("can handle a photo that is one flat gray", () => {
-    const flat: GrayPicture = { width: 10, height: 10, pixels: new Uint8ClampedArray(100).fill(128) };
-    expect(new Set(simplify(flat, findLimits(flat), 1).pixels).size).toBe(1);
+    expect(new Set(toTwoTones(halves(128, 128)).pixels).size).toBe(1);
   });
 
   it("reads white as white and black as black", () => {

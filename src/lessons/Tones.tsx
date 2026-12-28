@@ -1,25 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import type { LessonPhoto } from "../../shared/types.ts";
 import styles from "./Tones.module.css";
-import { findLimits, simplify, toGray, type GrayPicture, type Limits } from "./tones.ts";
+import { toGray, toTwoTones, type GrayPicture } from "./tones.ts";
 
 type Props = {
   photo: LessonPhoto;
-  /** From 0, the photo, to 1, only three tones. */
-  amount: number;
   /** For screen readers. Leave it out when the photo itself is right there. */
   label?: string;
 };
 
-/** Draws a photo with fewer tones and less detail. It fills the box it's in. */
-export function Tones({ photo, amount, label }: Props) {
+/** Draws a photo as flat shapes of dark and light. It fills the box it's in. */
+export function Tones({ photo, label }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [loaded, setLoaded] = useState<{ picture: GrayPicture; limits: Limits } | null>(null);
+  const [picture, setPicture] = useState<GrayPicture | null>(null);
 
   useEffect(() => {
     let ignore = false;
     loadGray(`/photos/${photo.file}-800.webp`)
-      .then((picture) => !ignore && setLoaded({ picture, limits: findLimits(picture) }))
+      .then((gray) => !ignore && setPicture(toTwoTones(gray)))
       .catch(() => {}); // the photo next to it already says when it can't load
     return () => {
       ignore = true;
@@ -27,15 +25,15 @@ export function Tones({ photo, amount, label }: Props) {
   }, [photo.file]);
 
   useEffect(() => {
-    if (loaded && canvasRef.current) draw(canvasRef.current, simplify(loaded.picture, loaded.limits, amount));
-  }, [loaded, amount]);
+    if (picture && canvasRef.current) draw(canvasRef.current, picture);
+  }, [picture]);
 
   return (
     <canvas
       ref={canvasRef}
       className={styles.canvas}
-      width={loaded?.picture.width}
-      height={loaded?.picture.height}
+      width={picture?.width}
+      height={picture?.height}
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
