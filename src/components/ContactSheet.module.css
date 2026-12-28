@@ -35,6 +35,7 @@
   height: auto;
   background: var(--neutral-1);
   filter: var(--photo-filter);
+  transition: filter var(--time-slow);
 }
 
 .highlight {

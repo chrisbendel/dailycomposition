@@ -1,0 +1,34 @@
+import type { ComponentType } from "react";
+import river from "../../catalog/lesson-photos/lesson-003.json";
+import trunks from "../../catalog/lesson-photos/lesson-012.json";
+import type { LessonPhoto } from "../../shared/types.ts";
+import { LightAndDark } from "./LightAndDark.tsx";
+import { WinterWoods } from "./WinterWoods.tsx";
+
+type LessonEntry = {
+  path: string;
+  title: string;
+  /** What you learn, in one short sentence. */
+  summary: string;
+  /** Not one of the two photos you compare, so the list gives nothing away. */
+  photo: LessonPhoto;
+  Page: ComponentType;
+};
+
+/** Every lesson, in the order of the list. A new lesson only needs its page and a line here. */
+export const LESSONS: LessonEntry[] = [
+  {
+    path: "/lessons/light-and-dark",
+    title: "Light and dark",
+    summary: "See a few big shapes before you see the subject.",
+    photo: river,
+    Page: LightAndDark,
+  },
+  {
+    path: "/lessons/winter-woods",
+    title: "Winter woods",
+    summary: "Use the gaps between trees to find a photo in the tangle.",
+    photo: trunks,
+    Page: WinterWoods,
+  },
+];

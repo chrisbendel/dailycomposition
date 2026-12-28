@@ -1,0 +1,19 @@
+{
+  "id": "lesson-011",
+  "file": "lesson-011",
+  "imageUrl": "https://tile.loc.gov/storage-services/master/pnp/fsa/8a42000/8a42500/8a42536a.tif",
+  "crop": {
+    "left": 110,
+    "top": 167,
+    "width": 4100,
+    "height": 2710
+  },
+  "width": 1600,
+  "height": 1058,
+  "title": "Untitled (gathering maple sap, Waitsfield, Vermont), about April 1940",
+  "creator": "Marion Post Wolcott",
+  "sourceUrl": "https://www.loc.gov/item/2017756237/",
+  "license": "No known restrictions",
+  "licenseUrl": "https://guides.loc.gov/p-and-p-rights-and-restrictions/risk-assessment",
+  "altText": "A boy in a cap leans toward a large tree with a bucket, in a snowy wood."
+}
