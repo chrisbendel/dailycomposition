@@ -103,6 +103,8 @@ The nightly search gives every source a turn. It gets most photos through Wikime
 the Art Institute of Chicago's images and the Library of Congress's search don't answer GitHub (tested
 Dec 2026). Counted Dec 2026:
 - Wikimedia Commons, featured pictures: 2,280 CC0 or CC BY and big enough. Voted the best, mostly modern.
+- Wikimedia Commons, large format masters: 2,932 by Atget, Ansel Adams (only his National Park Service
+  photos), W. H. Jackson and O'Sullivan. Chris loves this kind of photography.
 - Wikimedia Commons, FSA/OWI: 2,980 big scans with a link to their Library of Congress page.
 - Library of Congress, FSA/OWI: 171,512 negatives, 1935-44. Listed as "no known
   restrictions", which is allowed.

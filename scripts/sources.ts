@@ -30,6 +30,7 @@ export const SOURCES: Record<string, Source> = {
   unsplash: { getPage: unsplash, pagesPerNight: 2 },
   featured: { getPage: featured, pagesPerNight: 1 },
   farm: { getPage: farm, pagesPerNight: 1 },
+  masters: { getPage: masters, pagesPerNight: 1 },
   cleveland: { getPage: cleveland, pagesPerNight: 1 },
 };
 
@@ -80,17 +81,40 @@ async function farm(page: number): Promise<Candidate[]> {
   });
 }
 
+/**
+ * Photographers known for their large cameras. The categories are the reasons why these photos
+ * are public domain. Ansel Adams made his for the National Park Service: most of his others aren't free.
+ */
+const MASTERS = [
+  { name: "Eugène Atget", categories: "CC-PD-Mark", total: 2409 },
+  { name: "Ansel Adams", categories: "PD US NPS", total: 227 },
+  { name: "William Henry Jackson", categories: "PD US expired|PD-Detroit|PD USGS", total: 183 },
+  { name: "Timothy H. O'Sullivan", categories: "CC-PD-Mark|PD US Army USACE|PD-old-100-expired", total: 113 },
+];
+
+/** Every page is from the next photographer, so Atget's 2,409 photos don't push out the others. */
+async function masters(page: number): Promise<Candidate[]> {
+  const { name, categories, total } = MASTERS[page % MASTERS.length];
+  const files = await searchCommons(`insource:"Creator:${name}" incategory:"${categories}"`, total, Math.floor(page / MASTERS.length));
+  return files.flatMap(({ about, ...photo }) => {
+    // Another name next to it means that someone else changed the photo, and may have rights too.
+    if (about.LicenseShortName?.value !== "Public domain" || about.Restrictions?.value || photo.creator !== name) return [];
+    return { ...photo, license: "Public domain", licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/" };
+  });
+}
+
 /** Searches Wikimedia Commons, oldest upload first, so the pages stay the same when new photos come in. */
 async function searchCommons(search: string, total: number, page: number) {
   const skip = spread(page, total);
   if (skip === null) return [];
 
-  const { query } = await getJson(
+  const { query, error } = await getJson(
     "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2" +
       `&generator=search&gsrnamespace=6&gsrlimit=${PER_PAGE}&gsroffset=${skip}&gsrsort=create_timestamp_asc` +
       `&gsrsearch=${encodeURIComponent(`${search} filew:>1919`)}` +
       "&prop=imageinfo&iiprop=size|url|extmetadata&iiurlwidth=960",
   );
+  if (error) throw new Error(`Wikimedia Commons says: ${error.info}`); // it answers "200 OK", also when it's too busy
   return (query?.pages ?? []).flatMap((file: any) => {
     const image = file.imageinfo[0];
     if (image.width > image.height * 2.5) return []; // a panorama is only a thin line on a phone

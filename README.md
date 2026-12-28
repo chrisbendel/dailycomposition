@@ -44,8 +44,8 @@ from the original links.
 GitHub also looks for photos by itself, every night around 03:17 UTC
 (`.github/workflows/find-photos.yml`). Your computer isn't needed:
 
-1. It takes the next 50 or so photos: modern ones from Unsplash, the best of Wikimedia Commons,
-   America from 1935 to 1944, and older ones from the Cleveland Museum of Art. All are free to use.
+1. It takes the next 60 or so photos: modern ones from Unsplash, the best of Wikimedia Commons,
+   America from 1935 to 1944, large format masters like Eugène Atget and Ansel Adams, and older ones from the Cleveland Museum of Art. All are free to use.
 2. Clef, a small AI model on Cloudflare, says which element does the most work, how sure it is,
    and how strong the photo is. Only a clear winner in a strong photo goes on.
 3. Another model, Gemma, plays the photo like a visitor. It has to pick the same.
