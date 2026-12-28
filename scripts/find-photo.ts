@@ -18,6 +18,7 @@ import { cutMargin, type Cut } from "./margin.ts";
 import { download, SOURCES, type Candidate } from "./sources.ts";
 
 const PAUSE_MS = 1000; // sources ask for slow downloads
+const BLOCKED = 3; // if this many photos fail and none work, the problem is the source, not the photos
 
 const root = path.join(import.meta.dirname, "..");
 const progressFile = path.join(root, "catalog/progress.json"); // the next page of every source
@@ -39,11 +40,23 @@ for (const [source, { getPage, pagesPerNight }] of Object.entries(SOURCES)) {
       break;
     }
     if (candidates.length === 0) console.log(`${source}: nothing to use on this page`);
+    let worked = 0;
+    let failed = 0;
     for (const candidate of candidates) {
       if (known.has(candidate.sourceUrl)) continue;
-      const seen = await examine(candidate);
-      if (seen) clear.push(seen);
+      try {
+        const seen = await examine(candidate);
+        if (seen) clear.push(seen);
+        worked++;
+      } catch (error) {
+        console.log(`${candidate.sourceUrl}: skipped, ${(error as Error).message}`);
+        failed++;
+      }
       await wait(PAUSE_MS);
+    }
+    if (worked === 0 && failed >= BLOCKED) {
+      console.log(`${source}: nothing worked, so we try this page again tomorrow`);
+      break;
     }
     progress[source] = (progress[source] ?? 0) + 1;
   }
@@ -54,21 +67,19 @@ writeFileSync(progressFile, `${JSON.stringify(progress, null, 2)}\n`);
 clear.sort((a, b) => b.judgment.sure * b.judgment.strength - a.judgment.sure * a.judgment.strength);
 let saved = false;
 for (const seen of clear) {
-  if ((saved = await save(seen))) break;
+  try {
+    if ((saved = await save(seen))) break;
+  } catch (error) {
+    console.log(`${seen.candidate.sourceUrl}: not used, ${(error as Error).message}`);
+  }
 }
 if (!saved) console.log("No new photo today.");
 console.log(`Used ${neuronsUsed()} of the 10,000 free neurons.`);
 
-/** Downloads a small version and judges it. Returns null if it isn't a clear example. */
+/** Downloads a small version and judges it. Returns null if it isn't a clear example. Throws if that didn't work. */
 async function examine(candidate: Candidate): Promise<Seen | null> {
-  let cut: Cut;
-  try {
-    const preview = Buffer.from(await (await download(candidate.previewUrl)).arrayBuffer());
-    cut = await cutMargin(preview, candidate);
-  } catch (error) {
-    console.log(`${candidate.sourceUrl}: skipped, ${(error as Error).message}`);
-    return null;
-  }
+  const preview = Buffer.from(await (await download(candidate.previewUrl)).arrayBuffer());
+  const cut = await cutMargin(preview, candidate);
   if (Math.max(cut.width, cut.height) < Math.max(...SIZES)) {
     console.log(`${candidate.sourceUrl}: skipped, the image is too small`);
     return null;

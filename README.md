@@ -51,8 +51,10 @@ GitHub also looks for photos by itself, every night around 03:17 UTC
 4. A script checks for repeats and, for Unsplash photos, for proof of the license.
 5. A third model, Qwen, writes the text, and Clef checks that it fits the photo.
 
-The best one is added to `main`, which starts a normal deploy. From then on it can become the photo
-of the day. Some nights find nothing, and that's fine. The rules a photo has to pass are at the top of
+The best one is added to `main`, which starts a normal deploy. At the next midnight UTC it
+becomes the photo of the day. Some nights find nothing, and then an older photo that was never used
+gets its turn. If a source is down or blocks GitHub, the search tries the same page again the next
+night. The rules a photo has to pass are at the top of
 `scripts/judge.ts`. To take a photo off the site, set its `status` to `rejected` and merge that.
 
 ## Lessons
@@ -176,8 +178,8 @@ The settings are in `cloudflare.config.ts`. Only these are outside the repositor
 
 ## How the days add up
 
-At midnight UTC, Cloudflare runs `scheduled` in `worker/index.ts`. It picks an
-approved photo that was never used and saves it in the `daily_photos` table, even
+At midnight UTC, Cloudflare runs `scheduled` in `worker/index.ts`. It picks the
+newest approved photo that was never used and saves it in the `daily_photos` table, even
 if nobody visits. If all were used, the oldest one comes back. Once a day is over,
 its photo shows up under Past days, never earlier. There, the arrows
 in the header (or on your keyboard) take you to the day before or after.

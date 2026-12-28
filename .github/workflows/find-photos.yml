@@ -43,8 +43,15 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }} # can only use AI, nothing else
 
-      - run: npm run catalog:images # makes the two sizes of the new photo
-      - run: npm run catalog:check
+      # Without this, a photo that can't be used would stop the search at the same place every night.
+      # The images go too, because the next photo gets the same ID. They come back from the live site.
+      - name: Make the two sizes of the new photo and check it, or leave it out
+        run: |
+          if ! (npm run catalog:images && npm run catalog:check); then
+            echo "::warning::The new photo had a problem, so it was left out."
+            git clean -f catalog/photos
+            rm -rf catalog/images
+          fi
 
       # The key may push to main without a pull request. So it only exists from here on, in a
       # fresh copy of main, when no other code runs anymore.

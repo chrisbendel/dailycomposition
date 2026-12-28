@@ -28,12 +28,19 @@ describe("photo of the day", () => {
     expect(new Set(picks).size).toBe(1);
   });
 
-  it("uses every photo once before repeating, then repeats the oldest", async () => {
+  it("shows the newest photo first, and older ones on days without a new one", async () => {
+    for (const id of ["photo-001", "photo-002"]) await addPhoto(id);
+    expect(await pick("2026-01-01")).toBe("photo-002");
+    await addPhoto("photo-003");
+    expect(await pick("2026-01-02")).toBe("photo-003");
+    expect(await pick("2026-01-03")).toBe("photo-001");
+  });
+
+  it("uses every photo once before repeating, then repeats the one used longest ago", async () => {
     for (const id of ["a", "b", "c"]) await addPhoto(id);
     const days = [];
     for (const day of ["01", "02", "03", "04", "05", "06"]) days.push(await pick(`2026-01-${day}`));
-    expect(new Set(days.slice(0, 3)).size).toBe(3);
-    expect(days.slice(3)).toEqual(days.slice(0, 3));
+    expect(days).toEqual(["c", "b", "a", "c", "b", "a"]);
   });
 
   it("replaces today's photo if it stops being approved", async () => {
