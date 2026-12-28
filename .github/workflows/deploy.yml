@@ -39,6 +39,8 @@ jobs:
     environment:
       name: preview
       url: ${{ steps.preview.outputs.url }}
+    outputs:
+      url: ${{ steps.preview.outputs.url }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -57,6 +59,37 @@ jobs:
           npx cf previews deploy > preview.json
           cat preview.json
           echo "url=$(jq -r '.preview_urls[0] // empty' preview.json)" >> "$GITHUB_OUTPUT"
+
+  # Puts the preview in a comment. After another push it updates that comment, so there's only one.
+  # A job of its own, because it may write on pull requests and runs none of our code.
+  comment:
+    needs: preview
+    # Also when the preview failed, so the comment never shows an old "Ready".
+    if: ${{ !cancelled() && needs.preview.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+          URL: ${{ needs.preview.outputs.url }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$URL" ]; then
+            status="✅ Ready"
+            link="[Open the preview]($URL)"
+          else
+            status="❌ Failed"
+            link="[See what went wrong]($RUN)"
+          fi
+          cat > comment.md <<EOF
+          | Status | Preview | Commit | Updated (UTC) |
+          | --- | --- | --- | --- |
+          | $status | $link | ${COMMIT:0:7} | $(date -u "+%b %-d, %H:%M") |
+          EOF
+          gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file comment.md
 
   deploy:
     needs: test
