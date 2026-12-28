@@ -1,0 +1,22 @@
+{
+  "id": "photo-020",
+  "file": "photo-020",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Vanderbijlpark%2C_South_Africa_%28Unsplash%29.jpg/1920px-Vanderbijlpark%2C_South_Africa_%28Unsplash%29.jpg",
+  "width": 1068,
+  "height": 1600,
+  "title": "Vanderbijlpark, South Africa",
+  "creator": "Simon Wakaba",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vanderbijlpark,_South_Africa_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170505171818/https://unsplash.com/photos/DZF_vTMfsEI",
+  "altText": "A woman with a large afro and hoop earrings wears a white tank top while holding a pair of sunglasses down to her nose.",
+  "primaryElement": "fill-the-frame",
+  "otherElements": [
+    "rule-of-thirds",
+    "light"
+  ],
+  "explanation": "Her large hair and close pose fill the entire frame. This makes her face and eyes the main focus of the picture.",
+  "fieldCue": "stand close to a friend to make their head fill the frame.",
+  "status": "approved"
+}
