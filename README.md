@@ -135,8 +135,9 @@ pretend past days, so that page isn't empty.
 
 Nobody needs an account. Your answers belong to a random player ID in a cookie, so they stay in one
 browser. "Sign in" in the header uses your passkey: a key that your device keeps, and that you unlock
-with your face, finger or PIN. If you don't have one yet, it offers to create it. Sign in on another
-device, and your answers are there too.
+with your face, finger or PIN. If it finds none on your device, it asks if you want to create one or
+already have one. Browsers that can't look for one quietly, ask that first. Sign in on another device,
+and your answers are there too.
 
 - We save only the public half of the key. No name, no email, no password.
 - Answers you gave before signing in come along. If you answered a photo on both devices, the

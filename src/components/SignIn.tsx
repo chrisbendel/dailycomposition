@@ -2,7 +2,7 @@ import { browserSupportsWebAuthn } from "@simplewebauthn/browser";
 import { useEffect, useRef, useState } from "react";
 import type { Account } from "../../shared/types.ts";
 import { getAccount, signOut } from "../api.ts";
-import { createPasskey, passkeyError, signIn } from "../passkey.ts";
+import { canQuickSignIn, createPasskey, passkeyError, quickSignIn, signIn } from "../passkey.ts";
 import { Button } from "./Button.tsx";
 import styles from "./SignIn.module.css";
 import { TextButton } from "./TextButton.tsx";
@@ -13,9 +13,9 @@ const reload = () => window.location.reload();
 /**
  * "Sign in" or "Sign out" in the header. Nobody has to: the site works without it.
  *
- * It always tries your passkey first. If none was used, we ask before we make one. Browsers don't
- * tell a site if you have no passkey or just closed the window, and a second passkey by accident
- * means a second, empty history.
+ * If the browser can look for a passkey on this device without bothering you, it tries that first.
+ * If not, or if none was used, we ask whether you have one. We never make one without asking: a
+ * second passkey by accident means a second, empty history.
  */
 export function SignIn({ className }: { className: string }) {
   const [account, setAccount] = useState<Account | null>(null);
@@ -43,6 +43,12 @@ export function SignIn({ className }: { className: string }) {
     }
   }
 
+  async function start() {
+    setError(null);
+    if (await canQuickSignIn()) await run(quickSignIn);
+    else if (!dialog.current?.open) dialog.current?.showModal();
+  }
+
   if (!browserSupportsWebAuthn() && !account?.signedIn) return null;
 
   // Until we know which one it is, it's invisible but takes up space, so the links next to it don't move.
@@ -58,14 +64,14 @@ export function SignIn({ className }: { className: string }) {
 
   return (
     <>
-      <button className={className} onClick={() => run(signIn)}>
+      <button className={className} onClick={start}>
         Sign in
       </button>
       {/* A click on the dialog itself, not on something in it, is a click next to it. */}
       <dialog
         ref={dialog}
         className={styles.dialog}
-        aria-label="Create a passkey"
+        aria-label="Sign in"
         onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
       >
         <div className={styles.content}>
