@@ -11,7 +11,10 @@ export function Header() {
   return (
     <header className={styles.header}>
       <a className={styles.link} href="/" onClick={followLink} aria-current={path === "/" ? "page" : undefined}>
-        <img src="/icon.svg" className={styles.logo} alt="Daily Composition: today's photo" />
+        <span className={styles.logo}>
+          <img src="/icon-gray.svg" alt="Daily Composition: today's photo" />
+          <img src="/icon-color.svg" className={styles.colorLogo} alt="" />
+        </span>
       </a>
       {pastDate && <DayNav date={pastDate} />}
       <nav className={styles.pages} aria-label="Pages">

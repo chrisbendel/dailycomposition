@@ -5,7 +5,8 @@ const STORAGE_KEY = "color";
 
 /**
  * Three lights in the corner that switch every photo between black and white and color.
- * It sets data-color on the page, and tokens.css does the rest. Your browser remembers it.
+ * It sets data-color on the page, and the CSS does the rest. The logo and the tab icon follow
+ * along. Your browser remembers it.
  */
 export function ColorSwitch() {
   const [inColor, setInColor] = useState(readChoice);
@@ -13,6 +14,9 @@ export function ColorSwitch() {
   // Before the browser paints, so a photo never flashes in the wrong version.
   useLayoutEffect(() => {
     document.documentElement.toggleAttribute("data-color", inColor);
+    // CSS can't reach the icon in the browser tab, so that one is swapped here.
+    const tabIcon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (tabIcon) tabIcon.href = inColor ? "/icon-color.svg" : "/icon-gray.svg";
   }, [inColor]);
 
   function handleClick() {

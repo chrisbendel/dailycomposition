@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <clipPath id="tile"><rect width="32" height="32" rx="7"/></clipPath>
+  <g clip-path="url(#tile)">
+    <!-- A hill under a big sky. icon-gray.svg and icon-color.svg only differ in color. -->
+    <path fill="#4c8f33" d="M0 15h32v17H0z"/>
+    <path fill="#6aa5ee" d="M0 0h32v26C20 26 12 16 0 16z"/>
+  </g>
+</svg>
