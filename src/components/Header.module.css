@@ -37,10 +37,26 @@ button.link {
   color: var(--neutral-5);
 }
 
+/* The color logo lies on top of the gray one and fades in together with the photos. */
 .logo {
-  display: block;
+  display: grid;
   width: var(--space-4);
   height: var(--space-4);
+}
+
+.logo img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+
+.logo .colorLogo {
+  opacity: 0;
+  transition: opacity var(--time-slow);
+}
+
+:root[data-color] .logo .colorLogo {
+  opacity: 1;
 }
 
 @media (hover: hover) {
