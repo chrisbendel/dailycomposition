@@ -1,5 +1,8 @@
 {
-  "unsplash": 4,
+  "unsplash": 6,
   "cleveland": 2,
-  "chicago": 2
+  "chicago": 2,
+  "featured": 1,
+  "farm": 1,
+  "masters": 1
 }

@@ -1,0 +1,24 @@
+{
+  "id": "photo-021",
+  "file": "photo-021",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Locomotives-Roundhouse.jpg/1920px-Locomotives-Roundhouse.jpg",
+  "width": 1600,
+  "height": 1241,
+  "title": "Locomotives-Roundhouse",
+  "creator": "Jack Delano",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Locomotives-Roundhouse.jpg",
+  "license": "No known restrictions",
+  "licenseUrl": "https://guides.loc.gov/p-and-p-rights-and-restrictions/risk-assessment",
+  "licenseProof": "https://hdl.loc.gov/loc.pnp/fsac.1a34655",
+  "altText": "A black-and-white photo of an old, empty industrial hall with a row of tall windows on the left and large, dark machinery with a visible number 2070 on the right.",
+  "primaryElement": "light",
+  "otherElements": [
+    "layering",
+    "leading-lines",
+    "pattern",
+    "rule-of-thirds"
+  ],
+  "explanation": "Bright light shines through a row of windows on the left, creating a soft glow in the dusty air next to the dark machines on the right. The eye moves easily from the dark shapes on the right toward the bright opening on the left.",
+  "fieldCue": "shoot a subject facing a bright window to create deep shadows.",
+  "status": "approved"
+}
