@@ -22,7 +22,7 @@ const PRACTICE: PracticePhoto[] = [
     answer: "diagonals",
     also: "light",
     explanation:
-      "A bright handrail cuts across the photo at a slant, and everyone around it is wearing dark coats. So your eye just slides down the rail.",
+      "A bright handrail cuts across the photo at a slant, and almost everyone around it is in a dark coat. So your eye just slides down the rail.",
   },
   {
     photo: dance,
@@ -95,8 +95,8 @@ export function BusyScene() {
           <p>
             There isn't one right answer here. In <Source href={SOURCES.abeln}>a few experiments</Source>, people moved a
             frame around on everyday photos, just like you're about to. Photography students tried more different spots
-            than other people did, but on the whole, their versions weren't liked any better. We couldn't find a study on whether
-            practicing this makes your own photos better.
+            than other people did, but on the whole, their versions weren't liked any better. We couldn't find a study on
+            whether practicing this makes your own photos better.
           </p>
         </>
       }
