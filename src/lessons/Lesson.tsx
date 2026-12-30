@@ -15,13 +15,16 @@ type Props = {
   idea: ReactNode;
   tryIt: ReactNode;
   practice: PracticePhoto[];
-  goOutside: ReactNode;
+  /** Something to do right now, on the couch, with photos you already have. */
+  yourPhotos: ReactNode;
+  /** Something to take along for later. */
+  nextTimeOut: ReactNode;
   /** One <li> per source. */
   sources: ReactNode;
 };
 
 /** The parts of every lesson, always in the same order. See issue #23 for why in this order. */
-export function Lesson({ title, intro, photos, reading, idea, tryIt, practice, goOutside, sources }: Props) {
+export function Lesson({ title, intro, photos, reading, idea, tryIt, practice, yourPhotos, nextTimeOut, sources }: Props) {
   const [picked, setPicked] = useState<LessonPhoto | null>(null);
   const changedRef = useRef<HTMLHeadingElement>(null);
 
@@ -59,8 +62,11 @@ export function Lesson({ title, intro, photos, reading, idea, tryIt, practice, g
             ))}
           </div>
 
-          <h2>Go outside</h2>
-          {goOutside}
+          <h2>With your own photos</h2>
+          {yourPhotos}
+
+          <h2>Next time you're out</h2>
+          {nextTimeOut}
 
           <h2>Sources</h2>
           <ul className={styles.sources}>{sources}</ul>

@@ -22,7 +22,7 @@ export function RevealPanel({ reveal, photoId }: Props) {
         {alsoHere.length > 0 && (
           <p>You may also see: {alsoHere.map((element) => ELEMENT_LABELS[element].toLowerCase()).join(", ")}.</p>
         )}
-        <p>Try this outside: {reveal.fieldCue}</p>
+        <p>Next time you're out: {reveal.fieldCue}</p>
         {votes && (
           <p>
             {agreed} of {votes.total} people picked {ELEMENT_LABELS[reveal.primaryElement].toLowerCase()}.

@@ -96,13 +96,15 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   `daily_photos`. The newest unused photo goes first, so last night's find is today's photo. Older
   ones only fill the days without a new one. The search has to keep going without Chris.
 - Lessons (`src/lessons/`) teach, the daily photo tests. The order is: compare, read why, try it,
-  practice mixed with other elements, go outside (#23 has the research). `Lesson.tsx` keeps
+  practice mixed with other elements, your own photos, next time you're out (#23 has the research). `Lesson.tsx` keeps
   that order the same in all of them. A new lesson is one file and a line in `lessons.ts`. No editor.
 - Lesson text follows `WRITING.md`: one idea per lesson, 1-3 short paragraphs per part, and the same
   headings in every lesson. Start from *Framed Ink*, then textbooks.
 - The site is for slow photography: one good photo out of 100, not one out of 10,000. Chris shoots large
-  format. So "Go outside" is always: look first without a camera, decide, then take one photo. Never "take
-  a few and compare". It has to work with film too, where you can't check the result right away.
+  format. So "Next time you're out" is always: look first without a camera, decide, then take one photo.
+  Never "take a few and compare". It has to work with film too, where you can't check the result right away.
+- Most people read this on the couch at night. So everything in a lesson works right there, and "With your
+  own photos" is something to do now with photos you already have. Only the last part is for later.
 - Lesson photos are in `catalog/lesson-photos/` and never in the daily queue. They follow the
   same license rules. Two photos to compare have the same shape, so neither one looks more important.
 - Open and read every source before a lesson cites it. Say what is evidence and what is opinion.

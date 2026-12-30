@@ -125,7 +125,14 @@ export function LightAndDark() {
         </>
       }
       practice={PRACTICE}
-      goOutside={
+      yourPhotos={
+        <p>
+            Scroll through the photos on your phone while they're still tiny, or get out some prints and hold them at arm's
+            length. Which ones can you still make out? Pick one that works and one that turns to mush, and squint at both.
+            What's different?
+        </p>
+      }
+      nextTimeOut={
         <>
           <p>
             Leave the camera in your bag for now. Find something in front of a plain wall or the sky, like a friend or a

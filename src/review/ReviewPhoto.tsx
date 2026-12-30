@@ -142,7 +142,7 @@ export function ReviewPhoto({ photo, onSaved, onDecided }: Props) {
         </fieldset>
 
         <TextField label="Why it works" value={edited.explanation} onChange={(explanation) => edit({ explanation })} />
-        <TextField label="Try this outside" value={edited.fieldCue} onChange={(fieldCue) => edit({ fieldCue })} />
+        <TextField label="Next time you're out" value={edited.fieldCue} onChange={(fieldCue) => edit({ fieldCue })} />
         <TextField
           label="Description for screen readers (must not hint at the answer)"
           value={edited.altText}

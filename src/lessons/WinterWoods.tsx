@@ -121,7 +121,13 @@ export function WinterWoods() {
         </>
       }
       practice={PRACTICE}
-      goOutside={
+      yourPhotos={
+        <p>
+            Find an old photo of yours with trees or a lot of people in it, and look only at the gaps. Is anything touching
+            that shouldn't be? Think about which way you could have stepped to fix it.
+        </p>
+      }
+      nextTimeOut={
         <>
           <p>
             Any woods will do, even a few trees in a park. Pick one trunk and walk around it slowly, without a camera.

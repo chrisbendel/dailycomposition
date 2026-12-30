@@ -129,7 +129,13 @@ export function BusyScene() {
         </>
       }
       practice={PRACTICE}
-      goOutside={
+      yourPhotos={
+        <p>
+            Find the busiest photo you've ever taken. Crop it on your phone, or lay some strips of paper on a print, and see
+            if there are three smaller photos in there. Which one would you go back for?
+        </p>
+      }
+      nextTimeOut={
         <>
           <p>
             Cut a hole in a piece of cardboard, in the same shape as your photos. Take it somewhere busy, close one eye and

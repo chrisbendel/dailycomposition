@@ -46,9 +46,11 @@ Not checked by Chris yet, so these are a first try.
 
 ### Chris likes
 
-Nothing here yet.
+- The second version of the three lessons: "looks better, I think". Not final yet.
 
 ### Chris doesn't like
 
 - The first version of the three lessons (Dec 2026): too "AI-ified". It should be more natural,
   easygoing and casual. Simple and to the point, but not like a caveman.
+- "Go outside and try this", when you're reading at 9pm on the couch. Say what you can do right now, and
+  keep what's for later apart.
