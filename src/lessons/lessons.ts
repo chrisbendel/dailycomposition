@@ -1,7 +1,9 @@
 import type { ComponentType } from "react";
 import river from "../../catalog/lesson-photos/lesson-003.json";
 import trunks from "../../catalog/lesson-photos/lesson-012.json";
+import horses from "../../catalog/lesson-photos/lesson-019.json";
 import type { LessonPhoto } from "../../shared/types.ts";
+import { BusyScene } from "./BusyScene.tsx";
 import { LightAndDark } from "./LightAndDark.tsx";
 import { WinterWoods } from "./WinterWoods.tsx";
 
@@ -20,15 +22,22 @@ export const LESSONS: LessonEntry[] = [
   {
     path: "/lessons/light-and-dark",
     title: "Light and dark",
-    summary: "See a few big shapes before you see the subject.",
+    summary: "Spot the big shapes before the details.",
     photo: river,
     Page: LightAndDark,
   },
   {
     path: "/lessons/winter-woods",
     title: "Winter woods",
-    summary: "Use the gaps between trees to find a photo in the tangle.",
+    summary: "Find a photo in all those branches.",
     photo: trunks,
     Page: WinterWoods,
+  },
+  {
+    path: "/lessons/busy-scene",
+    title: "A busy scene",
+    summary: "Pick one thing in a crowd and leave out the rest.",
+    photo: horses,
+    Page: BusyScene,
   },
 ];

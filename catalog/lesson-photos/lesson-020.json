@@ -1,0 +1,19 @@
+{
+  "id": "lesson-020",
+  "file": "lesson-020",
+  "imageUrl": "https://tile.loc.gov/storage-services/master/pnp/fsa/8a24000/8a24100/8a24110a.tif",
+  "crop": {
+    "left": 195,
+    "top": 115,
+    "width": 2700,
+    "height": 4060
+  },
+  "width": 1064,
+  "height": 1600,
+  "title": "Crowd watching a street dance, National Rice Festival, Crowley, Louisiana, October 1938",
+  "creator": "Russell Lee",
+  "sourceUrl": "https://www.loc.gov/item/2017737897/",
+  "license": "No known restrictions",
+  "licenseUrl": "https://guides.loc.gov/p-and-p-rights-and-restrictions/risk-assessment",
+  "altText": "A crowd seen from behind and above, many of them in hats."
+}

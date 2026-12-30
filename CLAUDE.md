@@ -26,6 +26,16 @@ no other API keys without asking first.
 After running agents, say how
 many ran, on which model, and how many tokens they used.
 
+## Writing
+`WRITING.md` says how the site talks. Follow it for every word people read on the site, and add Chris's
+examples to it. When the voice changes, check that all lessons still match.
+
+A hook (`scripts/writing-hook.ts`, set in `.claude/settings.json`) refuses the first edit of site text in a
+conversation and shows the guide, plus the `write-lesson` steps for a lesson. Follow them, then edit again.
+`scripts/site-text.test.ts` catches the slips a computer can see. If site text gets a new home, add it to both.
+
+@WRITING.md
+
 ## Look and feel
 The photo is everything. Quiet page, as few controls and words as possible.
 Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
@@ -90,13 +100,10 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   `daily_photos`. The newest unused photo goes first, so last night's find is today's photo. Older
   ones only fill the days without a new one. The search has to keep going without Chris.
 - Lessons (`src/lessons/`) teach, the daily photo tests. The order is: compare, read why, try it,
-  practice mixed with other elements, go outside (#23 has the research). `Lesson.tsx` keeps
+  practice mixed with other elements, your own photos, next time you're out (#23 has the research). `Lesson.tsx` keeps
   that order the same in all of them. A new lesson is one file and a line in `lessons.ts`. No editor.
-- Lesson text is short and plain: one idea per lesson, 1-3 short paragraphs per part. The same
-  headings and phrases in every lesson, like "Our reading". Start from *Framed Ink*, then textbooks.
-- Lesson photos are in `catalog/lesson-photos/` and never in the daily queue. They follow the
-  same license rules. Two photos to compare have the same shape, so neither one looks more important.
-- Open and read every source before a lesson cites it. Say what is evidence and what is opinion.
+- Everything about writing a lesson is in the `write-lesson` skill. Use it for every new or changed lesson.
+- The site is for slow photography: one good photo out of 100, not one out of 10,000. Chris shoots large format.
 - Public totals count first answers only. Progress will count every answer.
 - Accounts are optional and only a passkey (#14): no email, name or password. Playing never needs one.
   Signing in puts the account's player ID in the player cookie, so that ID is a secret: never send

@@ -1,8 +1,9 @@
-import { useId, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Credit } from "../components/Credit.tsx";
 import { Photo } from "../components/Photo.tsx";
 import type { LessonPhoto } from "../../shared/types.ts";
 import styles from "./Simplify.module.css";
+import { Slider } from "./Slider.tsx";
 import { Tones } from "./Tones.tsx";
 
 type Props = {
@@ -13,7 +14,6 @@ type Props = {
 
 /** A photo with a slider that fades it into flat shapes of dark and light. */
 export function Simplify({ photo, children }: Props) {
-  const id = useId();
   const [percent, setPercent] = useState(0);
   const [finished, setFinished] = useState(false);
 
@@ -29,20 +29,15 @@ export function Simplify({ photo, children }: Props) {
           <Tones photo={photo} />
         </div>
       </Photo>
-      <div className={styles.control}>
-        <label htmlFor={id}>Simplify</label>
-        <input
-          id={id}
-          className={styles.slider}
-          type="range"
-          min={0}
-          max={100}
-          step={5}
-          value={percent}
-          aria-valuetext={percent === 0 ? "The photo" : percent === 100 ? "Only dark and light" : `${percent}%`}
-          onChange={(event) => handleChange(event.target.valueAsNumber)}
-        />
-      </div>
+      <Slider
+        label="Simplify"
+        min={0}
+        max={100}
+        step={5}
+        value={percent}
+        valueText={percent === 0 ? "The photo" : percent === 100 ? "Only dark and light" : `${percent}%`}
+        onChange={handleChange}
+      />
       <div role="status">{finished && children}</div>
       <p className={styles.credit}>
         Photo: <Credit credit={photo} />

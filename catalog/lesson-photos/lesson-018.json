@@ -1,0 +1,19 @@
+{
+  "id": "lesson-018",
+  "file": "lesson-018",
+  "imageUrl": "https://tile.loc.gov/storage-services/master/pnp/fsa/8d42000/8d42400/8d42469u.tif",
+  "crop": {
+    "left": 640,
+    "top": 700,
+    "width": 11640,
+    "height": 8700
+  },
+  "width": 1600,
+  "height": 1196,
+  "title": "An auctioneer and a crowd of prospective buyers, Washington, D.C., June 1942",
+  "creator": "Howard Liberman",
+  "sourceUrl": "https://www.loc.gov/item/2017867024/",
+  "license": "No known restrictions",
+  "licenseUrl": "https://guides.loc.gov/p-and-p-rights-and-restrictions/risk-assessment",
+  "altText": "People stand around a large pot with a lid, and a man in a white shirt points at it."
+}
