@@ -1,0 +1,39 @@
+.crop,
+.ours {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Cuts off the shadow of the frame at the edges of the photo. */
+.area {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.frame {
+  position: absolute;
+  border: var(--line-thick) solid var(--neutral-5);
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--neutral-0) 65%, transparent);
+  cursor: move;
+  touch-action: none; /* a finger moves the frame here, and scrolls the page everywhere else */
+}
+
+.frame:focus-visible {
+  outline: var(--line-thick) solid var(--accent);
+  outline-offset: calc(-3 * var(--line-thick)); /* inside, so the edge of the photo doesn't cut it off */
+}
+
+/* The same shape and largest size as the photo above. */
+.shape {
+  position: relative;
+  justify-self: center;
+  width: min(100%, var(--photo-max-height) * var(--width) / var(--height));
+  aspect-ratio: var(--width) / var(--height);
+}
+
+.credit {
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}

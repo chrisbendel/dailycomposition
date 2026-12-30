@@ -1,0 +1,15 @@
+.box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--neutral-1);
+}
+
+/* Wider than the box, and moved so that only the part inside the frame shows. */
+.image {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  filter: var(--photo-filter);
+  transition: filter var(--time-slow);
+}

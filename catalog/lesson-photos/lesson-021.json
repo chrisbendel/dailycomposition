@@ -1,0 +1,19 @@
+{
+  "id": "lesson-021",
+  "file": "lesson-021",
+  "imageUrl": "https://tile.loc.gov/storage-services/master/pnp/cph/3c30000/3c31000/3c31400/3c31439u.tif",
+  "crop": {
+    "left": 620,
+    "top": 150,
+    "width": 2890,
+    "height": 2890
+  },
+  "width": 1600,
+  "height": 1600,
+  "title": "A scene at Fulton Fish Market, New York, June 1943",
+  "creator": "Gordon Parks",
+  "sourceUrl": "https://www.loc.gov/item/2017854491/",
+  "license": "No known restrictions",
+  "licenseUrl": "https://guides.loc.gov/p-and-p-rights-and-restrictions/risk-assessment",
+  "altText": "A man with a hand truck walks past crates, with skyscrapers behind him."
+}

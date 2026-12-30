@@ -1,7 +1,9 @@
 import type { ComponentType } from "react";
 import river from "../../catalog/lesson-photos/lesson-003.json";
 import trunks from "../../catalog/lesson-photos/lesson-012.json";
+import horses from "../../catalog/lesson-photos/lesson-019.json";
 import type { LessonPhoto } from "../../shared/types.ts";
+import { BusyScene } from "./BusyScene.tsx";
 import { LightAndDark } from "./LightAndDark.tsx";
 import { WinterWoods } from "./WinterWoods.tsx";
 
@@ -30,5 +32,12 @@ export const LESSONS: LessonEntry[] = [
     summary: "Use the gaps between trees to find a photo in the tangle.",
     photo: trunks,
     Page: WinterWoods,
+  },
+  {
+    path: "/lessons/busy-scene",
+    title: "A busy scene",
+    summary: "Find one photo in a crowd, and leave out the rest.",
+    photo: horses,
+    Page: BusyScene,
   },
 ];

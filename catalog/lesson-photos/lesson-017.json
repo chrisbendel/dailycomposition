@@ -1,0 +1,19 @@
+{
+  "id": "lesson-017",
+  "file": "lesson-017",
+  "imageUrl": "https://tile.loc.gov/storage-services/master/pnp/fsa/8d42000/8d42400/8d42466u.tif",
+  "crop": {
+    "left": 480,
+    "top": 680,
+    "width": 11640,
+    "height": 8700
+  },
+  "width": 1600,
+  "height": 1196,
+  "title": "A crowd at an auction sale, Washington, D.C., June 1942",
+  "creator": "Howard Liberman",
+  "sourceUrl": "https://www.loc.gov/item/2017867021/",
+  "license": "No known restrictions",
+  "licenseUrl": "https://guides.loc.gov/p-and-p-rights-and-restrictions/risk-assessment",
+  "altText": "A crowd in a store seen from behind, with a man in a bow tie in the middle and a hand holding up a lamp."
+}
