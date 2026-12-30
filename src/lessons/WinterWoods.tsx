@@ -124,10 +124,13 @@ export function WinterWoods() {
       goOutside={
         <>
           <p>
-            Any woods will do, even a few trees in a park. Pick one trunk, or bring a friend, and take a photo. Then step
-            left or right until there's clean snow or sky on both sides, and take it again.
+            Any woods will do, even a few trees in a park. Pick one trunk and walk around it slowly, without a camera.
+            Watch how the gaps next to it open and close. Stop where there's clean snow or sky on both sides.
           </p>
-          <p>Make both as small as you can on your phone. Which one still works?</p>
+          <p>
+            That's your spot, so take one photo from there. Later, make it as small as you can. Does the trunk still stand
+            on its own?
+          </p>
         </>
       }
       sources={

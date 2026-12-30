@@ -132,11 +132,12 @@ export function BusyScene() {
       goOutside={
         <>
           <p>
-            Go somewhere busy, like a market or a train station, and take one photo of everything. Then stay where you are
-            and find three smaller photos in the same view.
+            Cut a hole in a piece of cardboard, in the same shape as your photos. Take it somewhere busy, close one eye and
+            look through it. Hold it close and you see a lot, hold it further away and you see less.
           </p>
           <p>
-            Before you press the button, take a quick look around the edges. Anything there you don't need?
+            Find three photos with it before you touch your camera. Check the edges of each one, too. Then pick the one you
+            like best, and only take that one.
           </p>
         </>
       }

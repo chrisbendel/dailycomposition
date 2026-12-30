@@ -100,6 +100,9 @@ shapes of light and dark before you see the subject. Never copy its art or text.
   that order the same in all of them. A new lesson is one file and a line in `lessons.ts`. No editor.
 - Lesson text follows `WRITING.md`: one idea per lesson, 1-3 short paragraphs per part, and the same
   headings in every lesson. Start from *Framed Ink*, then textbooks.
+- The site is for slow photography: one good photo out of 100, not one out of 10,000. Chris shoots large
+  format. So "Go outside" is always: look first without a camera, decide, then take one photo. Never "take
+  a few and compare". It has to work with film too, where you can't check the result right away.
 - Lesson photos are in `catalog/lesson-photos/` and never in the daily queue. They follow the
   same license rules. Two photos to compare have the same shape, so neither one looks more important.
 - Open and read every source before a lesson cites it. Say what is evidence and what is opinion.

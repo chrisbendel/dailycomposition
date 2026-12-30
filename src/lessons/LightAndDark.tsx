@@ -128,11 +128,13 @@ export function LightAndDark() {
       goOutside={
         <>
           <p>
-            Next time someone's standing in front of a plain wall or the sky, take a photo where they're a lot darker or
-            lighter than what's behind them. Then move around until they're about as light as the background, and take
-            another one.
+            Leave the camera in your bag for now. Find something in front of a plain wall or the sky, like a friend or a
+            tree, and squint at it. Is it a lot darker or lighter than what's behind it? If not, walk around until it is.
           </p>
-          <p>Now look at both, as small as your phone can show them. Which one can you still make out?</p>
+          <p>
+            Now take one photo, just one. Before you look at it, say which shapes you think will stand out. Then see if you
+            were right. If you shoot film, write it down and check when it's developed.
+          </p>
         </>
       }
       sources={
