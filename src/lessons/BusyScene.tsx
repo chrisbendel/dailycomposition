@@ -121,8 +121,8 @@ export function BusyScene() {
               },
               {
                 frame: { left: 0.13, top: 0.42, size: 0.36 },
-                alt: "Rows of people in hats, all looking to the right.",
-                reading: "Only hats and faces, all turned the same way. You don't see the horses, so you wonder what they're looking at.",
+                alt: "Rows of people in hats, most of them looking to the right.",
+                reading: "Only hats and faces, almost all turned the same way. You don't see the horses, so you wonder what they're looking at.",
               },
             ]}
           />
@@ -132,7 +132,7 @@ export function BusyScene() {
       goOutside={
         <>
           <p>
-            Go somewhere busy, like a market, a station or a playground with friends. Take one photo of everything. Then
+            Go somewhere busy, like a market, a station or a busy park. Take one photo of everything. Then
             stay where you are, and find three smaller photos inside that view.
           </p>
           <p>
