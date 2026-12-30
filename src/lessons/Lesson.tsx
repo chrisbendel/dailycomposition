@@ -52,7 +52,7 @@ export function Lesson({ title, intro, photos, reading, idea, tryIt, practice, g
           {tryIt}
 
           <h2>Practice</h2>
-          <p>What does the most work in each photo? It isn't always the idea from this lesson.</p>
+          <p>What's doing the most work in each photo? It isn't always the thing from this lesson.</p>
           <div className={styles.practice}>
             {practice.map((item) => (
               <Practice key={item.photo.id} {...item} />

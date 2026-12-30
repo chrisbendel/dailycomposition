@@ -23,7 +23,7 @@ const PRACTICE: PracticePhoto[] = [
     answer: "pattern",
     also: "layering",
     explanation:
-      "The same upright trunk comes back again and again, all the way across. No single tree is the subject.",
+      "It's the same upright trunk again and again, all the way across. There isn't one tree you're supposed to look at.",
   },
   {
     photo: rangers,
@@ -31,7 +31,7 @@ const PRACTICE: PracticePhoto[] = [
     answer: "negative-space",
     also: "light",
     explanation:
-      "More than half of the photo is empty snow. With nothing else in it, two small people are enough to hold your eye.",
+      "More than half of this photo is empty snow. There's nothing else to look at, so two tiny people are enough.",
   },
   {
     photo: railroad,
@@ -39,7 +39,7 @@ const PRACTICE: PracticePhoto[] = [
     answer: "leading-lines",
     also: "symmetry",
     explanation:
-      "The rails start wide at your feet and meet far away. They pull you straight through a forest full of detail.",
+      "The rails start wide at your feet and meet way in the back. There's a ton of detail in this forest, and they take you straight through it.",
   },
   {
     photo: pond,
@@ -47,7 +47,7 @@ const PRACTICE: PracticePhoto[] = [
     answer: "symmetry",
     also: "pattern",
     explanation:
-      "The pond repeats the trees upside down. The dark bank is the fold between the two halves.",
+      "The pond shows you the same trees again, upside down. The dark bank is like the fold in the middle.",
   },
 ];
 
@@ -58,12 +58,12 @@ export function WinterWoods() {
       intro={
         <>
           <p>
-            In the woods, everything overlaps: branches, trunks and the people in between. Snow can give you a clean
-            background. This lesson is about using it.
+            It's hard to take a good photo in the woods, because everything is in front of something else. Snow helps. It
+            covers up the mess and gives you a clean background.
           </p>
           <p>
-            Marion Post Wolcott took these two photos in Vermont, around April 1940, while a farmer's son gathered maple
-            sap. In which one can you see the boy faster?
+            Marion Post Wolcott took both of these in Vermont, around April 1940. A farmer's son is out gathering maple
+            sap. In which one do you spot him faster?
           </p>
         </>
       }
@@ -71,51 +71,51 @@ export function WinterWoods() {
       reading={
         <>
           <p>
-            In the first, there's snow between his face and the tree, so you can follow his outline from his cap to his
-            knees. In the second, his head and arms meet the dark bark, and he and the tree become one shape.
+            In the first one, there's snow between his face and the tree, so you can follow his outline from his cap down
+            to his knees. In the second one, his head and arms are right up against the dark bark, and he kind of becomes
+            part of the tree.
           </p>
           <p>
-            That doesn't make the second one a mistake. His long step has more energy, and there's a second person
-            behind the tree. It just takes longer to read.
+            We like the second one too. He's taking a big step, so there's more going on, and there's someone else behind
+            the tree. It just takes a moment longer to see all that.
           </p>
         </>
       }
       idea={
         <>
           <p>
-            Look at the gaps, not only at the trees. A dark shape is easy to read when there's something light all around
-            it. When two dark shapes touch, they turn into one.
+            Try looking at the gaps instead of the trees. Something dark is easy to see when there's light all around it.
+            When two dark things touch, they turn into one blob.
           </p>
           <p>
-            Artists have long worked this way. The art teacher Arthur Wesley Dow{" "}
-            <Source href={SOURCES.dow}>saw a landscape</Source> as lines that cut a picture into spaces, and said the art
-            is in placing those spaces well. In 1869, the photographer Henry Peach Robinson{" "}
-            <Source href={SOURCES.robinson}>warned</Source> that in photos of trees, the branches seem to mingle into
-            confusion. His advice was to pick the right time of day.
+            The art teacher Arthur Wesley Dow <Source href={SOURCES.dow}>looked at landscapes</Source> this way. To him,
+            the lines cut the picture into spaces, and the art was in placing those spaces well. And the photographer
+            Henry Peach Robinson was already <Source href={SOURCES.robinson}>warning people</Source> in 1869 that branches
+            turn into a confusing mess in photos. He said to wait for the right time of day.
           </p>
           <p>
-            You can also move. <Source href={SOURCES.cooke}>One article</Source> about photos of the woods points to a
-            post right beside some branches: moving slightly to the right would have left a cleaner gap. Fog helps too. It
-            makes far trees paler, so near ones stand out.
+            Or just move over a little. <Source href={SOURCES.cooke}>This article</Source> has a photo of the woods with a
+            post right next to some branches, and a small step to the right would have left a clean gap. Fog is great too.
+            It makes the trees in the back paler, so the close ones stand out.
           </p>
           <p>
-            Research on eyesight fits with this. At the edge of your view, things you'd easily recognize alone{" "}
-            <Source href={SOURCES.whitney}>look jumbled</Source> when others are close by. We found no study that tests
-            this with photos of the woods. That part is experience, not proof.
+            Your eyes work a bit like this as well. Things you'd recognize easily on their own{" "}
+            <Source href={SOURCES.whitney}>look jumbled</Source> at the edge of your view when there's other stuff close
+            by. We couldn't find a study that tried this with photos of the woods, though.
           </p>
         </>
       }
       tryIt={
         <>
           <p>
-            Which trunks here stand free, with snow on both sides? And where is the widest gap? Decide first, then move
-            the slider all the way to the right.
+            Which of these trunks have snow on both sides? And where's the widest gap? Have a look first, then move the
+            slider all the way to the right.
           </p>
           <Simplify photo={trunks}>
             <p>
-              Our reading: four trunks in the middle stand free, like a small group of people. The widest gaps are on
-              both sides of that group. Higher up, branches close the gaps, and it becomes a tangle. Your reading can be
-              different.
+              Here's what we see: four trunks in the middle stand on their own, like a little group of people, and the
+              widest gaps are on both sides of them. Higher up, the branches fill the gaps and it gets messy again. You
+              might see it differently.
             </p>
           </Simplify>
         </>
@@ -125,9 +125,9 @@ export function WinterWoods() {
         <>
           <p>
             Any woods will do, even a few trees in a park. Pick one trunk, or bring a friend, and take a photo. Then step
-            to the left or right until there's clean snow or sky on both sides, and take it again.
+            left or right until there's clean snow or sky on both sides, and take it again.
           </p>
-          <p>Look at both as small as your phone can show them. Which one can you still make out?</p>
+          <p>Make both as small as you can on your phone. Which one still works?</p>
         </>
       }
       sources={

@@ -61,7 +61,7 @@ export function Crop({ photo, ours }: Props) {
       </p>
       {finished && (
         <>
-          <p>Our reading, but yours can be different:</p>
+          <p>Here's what we found. Yours can be totally different.</p>
           {ours.map(({ frame, alt, reading }) => (
             <div key={alt} className={styles.ours}>
               <div

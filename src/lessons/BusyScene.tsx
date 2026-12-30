@@ -22,14 +22,15 @@ const PRACTICE: PracticePhoto[] = [
     answer: "diagonals",
     also: "light",
     explanation:
-      "A bright handrail cuts across the photo from top to bottom at a slant. The dark coats around it stay in the background, so your eye slides down with it.",
+      "A bright handrail cuts across the photo at a slant, and everyone around it is wearing dark coats. So your eye just slides down the rail.",
   },
   {
     photo: dance,
     choices: ["leading-lines", "pattern", "negative-space", "symmetry"],
     answer: "pattern",
     also: "fill-the-frame",
-    explanation: "Hat, head, hat, head: the same round shape comes back all over the photo. That makes a crowd feel like one thing.",
+    explanation:
+      "Hat, head, hat, head. It's the same round shape all over the photo, and it makes the whole crowd feel like one thing.",
   },
   {
     photo: market,
@@ -37,7 +38,7 @@ const PRACTICE: PracticePhoto[] = [
     answer: "light",
     also: "layering",
     explanation:
-      "The man and his hand truck are almost black, and the city behind them is pale. You see his outline first, with all those crates and buildings around him.",
+      "He and his hand truck are almost black, and the city behind him is pale. There are crates and buildings everywhere, and you still see him first.",
   },
   {
     photo: beach,
@@ -45,7 +46,7 @@ const PRACTICE: PracticePhoto[] = [
     answer: "layering",
     also: "pattern",
     explanation:
-      "Sunshades, beach, sea and sky lie behind each other like four strips. Hundreds of people fit into one of them, so the photo stays calm.",
+      "Sunshades, then the beach, then the sea, then the sky, one behind the other. There are hundreds of people in there, but they all fit in one strip, so it still feels calm.",
   },
 ];
 
@@ -56,12 +57,12 @@ export function BusyScene() {
       intro={
         <>
           <p>
-            At a market or on a street corner, everything happens at once. This lesson is about finding one photo in
-            there, and leaving out the rest.
+            There's so much going on at a market or on a busy street corner that it's hard to know what to take a photo
+            of. This lesson is about picking one thing and leaving out the rest.
           </p>
           <p>
-            Howard Liberman took these two photos at the same auction in Washington, D.C., in June 1942. In which one do
-            you know sooner where to look?
+            Howard Liberman took both of these at the same auction in Washington, D.C., in June 1942. In which one do you
+            know where to look sooner?
           </p>
         </>
       }
@@ -69,42 +70,41 @@ export function BusyScene() {
       reading={
         <>
           <p>
-            In the first, there's a face, a hat or a lamp in every corner, and in dark and light the crowd runs together.
-            In the second, an arm stands out against the dark and points at the pot. Almost everyone else stands around
-            it.
+            In the first one, there's a face, a hat or a lamp everywhere you look, and in dark and light the crowd turns
+            into one big blob. In the second one, you can see an arm pointing at a pot, and almost everyone is standing
+            around it.
           </p>
           <p>
-            That doesn't make the first one a mistake. It feels like being in the crowd, with people in your way. The
-            second one tells you what the crowd came for.
+            The first one does feel like being there, with people's heads in your way. The second one shows you what they
+            all came for.
           </p>
         </>
       }
       idea={
         <>
           <p>
-            You can't put order into a busy place, but you can choose how much of it you show. Pick one thing, and ask of
-            everything else if it helps. If it doesn't, move the edge of the photo until it's gone.
+            You can't tidy up a busy street. You can just show less of it. Pick one thing you like, then look at
+            everything around it. If something doesn't help, move the edge of the photo until it's gone.
           </p>
           <p>
-            Artists have long practiced this. In 1903, the painter Henry Rankin Poore{" "}
-            <Source href={SOURCES.poore}>recommended</Source> looking at a view through a small cardboard frame. He showed
-            one wide photo with three complete pictures in it. The photographer Max Kent{" "}
-            <Source href={SOURCES.kent}>looks for</Source> small moments and details, instead of fitting a whole street
-            into one photo.
+            Back in 1903, the painter Henry Rankin Poore <Source href={SOURCES.poore}>told people</Source> to look at a
+            view through a little cardboard frame. He showed them one wide photo with three whole pictures in it. The
+            photographer Max Kent <Source href={SOURCES.kent}>does something similar</Source> on the street: he looks for
+            small moments and details, and doesn't try to get everything into one photo.
           </p>
           <p>
-            There's no right answer to find. In <Source href={SOURCES.abeln}>experiments</Source>, people moved a frame
-            over everyday photos, like you will in a moment. Photography students tried more different spots than others,
-            but people didn't generally like their choices better. We found no study that tests whether this exercise
-            makes your own photos better. That part is experience, not proof.
+            There isn't one right answer here. In <Source href={SOURCES.abeln}>a few experiments</Source>, people moved a
+            frame around on everyday photos, just like you're about to. Photography students tried more different spots
+            than other people did, but on the whole, their versions weren't liked any better. We couldn't find a study on whether
+            practicing this makes your own photos better.
           </p>
         </>
       }
       tryIt={
         <>
           <p>
-            Russell Lee took this photo at a horse auction in Texas in 1939. Find another photo inside it: move the frame,
-            and make it larger or smaller. What do you leave out?
+            Russell Lee took this at a horse auction in Texas in 1939. There are lots of smaller photos hiding in it. Move
+            the frame around, make it bigger or smaller, and find one you like.
           </p>
           <Crop
             photo={horses}
@@ -112,17 +112,17 @@ export function BusyScene() {
               {
                 frame: { left: 0, top: 0.12, size: 0.38 },
                 alt: "A man with a pipe stands on a roof against the sky, next to a row of sitting men.",
-                reading: "One man stands and everyone else sits. With the sky around him, he's easy to find.",
+                reading: "Everyone's sitting except the guy with the pipe. He has the sky all to himself, so you see him right away.",
               },
               {
                 frame: { left: 0.53, top: 0.51, size: 0.38 },
                 alt: "A man leads two white horses past a dark crowd.",
-                reading: "Two white horses in front of a dark crowd. Now the people are only the background.",
+                reading: "Two white horses in front of a dark crowd. You hardly notice the people anymore.",
               },
               {
                 frame: { left: 0.13, top: 0.42, size: 0.36 },
                 alt: "Rows of people in hats, most of them looking to the right.",
-                reading: "Only hats and faces, almost all turned the same way. You don't see the horses, so you wonder what they're looking at.",
+                reading: "Just hats and faces, almost all looking the same way. You can't see the horses, so you start to wonder what's over there.",
               },
             ]}
           />
@@ -132,11 +132,11 @@ export function BusyScene() {
       goOutside={
         <>
           <p>
-            Go somewhere busy, like a market, a station or a busy park. Take one photo of everything. Then
-            stay where you are, and find three smaller photos inside that view.
+            Go somewhere busy, like a market or a train station, and take one photo of everything. Then stay where you are
+            and find three smaller photos in the same view.
           </p>
           <p>
-            Before you press the button, look once around the edges. Is there anything you could still leave out?
+            Before you press the button, take a quick look around the edges. Anything there you don't need?
           </p>
         </>
       }

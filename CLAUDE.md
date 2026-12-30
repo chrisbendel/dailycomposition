@@ -26,6 +26,12 @@ no other API keys without asking first.
 After running agents, say how
 many ran, on which model, and how many tokens they used.
 
+## Writing
+`WRITING.md` says how the site talks. Follow it for every word people read on the site, and add Chris's
+examples to it. When the voice changes, check that all lessons still match.
+
+@WRITING.md
+
 ## Look and feel
 The photo is everything. Quiet page, as few controls and words as possible.
 Inspired by *Framed Ink* (Marcos Mateu-Mestre): see an image as a few simple
@@ -92,8 +98,8 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - Lessons (`src/lessons/`) teach, the daily photo tests. The order is: compare, read why, try it,
   practice mixed with other elements, go outside (#23 has the research). `Lesson.tsx` keeps
   that order the same in all of them. A new lesson is one file and a line in `lessons.ts`. No editor.
-- Lesson text is short and plain: one idea per lesson, 1-3 short paragraphs per part. The same
-  headings and phrases in every lesson, like "Our reading". Start from *Framed Ink*, then textbooks.
+- Lesson text follows `WRITING.md`: one idea per lesson, 1-3 short paragraphs per part, and the same
+  headings in every lesson. Start from *Framed Ink*, then textbooks.
 - Lesson photos are in `catalog/lesson-photos/` and never in the daily queue. They follow the
   same license rules. Two photos to compare have the same shape, so neither one looks more important.
 - Open and read every source before a lesson cites it. Say what is evidence and what is opinion.
