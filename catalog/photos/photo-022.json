@@ -1,0 +1,20 @@
+{
+  "id": "photo-022",
+  "file": "photo-022",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Grand_Teton_Aag05.jpg/1920px-Grand_Teton_Aag05.jpg",
+  "width": 1600,
+  "height": 1265,
+  "title": "Grand Teton Aag05",
+  "creator": "Ansel Adams",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Teton_Aag05.jpg",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "altText": "A black and white landscape photo shows a forest in the foreground, a lake with an island in the middle, and snow-covered mountains in the distance.",
+  "primaryElement": "layering",
+  "otherElements": [
+    "light"
+  ],
+  "explanation": "A dark forest sits in front of a lake and mountains in the distance. This layout pulls the eye into the distance and makes the scene feel wide.",
+  "fieldCue": "Find three layers of trees or buildings to frame your shot.",
+  "status": "approved"
+}
