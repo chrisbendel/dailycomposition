@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import river from "../../catalog/lesson-photos/lesson-003.json";
 import trunks from "../../catalog/lesson-photos/lesson-012.json";
 import horses from "../../catalog/lesson-photos/lesson-019.json";
+import type { Element } from "../../shared/elements.ts";
 import type { LessonPhoto } from "../../shared/types.ts";
 import { BusyScene } from "./BusyScene.tsx";
 import { LightAndDark } from "./LightAndDark.tsx";
@@ -14,6 +15,8 @@ type LessonEntry = {
   summary: string;
   /** Not one of the two photos you compare, so the list gives nothing away. */
   photo: LessonPhoto;
+  /** Photos of the day with this answer link to the lesson. Leave it out if no element fits. */
+  element?: Element;
   Page: ComponentType;
 };
 
@@ -24,6 +27,7 @@ export const LESSONS: LessonEntry[] = [
     title: "Light and dark",
     summary: "Spot the big shapes before the details.",
     photo: river,
+    element: "light",
     Page: LightAndDark,
   },
   {
