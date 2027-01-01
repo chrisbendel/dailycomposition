@@ -1,0 +1,48 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3) var(--space-5);
+}
+
+.page section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.page h2 {
+  font-size: var(--text-m);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-tight);
+}
+
+.page ol,
+.page ul {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--space-4);
+}
+
+.page ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Big, so you can read it in the sun. */
+.cue {
+  font-size: var(--text-xl);
+  line-height: var(--line-tight);
+}
+
+/* Cues are written to go after "Next time you're out:", so most start with a small letter. */
+.cue::first-letter {
+  text-transform: uppercase;
+}
+
+/* One line high while it loads, so the rest moves as little as possible. */
+.quiet {
+  min-height: calc(1em * var(--line-normal));
+  color: var(--neutral-4);
+  font-size: var(--text-s);
+}

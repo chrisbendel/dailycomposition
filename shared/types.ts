@@ -107,5 +107,8 @@ export type PastDay = {
 
 export type PastDaysResponse = { days: PastDay[] };
 
+/** The thing to try from the last photo this player answered, or null before the first answer. */
+export type FieldCueResponse = { fieldCue: string | null };
+
 /** Signed in means that this player has a passkey. */
 export type Account = { signedIn: boolean };

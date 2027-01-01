@@ -12,6 +12,8 @@ type LessonEntry = {
   title: string;
   /** What you learn, in one short sentence. */
   summary: string;
+  /** "Next time you're out" in one or two short sentences, for the Outside page. */
+  task: string;
   /** Not one of the two photos you compare, so the list gives nothing away. */
   photo: LessonPhoto;
   Page: ComponentType;
@@ -23,6 +25,7 @@ export const LESSONS: LessonEntry[] = [
     path: "/lessons/light-and-dark",
     title: "Light and dark",
     summary: "Spot the big shapes before the details.",
+    task: "Find something in front of a plain wall or the sky. Walk around until it's a lot darker or lighter than what's behind it.",
     photo: river,
     Page: LightAndDark,
   },
@@ -30,6 +33,7 @@ export const LESSONS: LessonEntry[] = [
     path: "/lessons/winter-woods",
     title: "Winter woods",
     summary: "Find a photo in all those branches.",
+    task: "Walk around one tree and watch the gaps next to it. Stop where there's clean snow or sky on both sides.",
     photo: trunks,
     Page: WinterWoods,
   },
@@ -37,6 +41,7 @@ export const LESSONS: LessonEntry[] = [
     path: "/lessons/busy-scene",
     title: "A busy scene",
     summary: "Pick one thing in a crowd and leave out the rest.",
+    task: "Look at a busy place through a hole in a piece of cardboard. Find three photos, and only take the one you like best.",
     photo: horses,
     Page: BusyScene,
   },

@@ -71,6 +71,21 @@ export function findFirstChoice(db: D1Database, photoId: string, playerId: strin
     .first<Element>("choice");
 }
 
+/** The thing to try from the last photo this player answered. Only answered ones: a cue can give the answer away. */
+export function findLastFieldCue(db: D1Database, playerId: string): Promise<string | null> {
+  return db
+    .prepare(
+      `SELECT photos.field_cue
+         FROM responses
+         JOIN photos ON photos.id = responses.photo_id
+        WHERE responses.player_id = ? AND photos.status = 'approved'
+        ORDER BY responses.id DESC
+        LIMIT 1`,
+    )
+    .bind(playerId)
+    .first<string>("field_cue");
+}
+
 /** How everyone voted, counting only each player's first answer. */
 async function getVotes(db: D1Database, photo: PhotoRow): Promise<Votes | null> {
   const { results } = await db

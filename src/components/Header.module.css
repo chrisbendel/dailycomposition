@@ -59,6 +59,13 @@ button.link {
   opacity: 1;
 }
 
+/* On a past day, the date and its arrows need the space on a phone. */
+@media (max-width: 899px) {
+  .roomOnly {
+    display: none;
+  }
+}
+
 @media (hover: hover) {
   .link:hover {
     color: var(--neutral-5);

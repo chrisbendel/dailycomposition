@@ -29,7 +29,8 @@ One idea per lesson, 1-3 short paragraphs per part. `Lesson.tsx` keeps the order
 6. **Next time you're out.** For later, and always slow: look first without a camera, decide, then take one photo.
    Never "take a few and compare". It also has to work with film, where you can't check the result right away.
 
-A new lesson is one file and a line in `lessons.ts`.
+A new lesson is one file and a line in `lessons.ts`. Its `task` is part 6 in one or two short sentences, for the
+"Outside" page.
 
 ## Before the pull request
 
