@@ -1,0 +1,21 @@
+{
+  "id": "photo-023",
+  "file": "photo-023",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/El_Capitan_1899.jpg/1920px-El_Capitan_1899.jpg",
+  "width": 1303,
+  "height": 1600,
+  "title": "El Capitan 1899",
+  "creator": "William Henry Jackson",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Capitan_1899.jpg",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "altText": "A wide river flows in the foreground with a row of pine trees and a bare bush in the center, set against a massive rocky cliff face.",
+  "primaryElement": "layering",
+  "otherElements": [
+    "rule-of-thirds",
+    "leading-lines"
+  ],
+  "explanation": "The dark pines in the center stand between the river in front and the huge rock wall behind. The eye moves easily from the water to the trees and then up to the cliff.",
+  "fieldCue": "find a bush, a fence, and a hill to shoot through.",
+  "status": "approved"
+}
