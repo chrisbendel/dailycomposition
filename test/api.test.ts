@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
-import type { DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
+import type { DailyResponse, FieldCueResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 import { getChoices, type PhotoRow } from "../worker/photos.ts";
 import { addPhoto, api, clearDatabase, cookieFrom, useOnDay } from "./helpers.ts";
 
@@ -90,6 +90,30 @@ describe("past days", () => {
     await addPhoto("b");
     const tomorrow = await useOnDay("b", -1);
     for (const date of [tomorrow, "2020-01-01", "junk"]) expect((await api(`/api/days/${date}`)).status).toBe(404);
+  });
+});
+
+describe("GET /api/field-cue", () => {
+  const cue = async (cookie?: string) =>
+    (await (await api("/api/field-cue", { cookie })).json<FieldCueResponse>()).fieldCue;
+
+  it("gives the thing to try from the last photo I answered, and nothing before that", async () => {
+    await addPhoto("b");
+    await useOnDay("b", 1);
+    await env.DB.exec("UPDATE photos SET field_cue = 'cue of ' || id");
+    expect(await cue()).toBeNull();
+
+    const cookie = cookieFrom(await api("/api/responses", { body: answer }));
+    expect(await cue(cookie)).toBe("cue of a");
+    await api("/api/responses", { body: { ...answer, photoId: "b" }, cookie });
+    expect(await cue(cookie)).toBe("cue of b");
+    expect(await cue()).toBeNull();
+  });
+
+  it("skips a photo that was taken off the site", async () => {
+    const cookie = cookieFrom(await api("/api/responses", { body: answer }));
+    await env.DB.exec("UPDATE photos SET status = 'draft' WHERE id = 'a'");
+    expect(await cue(cookie)).toBeNull();
   });
 });
 

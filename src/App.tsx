@@ -6,6 +6,7 @@ import { longDate } from "./dates.ts";
 import { LESSONS } from "./lessons/lessons.ts";
 import { DayPage } from "./pages/DayPage.tsx";
 import { LessonsPage } from "./pages/LessonsPage.tsx";
+import { OutsidePage } from "./pages/OutsidePage.tsx";
 import { PastPage } from "./pages/PastPage.tsx";
 import { usePath } from "./router.ts";
 
@@ -14,7 +15,7 @@ import { usePath } from "./router.ts";
 const ReviewPage = import.meta.env.DEV ? lazy(() => import("./review/ReviewPage.tsx")) : null;
 const DesignPage = import.meta.env.DEV ? lazy(() => import("./design/DesignPage.tsx")) : null;
 
-const PAGE_NAMES: Record<string, string> = { "/past": "Past days", "/lessons": "Lessons" };
+const PAGE_NAMES: Record<string, string> = { "/past": "Past days", "/lessons": "Lessons", "/outside": "Outside" };
 
 export function App() {
   const path = usePath();
@@ -57,6 +58,7 @@ function Page({ path }: { path: string }) {
   if (path === "/") return <DayPage />;
   if (path === "/past") return <PastPage />;
   if (path === "/lessons") return <LessonsPage />;
+  if (path === "/outside") return <OutsidePage />;
   if (lesson) return <lesson.Page />;
   if (pastDate) return <DayPage key={pastDate} date={pastDate} />;
   return <Message text="This page doesn't exist." />;

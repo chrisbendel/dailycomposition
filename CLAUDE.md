@@ -56,8 +56,11 @@ shapes of light and dark before you see the subject. Never copy its art or text.
 - No loading bar, countdown or delay. The choices appear together with the photo, in gray, so
   the photo stays the center of attention.
 - The header is always there and always small: the logo (today's photo) on the left, "Lessons",
-  "Past days" and "Sign in" (or "Sign out") as plain links on the right, no menu. On a past day its date is in between, with
-  arrows to the days next to it. No answer needed to skip a day.
+  "Outside", "Past days" and "Sign in" (or "Sign out") as plain links on the right, no menu. On a past day its date is in
+  between, with arrows to the days next to it, and on a phone "Outside" makes room for them. No answer needed to skip a day.
+- "Outside" is for your phone when you're out with a camera: one thing to try from the last photo you answered, five
+  questions, and one task per lesson. Keep it short enough to read at a glance. Nothing from a photo you haven't
+  answered, because that can give the answer away.
 - No "correct" or "wrong", no ticks, no score colors. The heading is the answer. If you
   picked something else, small gray text says what.
 - Votes are one line of text, no bars.

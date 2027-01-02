@@ -1,14 +1,14 @@
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { createMiddleware } from "hono/factory";
-import type { DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
+import type { DailyResponse, FieldCueResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 import { findSavedPhoto, getDailyPhoto, utcDate } from "./daily.ts";
 import { getPastDays } from "./days.ts";
 import { saveFlag } from "./flags.ts";
 import { account } from "./passkeys.ts";
 import { getReleasedPhoto, getChoices, toQuestion } from "./photos.ts";
 import { ensurePlayer, readPlayerId } from "./player.ts";
-import { buildReveal, findChoiceOnDate, findFirstChoice, parseAnswer, saveAnswer } from "./responses.ts";
+import { buildReveal, findChoiceOnDate, findFirstChoice, findLastFieldCue, parseAnswer, saveAnswer } from "./responses.ts";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -65,6 +65,12 @@ app.get("/api/days/:date", async (c) => {
   const reveal = choice ? await buildReveal(c.env.DB, photo, choice) : null;
 
   return c.json<DailyResponse>({ date, question: toQuestion(photo), reveal });
+});
+
+app.get("/api/field-cue", async (c) => {
+  const playerId = readPlayerId(c);
+  const fieldCue = playerId ? await findLastFieldCue(c.env.DB, playerId) : null;
+  return c.json<FieldCueResponse>({ fieldCue });
 });
 
 app.post("/api/responses", limitRequests, limitBody, async (c) => {

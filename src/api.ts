@@ -1,4 +1,4 @@
-import type { Account, Answer, DailyResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
+import type { Account, Answer, DailyResponse, FieldCueResponse, PastDaysResponse, Reveal } from "../shared/types.ts";
 
 /** An error the server explained, so its message is safe to show. */
 export class ApiError extends Error {}
@@ -17,6 +17,8 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const getDay = (date?: string) => request<DailyResponse>(date ? `/api/days/${date}` : "/api/daily");
 
 export const getPastDays = () => request<PastDaysResponse>("/api/days");
+
+export const getFieldCue = () => request<FieldCueResponse>("/api/field-cue");
 
 /** Sends something to the server as JSON. */
 export const post = <T>(path: string, body: unknown = {}) =>

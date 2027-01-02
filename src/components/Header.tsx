@@ -27,6 +27,14 @@ export function Header() {
           Lessons
         </a>
         <a
+          className={pastDate ? `${styles.link} ${styles.roomOnly}` : styles.link}
+          href="/outside"
+          onClick={followLink}
+          aria-current={path === "/outside" ? "page" : undefined}
+        >
+          Outside
+        </a>
+        <a
           className={styles.link}
           href="/past"
           onClick={followLink}
