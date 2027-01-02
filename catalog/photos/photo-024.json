@@ -1,0 +1,23 @@
+{
+  "id": "photo-024",
+  "file": "photo-024",
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Road_%28Unsplash%29.jpg/1920px-Road_%28Unsplash%29.jpg",
+  "width": 1600,
+  "height": 1071,
+  "title": "Road",
+  "creator": "Adrien Coquet adriencoquet",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Road_(Unsplash).jpg",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseProof": "https://web.archive.org/web/20170504045350/https://unsplash.com/photos/qQfb5WBDB5o",
+  "altText": "A black-and-white image of a straight, empty road stretching to the horizon, flanked by a few trees and shrubs.",
+  "primaryElement": "leading-lines",
+  "otherElements": [
+    "layering",
+    "negative-space",
+    "symmetry"
+  ],
+  "explanation": "The white lines on the road run from the foreground toward the horizon. They guide the eye into the distance.",
+  "fieldCue": "stand at the edge of a road and capture the lines ahead.",
+  "status": "approved"
+}
